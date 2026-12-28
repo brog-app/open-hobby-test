@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "language": "fr",
+    "label": "Français"
+  },
+  "intro": {
+    "badge": "Open Source · MIT",
+    "headline": "Trouvez votre vrai profil de loisirs en 1 minute",
+    "subheadline": "Un test open-source sur 5 axes qui associe votre tempérament, votre budget et votre temps libre à des loisirs qui durent vraiment.",
+    "metaTime": "1 min (12 questions)",
+    "metaNoLogin": "Sans inscription",
+    "metaOpenSource": "Open source sur GitHub",
+    "ctaStart": "Commencer le test"
+  },
+  "quiz": {
+    "back": "Précédent",
+    "questionProgress": "{current} / {total}",
+    "filterHint": "Critères pratiques · Classe en priorité les loisirs adaptés à votre quotidien"
+  },
+  "axes": {
+    "activity": {
+      "label": "Activité",
+      "low": "Calme / Intérieur",
+      "high": "Actif / Plein air"
+    },
+    "output": {
+      "label": "Création",
+      "low": "Expérience et moment",
+      "high": "Création et résultat"
+    },
+    "mastery": {
+      "label": "Maîtrise",
+      "low": "Détente légère",
+      "high": "Matériel et technique"
+    },
+    "social": {
+      "label": "Social",
+      "low": "En solo",
+      "high": "En groupe"
+    },
+    "novelty": {
+      "label": "Nouveauté",
+      "low": "Routine familière",
+      "high": "Défi insolite"
+    }
+  },
+  "constraints": {
+    "budget": {
+      "1": "0 € – 30 €",
+      "2": "30 € – 100 €",
+      "3": "100 €+"
+    },
+    "time": {
+      "1": "< 30 min",
+      "2": "1 – 2 h",
+      "3": "Demi-journée+"
+    },
+    "space": {
+      "indoor": "Intérieur",
+      "outdoor": "Extérieur",
+      "both": "Intérieur et extérieur"
+    }
+  },
+  "tiers": {
+    "bestMatch": {
+      "badge": "Meilleur Match",
+      "subtitle": "Le choix le plus fidèle à votre profil, budget et emploi du temps"
+    },
+    "hiddenGem": {
+      "badge": "Pépite Cachée",
+      "subtitle": "Un loisir original très compatible auquel vous n'auriez pas pensé"
+    },
+    "lowBarrier": {
+      "badge": "Démarrage Facile",
+      "subtitle": "Petit budget et rapide à essayer dès cette semaine"
+    }
+  },
+  "result": {
+    "yourPersona": "Votre Profil Loisir",
+    "traitProfile": "Profil sur 5 Axes",
+    "recommendationsTitle": "Vos 3 Loisirs Recommandés",
+    "matchRate": "{score}% Match",
+    "btnGuide": "Voir les articles associés",
+    "btnSearch": "Rechercher des articles",
+    "btnTroubleshooting": "Erreurs fréquentes",
+    "gearTitle": "Matériel pour débuter",
+    "shareStory": "Enregistrer Story 9:16",
+    "shareFeed": "Enregistrer Post 1:1",
+    "copyLink": "Copier le lien",
+    "copied": "Lien copié !",
+    "shareX": "Partager sur X",
+    "shareThreads": "Partager sur Threads",
+    "shareCopy": "Mon profil loisir est « {persona} » ! Meilleur match : {hobby} ({score}%) 🎯",
+    "retake": "Refaire le test",
+    "ossBannerTitle": "Votre loisir favori manque à l'appel ?",
+    "ossBannerBody": "open-hobby-test est 100 % open source. Suggérez un loisir ou ouvrez une PR sur GitHub — aucun code requis !",
+    "ossBannerCta": "Suggérer un loisir sur GitHub",
+    "watermark": "brog.app/quiz · open-hobby-test"
+  }
+}

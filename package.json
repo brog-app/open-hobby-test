@@ -1,0 +1,75 @@
+{
+  "name": "open-hobby-test",
+  "version": "0.1.0",
+  "description": "Open-source 5-axis hobby personality test engine, curated dataset, and brog.app integration kit",
+  "keywords": [
+    "hobby",
+    "personality-test",
+    "quiz",
+    "recommendation-engine",
+    "euclidean-distance",
+    "open-data",
+    "brog",
+    "typescript",
+    "zero-dependency"
+  ],
+  "homepage": "https://brog.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brog-app/open-hobby-test.git"
+  },
+  "bugs": {
+    "url": "https://github.com/brog-app/open-hobby-test/issues"
+  },
+  "license": "MIT",
+  "author": "brog.app & open-hobby-test contributors",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./data/hobbies": "./data/hobbies.json",
+    "./data/questions": "./data/questions.json",
+    "./data/personas": "./data/personas.json",
+    "./data/locales/en": "./data/locales/en.json",
+    "./data/locales/ko": "./data/locales/ko.json",
+    "./data/locales/ja": "./data/locales/ja.json",
+    "./data/locales/zh": "./data/locales/zh.json",
+    "./data/locales/es": "./data/locales/es.json",
+    "./data/locales/fr": "./data/locales/fr.json",
+    "./data/locales/de": "./data/locales/de.json",
+    "./data/locales/pt": "./data/locales/pt.json",
+    "./data/locales/*": "./data/locales/*.json"
+  },
+  "files": [
+    "dist",
+    "data",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "README.md",
+    "README.ko.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "build": "npm run build:data && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/finalize-dist.mjs",
+    "typecheck": "npm run build && tsc -p tsconfig.check.json --noEmit",
+    "validate": "node scripts/validate-data.ts",
+    "test": "npm run build && node --test tests/*.test.ts",
+    "demo": "npm run build && node demo/server.mjs",
+    "prepack": "npm run validate && npm run build",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

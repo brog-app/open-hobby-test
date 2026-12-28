@@ -1,0 +1,840 @@
+[
+  {
+    "id": "q1",
+    "type": "trait",
+    "text": {
+      "en": "You suddenly get 3 free hours on a Saturday afternoon. What's your first instinct?",
+      "ko": "토요일 오후, 갑자기 3시간의 자유 시간이 생겼습니다. 가장 먼저 하고 싶은 일은?",
+      "ja": "土曜の午後、急に3時間の空き時間ができました。真っ先にしたいことは？",
+      "zh": "周六下午突然多出3小时空闲时间，你的第一反应是？",
+      "es": "De repente tienes 3 horas libres un sábado por la tarde. ¿Cuál es tu primer impulso?",
+      "fr": "Vous avez soudain 3 heures libres un samedi après-midi. Quel est votre premier réflexe ?",
+      "de": "Du hast am Samstagnachmittag plötzlich 3 Stunden frei. Was ist dein erster Impuls?",
+      "pt": "Você ganha de repente 3 horas livres numa tarde de sábado. Qual é o seu primeiro impulso?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "en": "Head outside for fresh air and move my body",
+          "ko": "무조건 밖으로 나가 바람을 쐬며 몸을 움직인다",
+          "ja": "とにかく外に出て、外の空気を吸いながら体を動かす",
+          "zh": "立刻出门透透气、活动一下身体",
+          "es": "Salir al aire libre y mover el cuerpo",
+          "fr": "Sortir prendre l'air et bouger",
+          "de": "Raus an die frische Luft und mich bewegen",
+          "pt": "Sair para tomar ar fresco e movimentar o corpo"
+        },
+        "weights": { "activity": 2, "novelty": 1 }
+      },
+      {
+        "id": "b",
+        "label": {
+          "en": "Make, craft, or fix something with my hands at home",
+          "ko": "집에서 손으로 무언가를 만들거나 고친다",
+          "ja": "家で手を動かして何かを作ったり直したりする",
+          "zh": "宅在家里亲手制作、组装或修点东西",
+          "es": "Crear, fabricar o reparar algo con mis manos en casa",
+          "fr": "Fabriquer, bricoler ou réparer quelque chose chez moi",
+          "de": "Zuhause mit den Händen etwas basteln, bauen oder reparieren",
+          "pt": "Fazer, criar ou consertar algo com as mãos em casa"
+        },
+        "weights": { "activity": -2, "output": 2 }
+      },
+      {
+        "id": "c",
+        "label": {
+          "en": "Text friends or drop by a lively local meetup",
+          "ko": "친구들에게 연락하거나 활기찬 모임을 찾는다",
+          "ja": "友達に連絡するか、にぎやかな集まりに顔を出す",
+          "zh": "约朋友出来聚聚，或去参加热闹的线下活动",
+          "es": "Escribir a amigos o pasarme por un encuentro animado",
+          "fr": "Écrire à des amis ou rejoindre une sortie conviviale",
+          "de": "Freunden schreiben oder bei einem lebendigen Treff vorbeischauen",
+          "pt": "Mandar mensagem pros amigos ou ir a um encontro animado"
+        },
+        "weights": { "social": 2, "output": -1 }
+      },
+      {
+        "id": "d",
+        "label": {
+          "en": "Make a warm drink and unwind quietly on my own",
+          "ko": "따뜻한 음료를 내리고 혼자만의 조용한 시간을 보낸다",
+          "ja": "温かい飲み物をいれて、ひとりで静かにくつろぐ",
+          "zh": "泡杯热饮，一个人安安静静地放松充电",
+          "es": "Preparar una bebida caliente y relajarme a solas en silencio",
+          "fr": "Me préparer une boisson chaude et me détendre au calme seul",
+          "de": "Ein warmes Getränk machen und ganz ruhig für mich abschalten",
+          "pt": "Preparar uma bebida quente e relaxar em silêncio sozinho"
+        },
+        "weights": { "activity": -1, "social": -2 }
+      }
+    ]
+  },
+  {
+    "id": "q2",
+    "type": "trait",
+    "text": {
+      "en": "When you start something new, what excites you the most?",
+      "ko": "새로운 무언가를 시작할 때, 가장 설레는 순간은?",
+      "ja": "新しいことを始めるとき、一番ワクワクする瞬間は？",
+      "zh": "开始一项新尝试时，什么最让你兴奋？",
+      "es": "Cuando empiezas algo nuevo, ¿qué te emociona más?",
+      "fr": "Quand vous commencez une nouvelle activité, qu'est-ce qui vous enthousiasme le plus ?",
+      "de": "Wenn du etwas Neues anfängst, was begeistert dich am meisten?",
+      "pt": "Quando você começa algo novo, o que mais te empolga?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "en": "Researching gear specs, reviews, and pro techniques",
+          "ko": "장비 스펙과 리뷰, 입문 이론을 꼼꼼히 파고들 때",
+          "ja": "道具のスペックやレビュー、基礎理論をとことん調べるとき",
+          "zh": "研究装备参数、评测和专业技巧的时候",
+          "es": "Investigar especificaciones, reseñas y técnicas avanzadas",
+          "fr": "Comparer le matériel, lire des tests et étudier les techniques",
+          "de": "Equipment-Specs, Tests und Profi-Techniken recherchieren",
+          "pt": "Pesquisar especificações, reviews e técnicas avançadas"
+        },
+        "weights": { "mastery": 2, "activity": -1 }
+      },
+      {
+        "id": "b",
+        "label": {
+          "en": "Trying an unusual experience few people around me know",
+          "ko": "주변에 하는 사람이 거의 없는 색다른 경험에 도전할 때",
+          "ja": "周りにやっている人がほとんどいない珍しい体験に挑戦するとき",
+          "zh": "尝试身边几乎没人玩过的小众新鲜体验",
+          "es": "Probar una experiencia poco común que casi nadie conoce",
+          "fr": "Essayer une expérience insolite que peu de gens connaissent",
+          "de": "Etwas Ungewöhnliches ausprobieren, das kaum jemand kennt",
+          "pt": "Experimentar algo incomum que quase ninguém ao redor conhece"
+        },
+        "weights": { "novelty": 2, "output": -2 }
+      },
+      {
+        "id": "c",
+        "label": {
+          "en": "Keeping it effortless — zero pressure, pure refresh",
+          "ko": "복잡한 규칙 없이 가볍게 기분 전환만 할 때",
+          "ja": "難しいルールなしで、気軽に気分転換できるとき",
+          "zh": "没有任何心理负担，简简单单换个好心情",
+          "es": "Que sea sencillo y sin presión, solo para desconectar",
+          "fr": "Garder ça léger et sans pression, juste pour se changer les idées",
+          "de": "Ganz unkompliziert und ohne Druck, einfach zum Abschalten",
+          "pt": "Manter tudo leve e sem pressão, só para refrescar a mente"
+        },
+        "weights": { "mastery": -2, "novelty": -1 }
+      },
+      {
+        "id": "d",
+        "label": {
+          "en": "Joining a beginner group where everyone learns together",
+          "ko": "초보자 모임에 들어가 사람들과 함께 배우고 웃을 때",
+          "ja": "初心者クラスやサークルでみんなと一緒に学ぶとき",
+          "zh": "加入新手班或同好群，大家一起学一起笑",
+          "es": "Unirme a un grupo de principiantes donde todos aprenden juntos",
+          "fr": "Rejoindre un groupe de débutants pour apprendre ensemble",
+          "de": "Einer Anfängergruppe beitreten, in der alle zusammen lernen",
+          "pt": "Entrar num grupo de iniciantes para aprender junto com a galera"
+        },
+        "weights": { "social": 2, "novelty": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q3",
+    "type": "trait",
+    "text": {
+      "en": "After a great hobby session, what gives you the biggest rush of satisfaction?",
+      "ko": "취미 활동을 마친 뒤, 가장 큰 뿌듯함을 느끼는 순간은?",
+      "ja": "充実した趣味の時間のあと、一番達成感を感じるのは？",
+      "zh": "一次痛快的兴趣时光结束后，什么最让你有成就感？",
+      "es": "Después de una gran sesión de hobby, ¿qué te da la mayor satisfacción?",
+      "fr": "Après une super séance de loisir, qu'est-ce qui vous procure le plus de satisfaction ?",
+      "de": "Was gibt dir nach einer tollen Hobby-Session das größte Glücksgefühl?",
+      "pt": "Depois de uma ótima sessão de hobby, o que traz a maior sensação de realização?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "en": "Holding a finished piece, photo, dish, or artifact I created",
+          "ko": "내 손으로 완성한 작품·사진·요리 등 결과물을 눈으로 볼 때",
+          "ja": "自分で仕上げた作品・写真・料理などを手に取って眺めるとき",
+          "zh": "看着亲手做出来的成品、照片、料理或作品",
+          "es": "Tener en mis manos una pieza, foto, plato o creación terminada",
+          "fr": "Admirer un objet, une photo, un plat ou une création achevée",
+          "de": "Ein fertiges Werkstück, Foto oder Gericht in den Händen zu halten",
+          "pt": "Segurar uma peça, foto, prato ou criação pronta feita por mim"
+        },
+        "weights": { "output": 2, "mastery": 1 }
+      },
+      {
+        "id": "b",
+        "label": {
+          "en": "Feeling physically energized and pleasantly tired from moving",
+          "ko": "몸을 실컷 움직이고 개운한 피로감이 밀려올 때",
+          "ja": "思いきり体を動かして心地よい疲れを感じるとき",
+          "zh": "畅快活动身体后那种浑身舒畅的微疲惫感",
+          "es": "Sentirme con energía y agradablemente cansado tras moverme",
+          "fr": "Ressentir une bonne fatigue physique et un regain d'énergie",
+          "de": "Mich körperlich belebt und angenehm ausgepowert zu fühlen",
+          "pt": "Sentir o corpo energizado e aquele cansaço bom de se exercitar"
+        },
+        "weights": { "activity": 2, "output": -2 }
+      },
+      {
+        "id": "c",
+        "label": {
+          "en": "Great conversations and laughs shared with others",
+          "ko": "함께한 사람들과 웃고 교감한 기억이 남을 때",
+          "ja": "仲間と笑い合い、楽しい会話を交わせた余韻が残るとき",
+          "zh": "和大家聊得尽兴、笑声不断的美好回忆",
+          "es": "Las buenas charlas y risas compartidas con otras personas",
+          "fr": "Les bons échanges et les fous rires partagés avec d'autres",
+          "de": "Tolle Gespräche und gemeinsames Lachen mit anderen",
+          "pt": "Boas conversas e risadas compartilhadas com outras pessoas"
+        },
+        "weights": { "social": 2, "output": -1 }
+      },
+      {
+        "id": "d",
+        "label": {
+          "en": "Losing track of time in calm, uninterrupted solo flow",
+          "ko": "아무 방해 없이 혼자만의 평온한 몰입을 느꼈을 때",
+          "ja": "誰にも邪魔されず、時間を忘れて穏やかに没頭できたとき",
+          "zh": "不被打扰、独自沉浸到忘记时间的宁静心流",
+          "es": "Perder la noción del tiempo en un estado de calma a solas",
+          "fr": "Avoir perdu la notion du temps dans un calme absolu en solo",
+          "de": "Ununterbrochen im ruhigen Solo-Flow die Zeit vergessen zu haben",
+          "pt": "Perder a noção do tempo num fluxo calmo e ininterrupto sozinho"
+        },
+        "weights": { "social": -2, "output": -2 }
+      }
+    ]
+  },
+  {
+    "id": "q4",
+    "type": "trait",
+    "text": {
+      "en": "How do you feel about steep learning curves and specialized gear?",
+      "ko": "깊이 있는 기술과 전문 장비에 대해 어떻게 생각하나요?",
+      "ja": "奥深いテクニックや専用ギアについてどう思いますか？",
+      "zh": "对于有门槛的技巧和专业装备，你怎么看？",
+      "es": "¿Qué opinas sobre las curvas de aprendizaje exigentes y el equipo especializado?",
+      "fr": "Que pensez-vous des techniques exigeantes et du matériel spécialisé ?",
+      "de": "Wie stehst du zu anspruchsvollen Lernkurven und Spezialausrüstung?",
+      "pt": "O que você acha de curvas de aprendizado exigentes e equipamentos específicos?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "en": "Love it — dialing in tools and mastering details is half the fun",
+          "ko": "최고! 장비를 세팅하고 디테일을 파고드는 게 진짜 재미다",
+          "ja": "大好物！道具を最適化して細部を極めるのが醍醐味",
+          "zh": "太喜欢了！调校装备、抠细节本身就是一大半乐趣",
+          "es": "Me encanta: ajustar herramientas y dominar detalles es la mitad de la diversión",
+          "fr": "J'adore : régler le matériel et maîtriser les détails fait partie du plaisir",
+          "de": "Super – Ausrüstung optimieren und Details meistern macht den halben Spaß aus",
+          "pt": "Amo! Ajustar ferramentas e dominar detalhes é metade da diversão"
+        },
+        "weights": { "mastery": 2, "social": -1 }
+      },
+      {
+        "id": "b",
+        "label": {
+          "en": "I prefer learning skills actively outdoors through practice",
+          "ko": "책상머리 이론보다 밖에서 몸으로 부딪히며 익히는 편이다",
+          "ja": "机上の理論より、外で実際に体を動かしながら覚える派",
+          "zh": "相比看理论，更喜欢去户外边动边练、在实战中掌握",
+          "es": "Prefiero aprender habilidades al aire libre mediante práctica activa",
+          "fr": "Je préfère apprendre sur le terrain en pratiquant en plein air",
+          "de": "Ich lerne Fähigkeiten lieber aktiv draußen durch Ausprobieren",
+          "pt": "Prefiro aprender habilidades na prática, me mexendo ao ar livre"
+        },
+        "weights": { "activity": 2, "mastery": 1 }
+      },
+      {
+        "id": "c",
+        "label": {
+          "en": "Minimal gear, zero fuss — I want to start in 5 minutes",
+          "ko": "준비물은 최소로! 5분 만에 부담 없이 시작하는 게 좋다",
+          "ja": "道具は最小限！5分で手軽に始められるのが一番",
+          "zh": "越精简越好，最好5分钟零门槛就能直接上手",
+          "es": "Equipo mínimo y cero líos: quiero poder empezar en 5 minutos",
+          "fr": "Matériel minimal, zéro prise de tête : je veux démarrer en 5 minutes",
+          "de": "Minimales Equipment, null Aufwand – ich will in 5 Minuten loslegen",
+          "pt": "Mínimo de equipamento, zero complicação: quero começar em 5 minutos"
+        },
+        "weights": { "mastery": -2, "activity": -1 }
+      },
+      {
+        "id": "d",
+        "label": {
+          "en": "Give me a comforting, familiar rhythm over complex challenges",
+          "ko": "복잡한 도전보다는 익숙하고 편안한 루틴이 더 끌린다",
+          "ja": "複雑な挑戦より、落ち着く定番ルーティンのほうが好き",
+          "zh": "比起复杂挑战，我更喜欢熟悉、安心的日常节奏",
+          "es": "Prefiero un ritmo familiar y reconfortante antes que retos complejos",
+          "fr": "Je préfère un rythme familier et apaisant aux défis complexes",
+          "de": "Lieber ein vertrauter, wohltuender Rhythmus statt komplexer Hürden",
+          "pt": "Prefiro um ritmo familiar e acolhedor a desafios complexos"
+        },
+        "weights": { "mastery": -2, "novelty": -2 }
+      }
+    ]
+  },
+  {
+    "id": "q5",
+    "type": "trait",
+    "text": {
+      "en": "Picture your ideal hobby setting.",
+      "ko": "가장 이상적인 취미 공간은 어떤 모습인가요?",
+      "ja": "理想の趣味の空間を思い浮かべると、どんな場所ですか？",
+      "zh": "想象一下你最理想的兴趣场景是什么样的？",
+      "es": "Imagina el escenario ideal para tu hobby.",
+      "fr": "Imaginez le cadre idéal pour pratiquer votre loisir.",
+      "de": "Stell dir den idealen Ort für dein Hobby vor.",
+      "pt": "Imagine o cenário ideal para o seu hobby."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "en": "Wide-open parks, trails, water, or open sky",
+          "ko": "탁 트인 자연, 공원, 산책로, 야외 공간",
+          "ja": "開放的な公園、トレイル、水辺、広い空の下",
+          "zh": "开阔的公园、山林步道、水岸或蓝天之下",
+          "es": "Parques abiertos, senderos, agua o cielo despejado",
+          "fr": "Grands parcs, sentiers, bord de l'eau ou ciel ouvert",
+          "de": "Weite Parks, Wanderwege, Wasser oder freier Himmel",
+          "pt": "Parques abertos, trilhas, água ou céu aberto"
+        },
+        "weights": { "activity": 2, "novelty": 1 }
+      },
+      {
+        "id": "b",
+        "label": {
+          "en": "A cozy personal desk, workbench, or home studio corner",
+          "ko": "나만의 아늑한 책상, 작업대, 혹은 방 한켠",
+          "ja": "お気に入りのデスクや作業台、自宅の小さなアトリエ",
+          "zh": "家里温馨的专属书桌、工作台或小小创作角",
+          "es": "Un escritorio acogedor, banco de trabajo o rincón creativo en casa",
+          "fr": "Un bureau chaleureux, un établi ou un coin atelier chez moi",
+          "de": "Ein gemütlicher Schreibtisch, eine Werkbank oder eine Kreativ-Ecke",
+          "pt": "Uma mesa aconchegante, bancada ou cantinho criativo em casa"
+        },
+        "weights": { "activity": -2, "output": 2 }
+      },
+      {
+        "id": "c",
+        "label": {
+          "en": "A lively court, studio, cafe table, or community space",
+          "ko": "활기가 도는 체육관, 동호회, 커뮤니티 공간",
+          "ja": "活気あるコート、スタジオ、カフェ、コミュニティスペース",
+          "zh": "充满活力的球场、工作室、咖啡桌或同好聚会空间",
+          "es": "Una pista animada, estudio, mesa de café o espacio comunitario",
+          "fr": "Un terrain animé, un studio, un café ou un lieu associatif",
+          "de": "Ein lebendiger Sportplatz, ein Studio, ein Café oder Vereinsraum",
+          "pt": "Uma quadra animada, estúdio, mesa de café ou espaço comunitário"
+        },
+        "weights": { "social": 2, "activity": 1 }
+      },
+      {
+        "id": "d",
+        "label": {
+          "en": "A quiet, predictable corner where nobody interrupts my rhythm",
+          "ko": "방해받지 않고 익숙한 리듬을 지킬 수 있는 조용한 곳",
+          "ja": "誰にも邪魔されず自分のペースを保てる静かな場所",
+          "zh": "安静又熟悉的小角落，没人会打断我的节奏",
+          "es": "Un rincón tranquilo y predecible donde nadie interrumpa mi ritmo",
+          "fr": "Un coin calme et familier où personne ne casse mon rythme",
+          "de": "Eine ruhige, vertraute Ecke, in der niemand meinen Rhythmus stört",
+          "pt": "Um cantinho silencioso e previsível onde ninguém interrompa meu ritmo"
+        },
+        "weights": { "social": -2, "novelty": -2 }
+      }
+    ]
+  },
+  {
+    "id": "q6",
+    "type": "trait",
+    "text": {
+      "en": "A friend invites you to try an unfamiliar niche hobby this weekend. Your reaction?",
+      "ko": "친구가 주말에 처음 들어보는 생소한 취미를 같이 해보자고 합니다. 당신의 반응은?",
+      "ja": "友達から週末に聞いたこともないマイナーな趣味に誘われました。あなたの反応は？",
+      "zh": "朋友周末约你去体验一项你从未听说过的小众爱好，你的反应是？",
+      "es": "Un amigo te invita este fin de semana a probar un hobby muy poco conocido. ¿Cómo reaccionas?",
+      "fr": "Un ami vous propose ce week-end un loisir insolite que vous ne connaissez pas. Votre réaction ?",
+      "de": "Ein Freund lädt dich am Wochenende zu einem völlig unbekannten Nischen-Hobby ein. Deine Reaktion?",
+      "pt": "Um amigo te convida neste fim de semana para testar um hobby diferente que você nunca ouviu falar. Sua reação?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "en": "\"Count me in!\" I love jumping into fresh experiences",
+          "ko": "\"당장 가자!\" 남들이 잘 안 해본 새로운 경험은 무조건 환영",
+          "ja": "「行く行く！」新しい体験なら迷わず飛び込む",
+          "zh": "“算我一个！”特别喜欢尝试各种新鲜玩法",
+          "es": "\"¡Cuenta conmigo!\" Me encanta lanzarme a experiencias nuevas",
+          "fr": "« Carrément ! » J'adore plonger dans de nouvelles expériences",
+          "de": "„Bin dabei!“ Ich liebe es, mich in neue Erfahrungen zu stürzen",
+          "pt": "\"Tô dentro!\" Adoro me jogar em experiências novas"
+        },
+        "weights": { "novelty": 2, "social": 1 }
+      },
+      {
+        "id": "b",
+        "label": {
+          "en": "\"Intriguing — let me study the rules and basics first\"",
+          "ko": "\"흥미로운데? 먼저 규칙이랑 기초부터 찾아보고 갈게\"",
+          "ja": "「面白そう！まずルールと基本を予習していくよ」",
+          "zh": "“挺有意思的，我先查查规则和入门攻略再去”",
+          "es": "\"Qué curioso… déjame investigar primero las reglas y lo básico\"",
+          "fr": "« Intéressant ! Laisse-moi d'abord potasser les règles et les bases »",
+          "de": "„Spannend – ich lese mich erst mal in die Regeln und Grundlagen ein“",
+          "pt": "\"Interessante! Deixa eu pesquisar as regras e o básico antes\""
+        },
+        "weights": { "novelty": 1, "mastery": 2 }
+      },
+      {
+        "id": "c",
+        "label": {
+          "en": "\"Sounds great if we actually make something to keep\"",
+          "ko": "\"직접 무언가를 만들어서 가져올 수 있는 거라면 좋아!\"",
+          "ja": "「何か作って持ち帰れる系ならぜひ行きたい！」",
+          "zh": "“如果能亲手做个作品带回家，那必须去！”",
+          "es": "\"Genial si salimos con algo hecho por nosotros para llevar a casa\"",
+          "fr": "« Super si on fabrique quelque chose de concret à rapporter ! »",
+          "de": "„Klingt super, wenn wir dabei etwas Selbstgemachtes mitnehmen können“",
+          "pt": "\"Ótimo se a gente realmente fizer algo para levar pra casa!\""
+        },
+        "weights": { "output": 1, "activity": -1 }
+      },
+      {
+        "id": "d",
+        "label": {
+          "en": "\"Pass — I'd rather stick to my usual solo recharge plan\"",
+          "ko": "\"고마운데, 이번 주말은 익숙한 내 루틴대로 혼자 쉴래\"",
+          "ja": "「ありがとう、でも今週末はいつものひとり時間でのんびりしたいな」",
+          "zh": "“谢啦，这周末还是想按习惯一个人宅着充充电”",
+          "es": "\"Paso, prefiero seguir con mi plan habitual de recargar pilas a solas\"",
+          "fr": "« Merci, mais je préfère garder mon programme solo habituel »",
+          "de": "„Lieber nicht – ich bleibe am Wochenende bei meinem gewohnten Solo-Programm“",
+          "pt": "\"Passo, prefiro seguir meu plano habitual de recarregar sozinho\""
+        },
+        "weights": { "novelty": -2, "social": -2 }
+      }
+    ]
+  },
+  {
+    "id": "q7",
+    "type": "trait",
+    "text": {
+      "en": "When you hit a frustrating plateau or mistake in a hobby, how do you respond?",
+      "ko": "취미를 하다가 벽에 부딪히거나 실패했을 때, 당신의 스타일은?",
+      "ja": "趣味で壁にぶつかったり失敗したりしたとき、どう向き合いますか？",
+      "zh": "在兴趣中遇到瓶颈或失败时，你通常会怎么应对？",
+      "es": "Cuando te estancas o cometes un error frustrante en un hobby, ¿cómo respondes?",
+      "fr": "Quand vous bloquez ou ratez quelque chose dans un loisir, comment réagissez-vous ?",
+      "de": "Wie reagierst du, wenn du bei einem Hobby feststeckst oder Fehler machst?",
+      "pt": "Quando você empaca ou erra em um hobby, como costuma reagir?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "en": "Diagnose the problem solo and iterate until I nail it",
+          "ko": "혼자 원인을 분석하고 세팅을 바꿔가며 해결될 때까지 파고든다",
+          "ja": "ひとりで原因を分析し、納得いくまで試行錯誤を繰り返す",
+          "zh": "独自复盘原因、微调参数，直到彻底攻克为止",
+          "es": "Analizo el fallo a solas e itero hasta dominarlo",
+          "fr": "J'analyse le problème seul et j'itère jusqu'à réussir",
+          "de": "Ich analysiere das Problem allein und tüftle, bis es klappt",
+          "pt": "Analiso o problema sozinho e vou ajustando até acertar"
+        },
+        "weights": { "mastery": 2, "social": -2 }
+      },
+      {
+        "id": "b",
+        "label": {
+          "en": "Ask clubmates, a mentor, or a community for tips",
+          "ko": "동호회나 커뮤니티, 고수들에게 물어보며 함께 풀어간다",
+          "ja": "仲間や先生、コミュニティに相談してヒントをもらう",
+          "zh": "请教同好、前辈或社区里的朋友，一起找办法",
+          "es": "Pido consejos a compañeros, un mentor o una comunidad",
+          "fr": "Je demande conseil à un club, un mentor ou une communauté",
+          "de": "Ich frage Vereinskollegen, Mentoren oder die Community um Tipps",
+          "pt": "Peço dicas para colegas de grupo, um mentor ou a comunidade"
+        },
+        "weights": { "social": 2, "mastery": 1 }
+      },
+      {
+        "id": "c",
+        "label": {
+          "en": "Laugh it off — hobbies shouldn't feel like homework",
+          "ko": "취미가 숙제처럼 느껴지면 안 되지! 가볍게 넘기고 편하게 즐긴다",
+          "ja": "笑い飛ばす！趣味は宿題じゃないから気楽に楽しむ",
+          "zh": "一笑而过——爱好又不是写作业，开心最重要",
+          "es": "Me río y sigo: un hobby no debería sentirse como una obligación",
+          "fr": "J'en ris : un loisir ne doit jamais ressembler à un devoir",
+          "de": "Ich lache drüber – ein Hobby soll sich nicht wie Hausaufgaben anfühlen",
+          "pt": "Dou risada e sigo leve — hobby não é dever de casa"
+        },
+        "weights": { "mastery": -2, "output": -2 }
+      },
+      {
+        "id": "d",
+        "label": {
+          "en": "Treat it as a creative detour and try an unexpected twist",
+          "ko": "실수도 실험의 일부! 아예 색다른 방식이나 변주를 시도한다",
+          "ja": "失敗も実験のうち！思い切って別のやり方やアレンジを試す",
+          "zh": "把失误当成灵感岔路，干脆换个意想不到的新玩法",
+          "es": "Lo tomo como un desvío creativo y pruebo un giro inesperado",
+          "fr": "J'en fais un détour créatif et je tente une approche inattendue",
+          "de": "Ich sehe es als kreativen Umweg und probiere etwas völlig anderes",
+          "pt": "Encaro como um desvio criativo e testo uma virada inesperada"
+        },
+        "weights": { "novelty": 2, "output": 1 }
+      }
+    ]
+  },
+  {
+    "id": "q8",
+    "type": "trait",
+    "text": {
+      "en": "Which kind of video or article keeps you hooked the longest?",
+      "ko": "유튜브나 글 중에서 가장 시간 가는 줄 모르고 보게 되는 콘텐츠는?",
+      "ja": "動画や記事で、つい時間を忘れて見入ってしまうジャンルは？",
+      "zh": "哪类视频或文章最容易让你一看就停不下来？",
+      "es": "¿Qué tipo de vídeo o artículo te engancha durante más tiempo?",
+      "fr": "Quel type de vidéo ou d'article vous captive le plus longtemps ?",
+      "de": "Welche Art von Videos oder Artikeln fesselt dich am längsten?",
+      "pt": "Que tipo de vídeo ou artigo prende sua atenção por mais tempo?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "en": "Satisfying timelapses of crafting, cooking, or drawing from scratch",
+          "ko": "처음부터 끝까지 무언가를 뚝딱 완성하는 제작·요리·그림 타임랩스",
+          "ja": "ものづくり・料理・イラストが完成していくタイムラプス",
+          "zh": "从零到成品的手工、烘焙或绘画延时视频",
+          "es": "Timelapses satisfactorios creando, cocinando o dibujando desde cero",
+          "fr": "Des timelapses satisfaisants de création, cuisine ou dessin",
+          "de": "Befriedigende Zeitraffer vom Basteln, Kochen oder Zeichnen",
+          "pt": "Timelapses satisfatórios de artesanato, culinária ou desenho do zero"
+        },
+        "weights": { "output": 2, "activity": -2 }
+      },
+      {
+        "id": "b",
+        "label": {
+          "en": "Outdoor adventures, trail vlogs, and sports highlights",
+          "ko": "아웃도어 탐험 브이로그, 러닝·스포츠 하이라이트",
+          "ja": "アウトドア冒険Vlog、トレイルやスポーツのハイライト",
+          "zh": "户外探险 Vlog、徒步穿越与运动高光集锦",
+          "es": "Aventuras al aire libre, vlogs de rutas y resúmenes deportivos",
+          "fr": "Aventures en plein air, vlogs de randonnée et temps forts sportifs",
+          "de": "Outdoor-Abenteuer, Trail-Vlogs und Sport-Highlights",
+          "pt": "Aventuras ao ar livre, vlogs de trilhas e melhores momentos esportivos"
+        },
+        "weights": { "activity": 2, "output": -2 }
+      },
+      {
+        "id": "c",
+        "label": {
+          "en": "Deep technical breakdowns, gear comparisons, and strategy guides",
+          "ko": "전문가의 심층 분석, 장비 비교 리뷰, 테크닉 가이드",
+          "ja": "専門的な徹底解説、ギア比較レビュー、戦略ガイド",
+          "zh": "硬核原理拆解、装备横评与进阶攻略",
+          "es": "Análisis técnicos profundos, comparativas de equipo y guías estratégicas",
+          "fr": "Analyses techniques poussées, comparatifs matériel et guides stratégiques",
+          "de": "Tiefgehende Technik-Analysen, Gear-Vergleiche und Strategie-Guides",
+          "pt": "Análises técnicas profundas, comparativos de gear e guias estratégicos"
+        },
+        "weights": { "mastery": 2, "social": -1 }
+      },
+      {
+        "id": "d",
+        "label": {
+          "en": "Cozy everyday rituals and calm, comforting vlogs",
+          "ko": "소소하고 편안한 일상 루틴, 마음이 차분해지는 힐링 콘텐츠",
+          "ja": "穏やかな日常ルーティンや心が落ち着く癒やし系Vlog",
+          "zh": "舒适治愈的日常仪式感与慢节奏生活 Vlog",
+          "es": "Rutinas cotidianas acogedoras y vlogs tranquilos y reconfortantes",
+          "fr": "Rituels du quotidien chaleureux et vlogs doux et apaisants",
+          "de": "Gemütliche Alltagsroutinen und ruhige, entspannende Vlogs",
+          "pt": "Rituais aconchegantes do dia a dia e vlogs calmos e reconfortantes"
+        },
+        "weights": { "novelty": -2, "mastery": -2 }
+      }
+    ]
+  },
+  {
+    "id": "q9",
+    "type": "trait",
+    "text": {
+      "en": "What role do other people play in your ideal hobby?",
+      "ko": "이상적인 취미 생활에서 '다른 사람'은 어떤 존재인가요?",
+      "ja": "理想の趣味において「他の人」はどんな存在ですか？",
+      "zh": "在你理想的兴趣生活里，“其他人”扮演什么角色？",
+      "es": "¿Qué papel juegan otras personas en tu hobby ideal?",
+      "fr": "Quel rôle jouent les autres dans votre loisir idéal ?",
+      "de": "Welche Rolle spielen andere Menschen bei deinem idealen Hobby?",
+      "pt": "Qual papel outras pessoas têm no seu hobby ideal?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "en": "Essential — shared energy, rallies, or teamwork double the fun",
+          "ko": "핵심! 함께 호흡을 맞추고 교감해야 재미가 두 배가 된다",
+          "ja": "必須！一体感やラリー、チームワークがあってこそ楽しさ倍増",
+          "zh": "核心所在！一起配合互动、分享热情，快乐直接翻倍",
+          "es": "Esencial: la energía compartida o el trabajo en equipo duplican la diversión",
+          "fr": "Essentiel : l'énergie collective et l'esprit d'équipe doublent le plaisir",
+          "de": "Unverzichtbar – gemeinsame Energie und Teamwork verdoppeln den Spaß",
+          "pt": "Essencial — energia compartilhada e jogo em equipe dobram a diversão"
+        },
+        "weights": { "social": 2, "output": -1 }
+      },
+      {
+        "id": "b",
+        "label": {
+          "en": "Optional — I like creating solo and sharing finished work later",
+          "ko": "가끔이면 충분! 작업은 혼자 하고, 완성작만 가끔 공유하고 싶다",
+          "ja": "たまにでOK！制作はひとりで集中し、完成後に少し共有したい",
+          "zh": "偶尔就好！喜欢独自创作，做好后再把成品分享给大家",
+          "es": "Opcional: prefiero crear a solas y mostrar el resultado después",
+          "fr": "Optionnel : j'aime créer seul puis partager le résultat fini",
+          "de": "Optional – ich erschaffe gern allein und zeige später das Ergebnis",
+          "pt": "Opcional — curto criar sozinho e mostrar o resultado depois"
+        },
+        "weights": { "social": -1, "output": 2 }
+      },
+      {
+        "id": "c",
+        "label": {
+          "en": "Minimal — my hobby is sacred solo recharge time",
+          "ko": "최소화! 취미는 관계에서 벗어나 혼자 충전하는 시간이다",
+          "ja": "最小限！趣味は人間関係から離れてひとりで充電する聖域",
+          "zh": "越少越好！兴趣是脱离社交、独自回血的专属时间",
+          "es": "Mínimo: mi hobby es tiempo sagrado para recargar energía a solas",
+          "fr": "Minimal : mon loisir est un moment sacré pour recharger seul",
+          "de": "Minimal – mein Hobby ist meine heilige Solo-Zeit zum Auftanken",
+          "pt": "Mínimo — meu hobby é um tempo sagrado para recarregar sozinho"
+        },
+        "weights": { "social": -2, "activity": -2 }
+      },
+      {
+        "id": "d",
+        "label": {
+          "en": "Great for swapping tips and exploring hidden gems together",
+          "ko": "정보를 나누거나 새로운 장소·취미를 같이 탐험할 때 즐겁다",
+          "ja": "情報交換したり、穴場や新しい趣味を一緒に開拓できると楽しい",
+          "zh": "用来交流心得、一起探店或发掘小众玩法最棒了",
+          "es": "Genial para intercambiar trucos y descubrir lugares o joyas ocultas juntos",
+          "fr": "Idéal pour échanger des astuces et découvrir des pépites ensemble",
+          "de": "Super zum Tipps-Austauschen und gemeinsamen Entdecken neuer Spots",
+          "pt": "Ótimo para trocar dicas e descobrir lugares e novidades juntos"
+        },
+        "weights": { "social": 1, "novelty": 2 }
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "type": "trait",
+    "text": {
+      "en": "Fast-forward 6 months with your new hobby. What would make you happiest?",
+      "ko": "6개월 뒤, 새 취미가 자리 잡은 내 모습을 상상한다면 어떤 장면이 가장 좋을까요?",
+      "ja": "6か月後、新しい趣味が定着した自分。どんな姿が一番うれしいですか？",
+      "zh": "快进到6个月后，新爱好已经融入生活，哪种画面最让你开心？",
+      "es": "Adelanta 6 meses con tu nuevo hobby. ¿Qué te haría más feliz?",
+      "fr": "Projetez-vous 6 mois plus tard avec votre nouveau loisir. Qu'est-ce qui vous rendrait le plus heureux ?",
+      "de": "Spul 6 Monate mit deinem neuen Hobby vor. Was würde dich am glücklichsten machen?",
+      "pt": "Avance 6 meses com seu novo hobby. O que te deixaria mais feliz?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "en": "A shelf, album, or portfolio filled with things I personally made",
+          "ko": "내가 직접 만든 결과물과 작품들이 차곡차곡 쌓여 있는 모습",
+          "ja": "自分で作った作品やアルバムが棚にずらりと並んでいる姿",
+          "zh": "架子、相册或作品集里装满自己亲手完成的成果",
+          "es": "Una estantería, álbum o portafolio lleno de cosas hechas por mí",
+          "fr": "Une étagère, un album ou un portfolio rempli de mes créations",
+          "de": "Ein Regal, Album oder Portfolio voller selbstgemachter Werke",
+          "pt": "Uma estante, álbum ou portfólio cheio de coisas feitas por mim"
+        },
+        "weights": { "output": 2, "novelty": -1 }
+      },
+      {
+        "id": "b",
+        "label": {
+          "en": "Feeling fitter, more energized, and spending weekends outdoors",
+          "ko": "체력이 좋아지고 주말마다 야외로 나가는 활기찬 생활 패턴",
+          "ja": "体力がついて元気になり、週末を外で満喫している生活",
+          "zh": "体能变好、精力充沛，周末经常奔向户外阳光",
+          "es": "Sentirme más en forma, con energía y pasando fines de semana al aire libre",
+          "fr": "Me sentir plus en forme, dynamique et passer mes week-ends dehors",
+          "de": "Mich fitter und vitaler zu fühlen und Wochenenden draußen zu verbringen",
+          "pt": "Estar mais disposto, em forma e curtindo os fins de semana ao ar livre"
+        },
+        "weights": { "activity": 2, "output": -2 }
+      },
+      {
+        "id": "c",
+        "label": {
+          "en": "Having a surprising niche skill that makes people say \"Whoa, you do that?\"",
+          "ko": "\"와, 그런 것도 해?\" 소리 듣는 나만의 독특한 특기가 생긴 모습",
+          "ja": "「えっ、そんなこともできるの!?」と驚かれるユニークな特技が身についている",
+          "zh": "拥有一项让人惊呼“哇，你居然会这个！”的酷炫小众技能",
+          "es": "Tener una habilidad sorprendente que haga decir a todos: \"¿En serio haces eso?\"",
+          "fr": "Avoir un talent insolite qui fait dire aux gens : « Sérieux, tu fais ça ?! »",
+          "de": "Eine überraschende Nischenfähigkeit, bei der alle staunen: „Wow, du machst das?“",
+          "pt": "Ter uma habilidade diferente que faz todo mundo dizer: \"Uau, você faz isso?\""
+        },
+        "weights": { "novelty": 2, "mastery": 1 }
+      },
+      {
+        "id": "d",
+        "label": {
+          "en": "A gentle, stress-free ritual that reliably calms my mind",
+          "ko": "부담 없이 꾸준히 마음을 다독여 주는 소소한 일상 루틴",
+          "ja": "無理なく続いて心を落ち着けてくれる、穏やかな日常ルーティン",
+          "zh": "养成一个毫无压力、每天都能安抚情绪的治愈小习惯",
+          "es": "Un ritual suave y sin estrés que calme mi mente con constancia",
+          "fr": "Un rituel doux et sans stress qui apaise durablement mon esprit",
+          "de": "Ein sanftes, stressfreies Ritual, das meinen Kopf verlässlich beruhigt",
+          "pt": "Um ritual leve e sem estresse que acalma minha mente com constância"
+        },
+        "weights": { "mastery": -2, "novelty": -2 }
+      }
+    ]
+  },
+  {
+    "id": "q11",
+    "type": "filter",
+    "filterField": "budgetTier",
+    "text": {
+      "en": "What is your comfortable starter or monthly hobby budget?",
+      "ko": "부담 없이 시작할 수 있는 초기/월간 취미 예산은 어느 정도인가요?",
+      "ja": "無理なく始められる初期費用・月額の予算はどれくらいですか？",
+      "zh": "你觉得轻松无压力的入门或每月兴趣预算是多少？",
+      "es": "¿Cuál es tu presupuesto cómodo inicial o mensual para un hobby?",
+      "fr": "Quel budget mensuel ou de départ vous semble confortable ?",
+      "de": "Welches Start- oder Monatsbudget fühlt sich für dein Hobby angenehm an?",
+      "pt": "Qual orçamento inicial ou mensal é confortável para você?"
+    },
+    "options": [
+      {
+        "id": "tier1",
+        "label": {
+          "en": "Low ($0 – $30) — Keep it super affordable",
+          "ko": "가볍게 시작 (무료 ~ 3만 원)",
+          "ja": "低予算（無料 〜 ¥4,000）— まずは気軽に",
+          "zh": "低预算（免费 – ¥200）— 轻装上阵",
+          "es": "Bajo ($0 – $30) — Muy económico",
+          "fr": "Petit budget (0 € – 30 €) — Très accessible",
+          "de": "Günstig (0 € – 30 €) — Möglichst preiswert",
+          "pt": "Baixo (R$ 0 – R$ 150) — Super acessível"
+        },
+        "value": 1
+      },
+      {
+        "id": "tier2",
+        "label": {
+          "en": "Moderate ($30 – $100) — Happy to buy solid starter gear",
+          "ko": "적당한 투자 (3만 ~ 10만 원)",
+          "ja": "ほどほど（¥4,000 〜 ¥15,000）— 基本の道具は揃えたい",
+          "zh": "适中（¥200 – ¥700）— 愿意购入靠谱的入门装备",
+          "es": "Moderado ($30 – $100) — Dispuesto a comprar buen equipo inicial",
+          "fr": "Modéré (30 € – 100 €) — Prêt à acheter du bon matériel de départ",
+          "de": "Mittel (30 € – 100 €) — Gern für solide Einsteiger-Ausrüstung",
+          "pt": "Moderado (R$ 150 – R$ 500) — Topo investir num bom kit inicial"
+        },
+        "value": 2
+      },
+      {
+        "id": "tier3",
+        "label": {
+          "en": "Flexible ($100+) — Open to quality equipment or classes",
+          "ko": "장비·레슨 투자 OK (10만 원 이상)",
+          "ja": "こだわり派（¥15,000以上）— 本格ギアやレッスンもOK",
+          "zh": "充裕（¥700以上）— 愿意投资专业器材或课程",
+          "es": "Flexible ($100+) — Abierto a equipo de calidad o clases",
+          "fr": "Flexible (100 €+) — Ouvert au matériel de qualité ou aux cours",
+          "de": "Flexibel (100 €+) — Offen für hochwertiges Equipment oder Kurse",
+          "pt": "Flexível (R$ 500+) — Aberto a equipamentos de qualidade ou aulas"
+        },
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": "q12",
+    "type": "filter",
+    "filterField": "timePerSession",
+    "text": {
+      "en": "How much time can you typically dedicate in a single session?",
+      "ko": "보통 한 번 취미를 즐길 때 투자할 수 있는 시간은?",
+      "ja": "1回の趣味に充てられる時間はどのくらいですか？",
+      "zh": "你每次通常能为兴趣腾出多少时间？",
+      "es": "¿Cuánto tiempo puedes dedicar normalmente en una sola sesión?",
+      "fr": "Combien de temps pouvez-vous généralement consacrer à une séance ?",
+      "de": "Wie viel Zeit kannst du pro Session normalerweise einplanen?",
+      "pt": "Quanto tempo você costuma ter disponível por sessão?"
+    },
+    "options": [
+      {
+        "id": "time1",
+        "label": {
+          "en": "Short (< 30 min) — Quick pockets of time on weekdays",
+          "ko": "짧게 자주 (30분 미만)",
+          "ja": "短め（30分未満）— 平日のスキマ時間でコツコツ",
+          "zh": "短时（30分钟以内）— 利用平日碎片时间",
+          "es": "Corto (< 30 min) — Ratos breves entre semana",
+          "fr": "Court (< 30 min) — Petits créneaux en semaine",
+          "de": "Kurz (< 30 Min.) — Kurze Zeitfenster unter der Woche",
+          "pt": "Curto (< 30 min) — Brechas rápidas durante a semana"
+        },
+        "value": 1
+      },
+      {
+        "id": "time2",
+        "label": {
+          "en": "Medium (1 – 2 hours) — A focused evening or weekend block",
+          "ko": "적당히 몰입 (1 ~ 2시간)",
+          "ja": "標準（1 〜 2時間）— 平日夜や週末にしっかり集中",
+          "zh": "适中（1 – 2小时）— 晚上或周末的一段专注时光",
+          "es": "Medio (1 – 2 h) — Una tarde o bloque de fin de semana",
+          "fr": "Moyen (1 – 2 h) — Une soirée ou un créneau le week-end",
+          "de": "Mittel (1 – 2 Std.) — Ein fokussierter Abend oder Wochenend-Block",
+          "pt": "Médio (1 – 2 h) — Uma noite ou bloco focado no fim de semana"
+        },
+        "value": 2
+      },
+      {
+        "id": "time3",
+        "label": {
+          "en": "Long (Half-day+) — Deep weekend immersion or day trips",
+          "ko": "여유롭게 푹 (반나절 이상)",
+          "ja": "たっぷり（半日以上）— 週末にどっぷり没頭・お出かけ",
+          "zh": "充裕（半天以上）— 周末深度沉浸或短途出游",
+          "es": "Largo (Medio día+) — Inmersión profunda o escapadas de fin de semana",
+          "fr": "Long (Demi-journée+) — Immersion profonde ou sorties le week-end",
+          "de": "Lang (Halber Tag+) — Tiefes Eintauchen oder Tagesausflüge",
+          "pt": "Longo (Meio dia+) — Imersão profunda ou passeios de fim de semana"
+        },
+        "value": 3
+      }
+    ]
+  }
+]

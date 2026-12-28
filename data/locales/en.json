@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "language": "en",
+    "label": "English"
+  },
+  "intro": {
+    "badge": "Open Source · MIT",
+    "headline": "Find Your True Hobby Personality in 1 Minute",
+    "subheadline": "A 5-axis open-source matching test that pairs your natural rhythm, budget, and time with hobbies you will actually stick with.",
+    "metaTime": "1 min (12 questions)",
+    "metaNoLogin": "No login required",
+    "metaOpenSource": "Open-source on GitHub",
+    "ctaStart": "Start the Test"
+  },
+  "quiz": {
+    "back": "Back",
+    "questionProgress": "{current} / {total}",
+    "filterHint": "Reality Check · Helps rank hobbies that fit your real schedule & budget"
+  },
+  "axes": {
+    "activity": {
+      "label": "Activity",
+      "low": "Calm / Indoor",
+      "high": "Active / Outdoor"
+    },
+    "output": {
+      "label": "Output",
+      "low": "Process & Experience",
+      "high": "Creation & Output"
+    },
+    "mastery": {
+      "label": "Mastery",
+      "low": "Casual Refresh",
+      "high": "Deep Gear & Theory"
+    },
+    "social": {
+      "label": "Social",
+      "low": "Solo Focus",
+      "high": "Group & Community"
+    },
+    "novelty": {
+      "label": "Novelty",
+      "low": "Familiar Routine",
+      "high": "Unconventional Challenge"
+    }
+  },
+  "constraints": {
+    "budget": {
+      "1": "$0 – $30",
+      "2": "$30 – $100",
+      "3": "$100+"
+    },
+    "time": {
+      "1": "< 30 min",
+      "2": "1 – 2 hrs",
+      "3": "Half-day+"
+    },
+    "space": {
+      "indoor": "Indoor",
+      "outdoor": "Outdoor",
+      "both": "Indoor & Outdoor"
+    }
+  },
+  "tiers": {
+    "bestMatch": {
+      "badge": "Best Match",
+      "subtitle": "Closest overall fit for your traits, budget, and time"
+    },
+    "hiddenGem": {
+      "badge": "Hidden Gem",
+      "subtitle": "High-compatibility niche hobby you might not have considered"
+    },
+    "lowBarrier": {
+      "badge": "Low Barrier",
+      "subtitle": "Budget-friendly & quick to try this week"
+    }
+  },
+  "result": {
+    "yourPersona": "Your Hobby Persona",
+    "traitProfile": "5-Axis Trait Profile",
+    "recommendationsTitle": "Your 3-Tier Hobby Matches",
+    "matchRate": "{score}% Match",
+    "btnGuide": "View related posts",
+    "btnSearch": "Search for posts",
+    "btnTroubleshooting": "Beginner Mistakes",
+    "gearTitle": "Starter Gear Picks",
+    "shareStory": "Save 9:16 Story Card",
+    "shareFeed": "Save 1:1 Feed Card",
+    "copyLink": "Copy Result Link",
+    "copied": "Link copied!",
+    "shareX": "Share on X",
+    "shareThreads": "Share on Threads",
+    "shareCopy": "My hobby persona is \"{persona}\"! Best match: {hobby} ({score}%) 🎯",
+    "retake": "Retake Test",
+    "ossBannerTitle": "Missing your favorite hobby?",
+    "ossBannerBody": "open-hobby-test is 100% open source. Suggest a hobby or submit a PR on GitHub — no coding required!",
+    "ossBannerCta": "Suggest a Hobby on GitHub",
+    "watermark": "brog.app/quiz · open-hobby-test"
+  }
+}

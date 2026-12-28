@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "language": "zh",
+    "label": "简体中文"
+  },
+  "intro": {
+    "badge": "开源项目 · MIT",
+    "headline": "1分钟测出真正适合你的兴趣人格",
+    "subheadline": "基于5维兴趣模型与真实预算、时间条件，帮你找到不会三分钟热度的理想爱好。",
+    "metaTime": "约1分钟（共12题）",
+    "metaNoLogin": "无需登录，立即开始",
+    "metaOpenSource": "GitHub 开源项目",
+    "ctaStart": "开始测试"
+  },
+  "quiz": {
+    "back": "上一题",
+    "questionProgress": "{current} / {total}",
+    "filterHint": "现实条件评估 · 优先推荐符合你预算和时间的兴趣"
+  },
+  "axes": {
+    "activity": {
+      "label": "活跃度",
+      "low": "安静 · 室内",
+      "high": "活力 · 户外"
+    },
+    "output": {
+      "label": "创作欲",
+      "low": "重过程与体验",
+      "high": "重作品与产出"
+    },
+    "mastery": {
+      "label": "钻研度",
+      "low": "轻松换心情",
+      "high": "深挖装备与理论"
+    },
+    "social": {
+      "label": "社交性",
+      "low": "独处专注",
+      "high": "结伴交流"
+    },
+    "novelty": {
+      "label": "探索欲",
+      "low": "熟悉日常节奏",
+      "high": "新鲜小众挑战"
+    }
+  },
+  "constraints": {
+    "budget": {
+      "1": "免费 – ¥200",
+      "2": "¥200 – ¥700",
+      "3": "¥700以上"
+    },
+    "time": {
+      "1": "30分钟以内",
+      "2": "1 – 2小时",
+      "3": "半天以上"
+    },
+    "space": {
+      "indoor": "室内",
+      "outdoor": "户外",
+      "both": "室内外皆可"
+    }
+  },
+  "tiers": {
+    "bestMatch": {
+      "badge": "最佳匹配",
+      "subtitle": "综合性格、预算与时间最契合的首选兴趣"
+    },
+    "hiddenGem": {
+      "badge": "小众宝藏",
+      "subtitle": "与你高度契合、却可能从未想过的独特爱好"
+    },
+    "lowBarrier": {
+      "badge": "轻松上手",
+      "subtitle": "低预算、耗时短，本周就能立刻尝试"
+    }
+  },
+  "result": {
+    "yourPersona": "你的兴趣人格",
+    "traitProfile": "5维兴趣特质图谱",
+    "recommendationsTitle": "为你定制的3层兴趣推荐",
+    "matchRate": "匹配度 {score}%",
+    "btnGuide": "查看相关帖子",
+    "btnSearch": "搜索帖子",
+    "btnTroubleshooting": "新手避坑指南",
+    "gearTitle": "入门装备推荐",
+    "shareStory": "保存 9:16 竖版卡片",
+    "shareFeed": "保存 1:1 方形卡片",
+    "copyLink": "复制结果链接",
+    "copied": "链接已复制！",
+    "shareX": "分享到 X",
+    "shareThreads": "分享到 Threads",
+    "shareCopy": "我的兴趣人格是「{persona}」！最佳匹配：{hobby}（{score}%）🎯",
+    "retake": "重新测试",
+    "ossBannerTitle": "没有看到你喜欢的兴趣？",
+    "ossBannerBody": "open-hobby-test 完全开源。即使不会写代码，也可以在 GitHub 上直接提议添加新爱好！",
+    "ossBannerCta": "在 GitHub 提议新兴趣",
+    "watermark": "brog.app/quiz · open-hobby-test"
+  }
+}

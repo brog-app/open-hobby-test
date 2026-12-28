@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+src/data.generated.ts
+.DS_Store
+Thumbs.db
+*.log
+*.tgz
+npm-debug.log*
+.env
+.env.*

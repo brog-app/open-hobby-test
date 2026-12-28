@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "language": "ja",
+    "label": "日本語"
+  },
+  "intro": {
+    "badge": "オープンソース · MIT",
+    "headline": "1分で見つかる、本当の趣味タイプ診断",
+    "subheadline": "5つの傾向軸と予算・時間をもとに、三日坊主にならず長く楽しめる趣味を提案するオープンソース診断です。",
+    "metaTime": "約1分（全12問）",
+    "metaNoLogin": "ログイン不要ですぐ開始",
+    "metaOpenSource": "GitHubオープンソース",
+    "ctaStart": "診断をはじめる"
+  },
+  "quiz": {
+    "back": "前の質問",
+    "questionProgress": "{current} / {total}",
+    "filterHint": "リアル条件チェック · 予算と時間に合う趣味を優先的に提案します"
+  },
+  "axes": {
+    "activity": {
+      "label": "活動性",
+      "low": "静か・インドア",
+      "high": "アクティブ・アウトドア"
+    },
+    "output": {
+      "label": "創作性",
+      "low": "体験・プロセス重視",
+      "high": "作品・アウトプット重視"
+    },
+    "mastery": {
+      "label": "探究心",
+      "low": "気楽なリフレッシュ",
+      "high": "道具・理論をとことん追求"
+    },
+    "social": {
+      "label": "社交性",
+      "low": "ひとりで集中",
+      "high": "仲間と交流"
+    },
+    "novelty": {
+      "label": "新規性",
+      "low": "慣れたルーティン",
+      "high": "ユニークな挑戦"
+    }
+  },
+  "constraints": {
+    "budget": {
+      "1": "無料 〜 ¥4,000",
+      "2": "¥4,000 〜 ¥15,000",
+      "3": "¥15,000以上"
+    },
+    "time": {
+      "1": "30分未満",
+      "2": "1 〜 2時間",
+      "3": "半日以上"
+    },
+    "space": {
+      "indoor": "インドア",
+      "outdoor": "アウトドア",
+      "both": "屋内・屋外どちらも"
+    }
+  },
+  "tiers": {
+    "bestMatch": {
+      "badge": "ベストマッチ",
+      "subtitle": "性格・予算・時間のすべてに最もフィットする第1候補"
+    },
+    "hiddenGem": {
+      "badge": "隠れた名趣味",
+      "subtitle": "相性抜群なのにまだ試していないかもしれないニッチな趣味"
+    },
+    "lowBarrier": {
+      "badge": "気軽にスタート",
+      "subtitle": "低予算＆短時間で今週すぐに始められる趣味"
+    }
+  },
+  "result": {
+    "yourPersona": "あなたの趣味ペルソナ",
+    "traitProfile": "5軸趣味タイププロフィール",
+    "recommendationsTitle": "あなたへのおすすめ3選",
+    "matchRate": "マッチ度 {score}%",
+    "btnGuide": "関連記事を見る",
+    "btnSearch": "記事を検索",
+    "btnTroubleshooting": "初心者のよくある失敗",
+    "gearTitle": "おすすめ入門アイテム",
+    "shareStory": "9:16 ストーリー画像を保存",
+    "shareFeed": "1:1 フィード画像を保存",
+    "copyLink": "結果リンクをコピー",
+    "copied": "リンクをコピーしました！",
+    "shareX": "Xでシェア",
+    "shareThreads": "Threadsでシェア",
+    "shareCopy": "私の趣味タイプは「{persona}」！ベストマッチは {hobby}（{score}%）🎯",
+    "retake": "もう一度診断する",
+    "ossBannerTitle": "あなたの好きな趣味が見つかりませんか？",
+    "ossBannerBody": "open-hobby-test は誰でも参加できるオープンソースです。コードが書けなくても GitHub から趣味を提案できます！",
+    "ossBannerCta": "GitHubで趣味を提案する",
+    "watermark": "brog.app/quiz · open-hobby-test"
+  }
+}

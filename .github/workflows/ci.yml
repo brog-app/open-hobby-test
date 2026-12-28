@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-test:
+    name: Validate Data, Build & Test (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Pack from a clean checkout and verify the installed entrypoints
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          npm init -y
+          npm install --offline --ignore-scripts --no-audit "$RUNNER_TEMP"/open-hobby-test-*.tgz
+          node --input-type=module -e "import { evaluateQuiz } from 'open-hobby-test'; evaluateQuiz({})"
+          node -e "require('open-hobby-test').evaluateQuiz({}); require('open-hobby-test/data/hobbies')"
+          test -s node_modules/open-hobby-test/dist/esm/index.d.ts
+
+      - name: Type-check TypeScript
+        run: npm run typecheck
+
+      - name: Build ESM & CJS bundles and run tests
+        run: npm test

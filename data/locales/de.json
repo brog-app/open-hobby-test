@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "language": "de",
+    "label": "Deutsch"
+  },
+  "intro": {
+    "badge": "Open Source · MIT",
+    "headline": "Finde deinen echten Hobby-Typ in 1 Minute",
+    "subheadline": "Ein Open-Source-Test auf 5 Achsen, der deinen Rhythmus, dein Budget und deine Zeit mit Hobbys verbindet, bei denen du wirklich dranbleibst.",
+    "metaTime": "1 Min. (12 Fragen)",
+    "metaNoLogin": "Ohne Anmeldung",
+    "metaOpenSource": "Open Source auf GitHub",
+    "ctaStart": "Test starten"
+  },
+  "quiz": {
+    "back": "Zurück",
+    "questionProgress": "{current} / {total}",
+    "filterHint": "Praxis-Check · Bevorzugt Hobbys, die zu deinem Zeitplan & Budget passen"
+  },
+  "axes": {
+    "activity": {
+      "label": "Aktivität",
+      "low": "Ruhig / Drinnen",
+      "high": "Aktiv / Draußen"
+    },
+    "output": {
+      "label": "Kreativität",
+      "low": "Erlebnis & Prozess",
+      "high": "Erschaffen & Ergebnis"
+    },
+    "mastery": {
+      "label": "Vertiefung",
+      "low": "Lockerer Ausgleich",
+      "high": "Equipment & Theorie"
+    },
+    "social": {
+      "label": "Soziales",
+      "low": "Solo-Fokus",
+      "high": "Gemeinschaft & Team"
+    },
+    "novelty": {
+      "label": "Neugier",
+      "low": "Vertraute Routine",
+      "high": "Ungewöhnlicher Reiz"
+    }
+  },
+  "constraints": {
+    "budget": {
+      "1": "0 € – 30 €",
+      "2": "30 € – 100 €",
+      "3": "100 €+"
+    },
+    "time": {
+      "1": "< 30 Min.",
+      "2": "1 – 2 Std.",
+      "3": "Halber Tag+"
+    },
+    "space": {
+      "indoor": "Drinnen",
+      "outdoor": "Draußen",
+      "both": "Drinnen & draußen"
+    }
+  },
+  "tiers": {
+    "bestMatch": {
+      "badge": "Bester Treffer",
+      "subtitle": "Passt am besten zu deinem Profil, Budget und Zeitrahmen"
+    },
+    "hiddenGem": {
+      "badge": "Geheimtipp",
+      "subtitle": "Ein spannendes Nischen-Hobby mit erstaunlich hoher Passung"
+    },
+    "lowBarrier": {
+      "badge": "Leichter Einstieg",
+      "subtitle": "Günstig und schnell – noch diese Woche ausprobierbar"
+    }
+  },
+  "result": {
+    "yourPersona": "Dein Hobby-Typ",
+    "traitProfile": "5-Achsen-Profil",
+    "recommendationsTitle": "Deine 3 persönlichen Hobby-Empfehlungen",
+    "matchRate": "{score}% Match",
+    "btnGuide": "Verwandte Beiträge",
+    "btnSearch": "Beiträge suchen",
+    "btnTroubleshooting": "Typische Anfängerfehler",
+    "gearTitle": "Empfohlene Starter-Ausrüstung",
+    "shareStory": "9:16 Story speichern",
+    "shareFeed": "1:1 Feed-Bild speichern",
+    "copyLink": "Ergebnis-Link kopieren",
+    "copied": "Link kopiert!",
+    "shareX": "Auf X teilen",
+    "shareThreads": "Auf Threads teilen",
+    "shareCopy": "Mein Hobby-Typ ist „{persona}“! Bester Treffer: {hobby} ({score}%) 🎯",
+    "retake": "Test wiederholen",
+    "ossBannerTitle": "Fehlt dein Lieblingshobby?",
+    "ossBannerBody": "open-hobby-test ist 100 % Open Source. Schlag ein Hobby vor oder erstelle einen PR auf GitHub – ganz ohne Programmierkenntnisse!",
+    "ossBannerCta": "Hobby auf GitHub vorschlagen",
+    "watermark": "brog.app/quiz · open-hobby-test"
+  }
+}

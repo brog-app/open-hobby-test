@@ -1,0 +1,422 @@
+[
+  {
+    "id": "indoor-artisan",
+    "emoji": "🛠️",
+    "accentColor": "#C26D3A",
+    "title": {
+      "en": "Detail-Obsessed Indoor Artisan",
+      "ko": "디테일에 진심인 방구석 장인",
+      "ja": "細部に魂を宿すインドア職人",
+      "zh": "死磕细节的居家匠人",
+      "es": "Artesano de Interior Perfeccionista",
+      "fr": "Artisan d'Intérieur Perfectionniste",
+      "de": "Detailverliebter Indoor-Handwerker",
+      "pt": "Artesão Caseiro Perfeccionista"
+    },
+    "tagline": {
+      "en": "You find deep joy in perfecting tangible creations at your own workbench.",
+      "ko": "나만의 공간에서 손끝의 디테일로 완성도 높은 결과물을 빚어내는 몰입형 장인.",
+      "ja": "自分の作業台で細部までこだわり抜き、形に残る作品を生み出すことに至福を感じる職人肌。",
+      "zh": "在自己的工作台前打磨每一处细节，做出质感满满的实物作品让你无比满足。",
+      "es": "Encuentras una alegría profunda perfeccionando creaciones tangibles en tu propio taller.",
+      "fr": "Vous trouvez un profond plaisir à peaufiner des créations tangibles sur votre établi.",
+      "de": "Du findest tiefe Freude darin, greifbare Werke an deiner eigenen Werkbank zu perfektionieren.",
+      "pt": "Você encontra enorme prazer em aperfeiçoar criações palpáveis na sua própria bancada."
+    },
+    "description": {
+      "en": "You love losing track of time refining craft, dialing in tools, and holding something genuinely well-made at the end of a session.",
+      "ko": "장비와 재료의 미세한 차이를 연구하고, 온전히 혼자 집중해 눈에 보이는 작품을 완성할 때 가장 큰 행복을 느낍니다.",
+      "ja": "道具や素材のわずかな違いを探求し、ひとりで没頭して納得のいく作品を仕上げた瞬間に最高の充実感を味わいます。",
+      "zh": "你享受研究工具与材质的微妙差异，独自沉浸其中，并在结束时捧起一件真正精良的作品。",
+      "es": "Te encanta perder la noción del tiempo afinando técnicas, ajustando herramientas y sosteniendo al final algo realmente bien hecho.",
+      "fr": "Vous aimez perdre la notion du temps à affiner votre savoir-faire, régler vos outils et tenir entre vos mains un objet vraiment abouti.",
+      "de": "Du liebst es, die Zeit zu vergessen, Werkzeuge fein abzustimmen und am Ende etwas wirklich Hochwertiges in den Händen zu halten.",
+      "pt": "Você adora perder a noção do tempo refinando técnicas, ajustando ferramentas e segurando algo realmente bem-feito ao final."
+    },
+    "prototype": {
+      "activity": 1.4,
+      "output": 4.7,
+      "mastery": 4.5,
+      "social": 1.8,
+      "novelty": 3.0
+    }
+  },
+  {
+    "id": "outdoor-trailblazer",
+    "emoji": "🧭",
+    "accentColor": "#2A7B5F",
+    "title": {
+      "en": "Trailblazing Outdoor Explorer",
+      "ko": "새로운 길을 여는 아웃도어 탐험가",
+      "ja": "未知のルートを切り拓くアウトドア探検家",
+      "zh": "开辟新路的户外探险家",
+      "es": "Explorador Todoterreno al Aire Libre",
+      "fr": "Explorateur d'Extérieur Pionnier",
+      "de": "Entdeckerfreudiger Outdoor-Pionier",
+      "pt": "Explorador Raiz ao Ar Livre"
+    },
+    "tagline": {
+      "en": "Open skies, fresh terrain, and unconventional outdoor quests fuel your best weekends.",
+      "ko": "탁 트인 자연과 낯선 야외 코스가 주말 에너지를 깨우는 탐험가.",
+      "ja": "広い空と未知のフィールド、ちょっとユニークな野外チャレンジが週末の原動力。",
+      "zh": "开阔的天空、未知地形与独特的户外探索，最能点燃你的周末能量。",
+      "es": "Cielos abiertos, terrenos nuevos y retos poco comunes al aire libre impulsan tus mejores fines de semana.",
+      "fr": "Grands espaces, terrains inconnus et défis insolites en plein air nourrissent vos meilleurs week-ends.",
+      "de": "Freier Himmel, neues Terrain und ungewöhnliche Outdoor-Abenteuer beflügeln deine Wochenenden.",
+      "pt": "Céu aberto, terrenos novos e aventuras diferentes ao ar livre movem seus melhores fins de semana."
+    },
+    "description": {
+      "en": "You recharge by moving through the real world — especially when there's an element of discovery, nature observation, or skill progression.",
+      "ko": "실내에 머물기보다 자연 속으로 나가 새로운 장소와 색다른 아웃도어 활동을 탐험할 때 살아 있음을 느낍니다.",
+      "ja": "室内にとどまるより外の世界へ飛び出し、自然の観察や新しい発見、スキルの上達を体感することでエネルギーが湧きます。",
+      "zh": "相比待在室内，走出门去探索真实世界、观察自然并在行动中精进技巧，最让你充满活力。",
+      "es": "Te recargas moviéndote por el mundo real, sobre todo cuando hay descubrimiento, observación de la naturaleza o progreso técnico.",
+      "fr": "Vous vous ressourcez en bougeant dans le monde réel, surtout lorsqu'il y a de la découverte, de la nature ou une progression technique.",
+      "de": "Du tankst Kraft durch Bewegung draußen – besonders, wenn Entdeckung, Naturbeobachtung oder neue Skills dazugehören.",
+      "pt": "Você recarrega as energias se movimentando no mundo real — especialmente quando há descoberta, natureza e evolução técnica."
+    },
+    "prototype": {
+      "activity": 4.7,
+      "output": 1.8,
+      "mastery": 3.5,
+      "social": 2.3,
+      "novelty": 4.4
+    }
+  },
+  {
+    "id": "zen-minimalist",
+    "emoji": "🍵",
+    "accentColor": "#5C7A6B",
+    "title": {
+      "en": "Zen Ritual Minimalist",
+      "ko": "고요한 루틴의 힐링 미니멀리스트",
+      "ja": "穏やかな習慣を愛する癒やしミニマリスト",
+      "zh": "静心日常的极简疗愈家",
+      "es": "Minimalista de Rituales Zen",
+      "fr": "Minimaliste des Rituels Zen",
+      "de": "Entspannter Zen-Minimalist",
+      "pt": "Minimalista de Rituais Zen"
+    },
+    "tagline": {
+      "en": "Simple tools, calm focus, and gentle everyday habits keep your mind centered.",
+      "ko": "복잡한 준비물 없이 조용하고 꾸준한 루틴으로 마음을 다독이는 힐링형.",
+      "ja": "シンプルな道具と静かな集中、心地よい日々の習慣が心を整えてくれます。",
+      "zh": "简单的器具、安静的专注与温和的日常习惯，让你的内心始终保持澄明。",
+      "es": "Herramientas simples, calma y hábitos cotidianos suaves mantienen tu mente en equilibrio.",
+      "fr": "Des outils simples, un calme concentré et de douces habitudes quotidiennes recentrent votre esprit.",
+      "de": "Einfache Mittel, ruhiger Fokus und sanfte Alltagsrituale halten deinen Geist im Gleichgewicht.",
+      "pt": "Ferramentas simples, foco calmo e hábitos suaves do dia a dia mantêm sua mente centrada."
+    },
+    "description": {
+      "en": "Hobbies are your sanctuary from noise and pressure. You thrive with low-friction solo rituals that restore clarity without feeling like a second job.",
+      "ko": "취미는 경쟁이 아닌 쉼표입니다. 부담 없이 매일 이어갈 수 있는 잔잔하고 편안한 루틴에서 깊은 안정감을 얻습니다.",
+      "ja": "趣味は競争ではなく心の休憩所。気負わず続けられる静かなひとり習慣が、日々のクリアな気持ちを取り戻してくれます。",
+      "zh": "对你而言，爱好不是竞争，而是远离喧嚣的避风港。零负担的独处微习惯最能帮你恢复内心的平静。",
+      "es": "Los hobbies son tu refugio frente al ruido y la presión. Brillas con rituales en solitario sin fricción que devuelven claridad mental.",
+      "fr": "Les loisirs sont votre refuge loin du bruit et de la pression. Vous vous épanouissez dans des rituels solo fluides et apaisants.",
+      "de": "Hobbys sind dein Rückzugsort vor Lärm und Druck. Du blühst bei unkomplizierten Solo-Ritualen auf, die Klarheit statt Stress bringen.",
+      "pt": "Hobbies são seu refúgio do barulho e da pressão. Você prospera em rituais solo leves que restauram a clareza sem virar obrigação."
+    },
+    "prototype": {
+      "activity": 1.8,
+      "output": 2.2,
+      "mastery": 1.8,
+      "social": 1.5,
+      "novelty": 1.7
+    }
+  },
+  {
+    "id": "social-spark",
+    "emoji": "✨",
+    "accentColor": "#D96B43",
+    "title": {
+      "en": "Social Spark Connector",
+      "ko": "사람과 에너지로 채우는 소셜 커넥터",
+      "ja": "人と笑顔をつなぐソーシャルコネクター",
+      "zh": "点燃氛围的社交连接者",
+      "es": "Conector Social Lleno de Chispa",
+      "fr": "Connecteur Social Pétillant",
+      "de": "Lebendiger Social-Connector",
+      "pt": "Conector Social Cheio de Energia"
+    },
+    "tagline": {
+      "en": "Shared laughs, lively conversations, and welcoming groups make any hobby shine.",
+      "ko": "함께 웃고 교감하는 순간이 취미의 진짜 매력인 분위기 메이커.",
+      "ja": "笑い声や弾む会話、温かい仲間とのつながりが、どんな趣味も輝かせます。",
+      "zh": "共同的欢笑、热络的交流与温暖的圈子，让任何爱好都闪闪发光。",
+      "es": "Las risas compartidas, las charlas vivas y los grupos acogedores hacen brillar cualquier hobby.",
+      "fr": "Les rires partagés, les discussions animées et les groupes chaleureux subliment chaque activité.",
+      "de": "Gemeinsames Lachen, lebhafte Gespräche und offene Gruppen lassen jedes Hobby strahlen.",
+      "pt": "Risadas compartilhadas, boas conversas e grupos acolhedores fazem qualquer hobby brilhar."
+    },
+    "description": {
+      "en": "You draw energy from people and spontaneous chemistry. Whether around a game table or in a meetup, community turns a good activity into an unforgettable one.",
+      "ko": "혼자보다 함께할 때 재미가 배가 됩니다. 새로운 사람들과 어울리며 유쾌한 에너지를 나누는 활동에 금세 빠져듭니다.",
+      "ja": "人との自然な化学反応から元気をもらうタイプ。ボードゲームの卓でも交流会でも、仲間がいることで忘れられない時間になります。",
+      "zh": "你从人与人之间自然的火花中汲取能量。无论是桌游桌旁还是线下聚会，同伴的陪伴总能让好玩的活动变得难以忘怀。",
+      "es": "Recibes energía de las personas y la química espontánea. Ya sea en una mesa de juegos o en un encuentro, la comunidad lo vuelve inolvidable.",
+      "fr": "Vous puisez votre énergie dans les échanges et la spontanéité. Autour d'un jeu ou lors d'une sortie, le collectif rend tout inoubliable.",
+      "de": "Du schöpfst Energie aus Menschen und spontaner Chemie. Ob am Spieltisch oder im Treff: Gemeinschaft macht gute Momente unvergesslich.",
+      "pt": "Você ganha energia com pessoas e química espontânea. Seja numa mesa de jogos ou num encontro, a comunidade torna tudo inesquecível."
+    },
+    "prototype": {
+      "activity": 3.0,
+      "output": 2.0,
+      "mastery": 2.2,
+      "social": 4.8,
+      "novelty": 3.2
+    }
+  },
+  {
+    "id": "gearhead-diver",
+    "emoji": "🔬",
+    "accentColor": "#3B5998",
+    "title": {
+      "en": "Gearhead Deep Diver",
+      "ko": "장비와 이론을 파고드는 딥다이버",
+      "ja": "ギアと理論を極めるディープダイバー",
+      "zh": "硬核钻研的装备极客",
+      "es": "Explorador Técnico y de Equipo",
+      "fr": "Passionné de Technique et Matériel",
+      "de": "Tiefgründiger Technik- & Gear-Nerd",
+      "pt": "Mergulhador Técnico de Equipamentos"
+    },
+    "tagline": {
+      "en": "Specs, systems, and rabbit holes of mastery are your favorite playground.",
+      "ko": "원리와 스펙을 파헤치며 한 분야의 고수가 되어가는 과정이 짜릿한 탐구형.",
+      "ja": "スペック比較や仕組みの理解、奥深い沼に潜っていく過程こそが一番の楽しみ。",
+      "zh": "拆解参数、摸透底层原理、在专业深坑里不断进阶是你最爱的游乐场。",
+      "es": "Especificaciones, sistemas y caminos profundos de maestría son tu patio de recreo favorito.",
+      "fr": "Spécifications, systèmes et quêtes de maîtrise approfondie sont votre terrain de jeu favori.",
+      "de": "Specs, Systeme und tiefe Wissens-Kaninchenbaue sind dein liebster Spielplatz.",
+      "pt": "Especificações, sistemas e mergulhos profundos em domínio técnico são o seu parque de diversões."
+    },
+    "description": {
+      "en": "Half the thrill of a hobby is decoding how it works beneath the surface. You love measurable improvement, thoughtful equipment choices, and intellectual depth.",
+      "ko": "단순히 해보는 것을 넘어 왜 잘 되는지 원리를 이해하고, 나에게 맞는 장비와 테크닉을 최적화하는 과정에서 큰 성취감을 느낍니다.",
+      "ja": "ただ遊ぶだけでなく「なぜうまくいくのか」を解き明かし、自分に最適な道具や技術を磨き上げる過程に大きな手応えを感じます。",
+      "zh": "爱好的半数乐趣在于看懂表象之下的门道。你热爱可量化的进步、理性的装备搭配以及思想上的深度。",
+      "es": "La mitad de la emoción está en entender cómo funciona todo por dentro. Disfrutas la mejora medible, elegir bien el equipo y la profundidad técnica.",
+      "fr": "La moitié du plaisir vient de comprendre les rouages cachés. Vous aimez progresser de façon mesurable, choisir finement votre matériel et creuser le sujet.",
+      "de": "Der halbe Reiz liegt darin, zu verstehen, wie alles im Detail funktioniert. Du liebst messbaren Fortschritt, kluge Ausrüstungswahl und Tiefe.",
+      "pt": "Metade da graça é decifrar como tudo funciona nos bastidores. Você adora evolução mensurável, escolhas inteligentes de equipamento e profundidade."
+    },
+    "prototype": {
+      "activity": 2.3,
+      "output": 2.6,
+      "mastery": 4.8,
+      "social": 2.4,
+      "novelty": 3.8
+    }
+  },
+  {
+    "id": "curious-experimenter",
+    "emoji": "🧪",
+    "accentColor": "#7B4BB7",
+    "title": {
+      "en": "Spontaneous Experimenter",
+      "ko": "새로움에 뛰어드는 즉흥 실험가",
+      "ja": "新しさに飛び込むひらめき実験家",
+      "zh": "拥抱新奇的即兴实验家",
+      "es": "Experimentador Espontáneo",
+      "fr": "Expérimentateur Spontané",
+      "de": "Spontaner Experimentiergeist",
+      "pt": "Experimentador Espontâneo"
+    },
+    "tagline": {
+      "en": "If it's unusual, playful, or slightly quirky, you're already curious to try it.",
+      "ko": "\"이런 취미도 있어?\" 남다른 경험과 색다른 도전에 눈이 반짝이는 실험가.",
+      "ja": "「そんな趣味あるの？」ユニークで遊び心ある体験なら、もう試したくてうずうず。",
+      "zh": "“居然还有这种玩法？”只要够新鲜、有趣带点奇思妙想，你就迫不及待想试试。",
+      "es": "Si es inusual, divertido o un poco excéntrico, ya te pica la curiosidad por probarlo.",
+      "fr": "Si c'est insolite, ludique ou un brin décalé, votre curiosité est déjà en éveil.",
+      "de": "Wenn es ungewöhnlich, spielerisch oder ein bisschen schräg ist, willst du es sofort ausprobieren.",
+      "pt": "Se for diferente, divertido ou meio inusitado, você já está curioso para experimentar."
+    },
+    "description": {
+      "en": "Routine bores you fast, while hidden-gem activities spark immediate excitement. You love playful discovery and surprising people with unexpected skills.",
+      "ko": "뻔한 것보다는 신선하고 개성 있는 활동에 강하게 끌립니다. 가벼운 호기심으로 시작해 의외의 재능을 발견하는 타입입니다.",
+      "ja": "マンネリにはすぐ飽きる一方、知る人ぞ知る隠れた名趣味には即反応。遊び心あふれる発見と意外な特技で周囲を驚かせるタイプです。",
+      "zh": "一成不变很快会让你乏味，而宝藏级小众玩法能立刻点燃你的兴奋感。你热爱轻松探索，总能练出让人意外的有趣技能。",
+      "es": "La rutina te aburre rápido, mientras las joyas ocultas despiertan tu entusiasmo al instante. Amas descubrir jugando y sorprender con talentos inesperados.",
+      "fr": "La routine vous lasse vite, tandis que les pépites méconnues vous électrisent. Vous adorez explorer avec légèreté et surprendre par des talents inattendus.",
+      "de": "Routine langweilt dich schnell, während Geheimtipps sofort Begeisterung wecken. Du liebst spielerisches Entdecken und überraschende Skills.",
+      "pt": "A rotina cansa rápido, mas joias escondidas acendem seu entusiasmo na hora. Você adora descobrir brincando e surpreender com habilidades inesperadas."
+    },
+    "prototype": {
+      "activity": 3.4,
+      "output": 3.2,
+      "mastery": 2.4,
+      "social": 3.2,
+      "novelty": 4.8
+    }
+  },
+  {
+    "id": "cozy-creator",
+    "emoji": "🎨",
+    "accentColor": "#B85D78",
+    "title": {
+      "en": "Cozy Everyday Creator",
+      "ko": "일상을 작품으로 남기는 감성 창작자",
+      "ja": "日常を作品に紡ぐゆるやかクリエイター",
+      "zh": "把日常酿成作品的治愈创作者",
+      "es": "Creador Cotidiano Acogedor",
+      "fr": "Créateur Doux du Quotidien",
+      "de": "Gemütlicher Alltags-Kreative",
+      "pt": "Criador Aconchegante do Dia a Dia"
+    },
+    "tagline": {
+      "en": "You turn quiet moments into warm sketches, crafts, words, and handmade keepsakes.",
+      "ko": "부담 없는 리듬 속에서 일상의 영감을 따뜻한 결과물로 엮어내는 창작자.",
+      "ja": "穏やかな時間のなかで、日々のひらめきをスケッチや雑貨、言葉へと優しく形にします。",
+      "zh": "在松弛自在的节奏里，把日常的细碎灵感化作速写、手作、文字与温暖纪念。",
+      "es": "Conviertes momentos tranquilos en bocetos, manualidades, palabras y recuerdos hechos a mano.",
+      "fr": "Vous transformez les instants calmes en croquis, créations, mots et souvenirs faits main.",
+      "de": "Du verwandelst ruhige Momente in warme Skizzen, Basteleien, Worte und handgemachte Schätze.",
+      "pt": "Você transforma momentos calmos em desenhos, trabalhos manuais, palavras e lembranças artesanais."
+    },
+    "description": {
+      "en": "You care less about intimidating technical rules and more about expressive making. Watching a notebook, sketchbook, or shelf slowly fill up brings lasting joy.",
+      "ko": "거창한 장비보다 편안한 몰입을 좋아하며, 하루하루 차곡차곡 쌓이는 그림·글·소품에서 잔잔한 뿌듯함을 느낍니다.",
+      "ja": "難しい理屈より心地よい表現を大切にするタイプ。ノートやスケッチブック、棚が少しずつ埋まっていく過程に穏やかな幸せを感じます。",
+      "zh": "比起繁琐严苛的技法，你更看重自由表达。看着手账、画本或书架一天天被自己的小作品填满，会带来持久的幸福感。",
+      "es": "Te importan menos las reglas técnicas estrictas y más la expresión personal. Ver llenarse poco a poco un cuaderno o estantería te da una alegría duradera.",
+      "fr": "Vous privilégiez l'expression personnelle aux règles techniques intimidantes. Voir un carnet ou une étagère se remplir peu à peu vous apporte une joie durable.",
+      "de": "Strenge Technikregeln sind dir weniger wichtig als persönlicher Ausdruck. Zu sehen, wie sich Skizzenbuch oder Regal füllen, macht dich nachhaltig glücklich.",
+      "pt": "Você liga menos para regras técnicas rígidas e mais para se expressar. Ver um caderno, sketchbook ou estante se enchendo aos poucos traz alegria duradoura."
+    },
+    "prototype": {
+      "activity": 1.9,
+      "output": 4.6,
+      "mastery": 2.3,
+      "social": 2.1,
+      "novelty": 2.3
+    }
+  },
+  {
+    "id": "field-strategist",
+    "emoji": "⚡",
+    "accentColor": "#1F6F8B",
+    "title": {
+      "en": "Active Field Strategist",
+      "ko": "땀 흘리며 호흡 맞추는 필드 전략가",
+      "ja": "汗とチームワークで燃えるフィールド戦略家",
+      "zh": "挥汗默契的赛场策略家",
+      "es": "Estratega Activo de Campo",
+      "fr": "Stratège Actif de Terrain",
+      "de": "Aktiver Feld-Stratege",
+      "pt": "Estrategista Ativo de Quadra e Campo"
+    },
+    "tagline": {
+      "en": "Dynamic rallies, teamwork, and smart movement make your adrenaline sing.",
+      "ko": "역동적인 움직임과 팀워크, 전략적 재미가 어우러진 스포츠에서 빛나는 타입.",
+      "ja": "白熱するラリー、仲間との連携、頭を使う動きでアドレナリンが湧き上がります。",
+      "zh": "酣畅的回合拉锯、团队默契与巧妙走位，最能让你的肾上腺素飙升。",
+      "es": "Los intercambios dinámicos, el trabajo en equipo y el movimiento inteligente disparan tu adrenalina.",
+      "fr": "Échanges dynamiques, esprit d'équipe et jeu intelligent font vibrer votre adrénaline.",
+      "de": "Dynamische Ballwechsel, Teamwork und clevere Spielzüge bringen dein Adrenalin in Schwung.",
+      "pt": "Ralis dinâmicos, trabalho em equipe e jogadas inteligentes fazem sua adrenalina cantar."
+    },
+    "description": {
+      "en": "You thrive where physical energy meets camaraderie. Friendly competition, quick reflexes, and post-game hangouts keep you coming back week after week.",
+      "ko": "몸을 쓰며 사람들과 호흡을 맞추는 순간 최고의 활력을 얻습니다. 적당한 긴장감과 스포츠맨십이 있는 활동과 찰떡궁합입니다.",
+      "ja": "運動エネルギーと仲間意識が交わる場で最も輝くタイプ。心地よい勝負感や反射神経、試合後の語らいが毎週の楽しみになります。",
+      "zh": "当充沛体能遇上并肩情谊，就是你最闪耀的时刻。良性竞技、敏捷反应以及赛后小聚，会让你每周都乐此不疲。",
+      "es": "Brillas donde la energía física se une al compañerismo. La competencia sana, los reflejos rápidos y las charlas pospartido te mantienen enganchado.",
+      "fr": "Vous vous épanouissez là où énergie physique et camaraderie se rencontrent. Compétition amicale, réflexes vifs et moments d'après-match vous motivent chaque semaine.",
+      "de": "Du blühst dort auf, wo Bewegung auf Kameradschaft trifft. Fairer Wettkampf, schnelle Reflexe und das Zusammensitzen danach motivieren dich jede Woche.",
+      "pt": "Você brilha onde energia física encontra camaradagem. Competição saudável, reflexos rápidos e a resenha pós-jogo te fazem voltar toda semana."
+    },
+    "prototype": {
+      "activity": 4.7,
+      "output": 1.6,
+      "mastery": 3.3,
+      "social": 4.5,
+      "novelty": 2.9
+    }
+  },
+  {
+    "id": "community-maker",
+    "emoji": "🏡",
+    "accentColor": "#C47F2A",
+    "title": {
+      "en": "Warm Community Maker",
+      "ko": "취향을 함께 빚는 소모임 메이커",
+      "ja": "好きを分かち合うコミュニティメイカー",
+      "zh": "共享热爱的社群共创者",
+      "es": "Creador Cálido de Comunidad",
+      "fr": "Créateur de Communauté Chaleureux",
+      "de": "Herzlicher Community-Macher",
+      "pt": "Criador Acolhedor de Comunidade"
+    },
+    "tagline": {
+      "en": "Cooking, crafting, or storytelling — everything tastes better when shared.",
+      "ko": "함께 만들고, 나누고, 이야기를 엮어가는 따뜻한 커뮤니티형 창작자.",
+      "ja": "料理もクラフトも物語づくりも、誰かと分かち合うことで何倍も豊かになります。",
+      "zh": "无论是烹饪、手作还是共创故事，和大家一起分享的成果总是格外有温度。",
+      "es": "Cocinar, crear o contar historias: todo sabe mejor cuando se comparte.",
+      "fr": "Cuisiner, créer ou raconter des histoires : tout a meilleur goût quand on le partage.",
+      "de": "Kochen, Gestalten oder Geschichtenerzählen – gemeinsam schmeckt einfach alles besser.",
+      "pt": "Cozinhar, criar ou contar histórias — tudo fica muito melhor quando é compartilhado."
+    },
+    "description": {
+      "en": "You blend creative output with genuine human warmth. Hosting a dinner table, joining a pottery studio, or co-creating a tabletop story fits you like a glove.",
+      "ko": "결과물을 만드는 즐거움과 사람들과 어울리는 기쁨을 모두 중시합니다. 취향을 매개로 깊은 유대감을 쌓는 활동에 잘 맞습니다.",
+      "ja": "ものづくりの喜びと人との温かいつながりの両方を大切にするタイプ。ホームパーティーや陶芸工房、TRPGなど共創の場がぴったりです。",
+      "zh": "你将创作的满足感与真诚的人情味完美融合。办一场温馨家宴、泡在陶艺工作室，或和朋友跑团共创故事都非常适合你。",
+      "es": "Combinas creación tangible con calidez humana. Organizar cenas, unirte a un taller de cerámica o co-crear historias de mesa encaja perfecto contigo.",
+      "fr": "Vous mariez créativité concrète et chaleur humaine. Recevoir autour d'un bon plat, fréquenter un atelier de poterie ou co-écrire une partie de JDR vous va comme un gant.",
+      "de": "Du verbindest kreatives Schaffen mit echter Herzlichkeit. Ein Abendessen ausrichten, ein Töpferstudio besuchen oder gemeinsam Rollenspiel-Welten bauen passt perfekt zu dir.",
+      "pt": "Você une criatividade concreta com calor humano genuíno. Receber amigos para jantar, frequentar um ateliê de cerâmica ou criar histórias em mesa combina perfeitamente com você."
+    },
+    "prototype": {
+      "activity": 2.0,
+      "output": 4.2,
+      "mastery": 3.2,
+      "social": 4.6,
+      "novelty": 3.0
+    }
+  },
+  {
+    "id": "solo-mover",
+    "emoji": "🏃",
+    "accentColor": "#2E6F40",
+    "title": {
+      "en": "Kinetic Solo Mover",
+      "ko": "나만의 리듬으로 달리는 액티브 러너",
+      "ja": "自分のリズムで駆け抜けるアクティブソロ",
+      "zh": "自在律动的独行运动家",
+      "es": "Atleta Solitario en Movimiento",
+      "fr": "Sportif Solo au Rythme Libre",
+      "de": "Aktiver Solo-Bewegungsmensch",
+      "pt": "Esportista Solo no Próprio Ritmo"
+    },
+    "tagline": {
+      "en": "Moving outdoors at your own pace is the cleanest way to clear your head.",
+      "ko": "누구의 눈치도 보지 않고 나만의 페이스로 몸을 움직이며 리셋하는 액티브 솔로.",
+      "ja": "誰にも合わせずマイペースに外で体を動かすことが、頭を一番すっきりさせてくれます。",
+      "zh": "不迁就任何人、按自己的配速在户外流汗，是清空思绪最畅快的方式。",
+      "es": "Moverte al aire libre a tu propio ritmo es la forma más limpia de despejar la mente.",
+      "fr": "Bouger dehors à votre propre cadence est le meilleur moyen de vous vider la tête.",
+      "de": "Dich draußen im eigenen Tempo zu bewegen, ist der klarste Weg für einen freien Kopf.",
+      "pt": "Se movimentar ao ar livre no seu próprio ritmo é o jeito mais limpo de clarear a mente."
+    },
+    "description": {
+      "en": "You love physical vitality without needing a crowd or complicated logistics. Just step outside, find your cadence, and let steady movement recharge your week.",
+      "ko": "복잡한 모임 조율 없이 원할 때 바로 나가 땀을 흘릴 때 머리가 가장 맑아집니다. 꾸준한 체력 향상과 개운함이 원동력입니다.",
+      "ja": "面倒な予定調整なしで、思い立ったらすぐ外へ出て汗を流せる自由さが好き。着実な体力アップと爽快感が毎週のエネルギー源です。",
+      "zh": "你热爱无需凑人、不必繁琐安排的纯粹活力。随时推门出发、找到自己的节奏，让稳步律动为整周充电。",
+      "es": "Amas la vitalidad física sin depender de multitudes ni logística complicada. Solo sal, encuentra tu cadencia y deja que el movimiento constante te recargue.",
+      "fr": "Vous aimez la vitalité physique sans foule ni logistique compliquée. Sortez, trouvez votre cadence et laissez le mouvement régulier recharger votre semaine.",
+      "de": "Du liebst körperliche Vitalität ohne Menschenmengen oder Organisationsaufwand. Einfach rausgehen, deinen Rhythmus finden und durch Bewegung auftanken.",
+      "pt": "Você adora vitalidade física sem depender de multidões ou logística complicada. Basta sair, achar sua cadência e deixar o movimento constante recarregar sua semana."
+    },
+    "prototype": {
+      "activity": 4.7,
+      "output": 1.6,
+      "mastery": 2.7,
+      "social": 1.7,
+      "novelty": 2.2
+    }
+  }
+]

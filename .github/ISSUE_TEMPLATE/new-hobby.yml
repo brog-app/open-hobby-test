@@ -1,0 +1,125 @@
+name: Suggest a New Hobby
+description: Propose a new hobby to add to open-hobby-test (no coding required!)
+title: "[New Hobby]: "
+labels: ["new-hobby", "data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping grow the open-hobby-test dataset!
+        Just fill out the form below — maintainers (or contributors) will turn it into a PR in `data/hobbies.json`.
+  - type: input
+    id: name-en
+    attributes:
+      label: Hobby Name (English)
+      placeholder: e.g., Disc Golf
+    validations:
+      required: true
+  - type: input
+    id: name-ko
+    attributes:
+      label: Hobby Name (Korean / Optional)
+      placeholder: e.g., 디스크골프
+  - type: textarea
+    id: summary
+    attributes:
+      label: Short Summary (1 sentence)
+      description: Briefly describe the appeal of this hobby in English (and Korean if you'd like).
+      placeholder: A low-cost outdoor sport combining frisbee skills with golf strategy.
+    validations:
+      required: true
+  - type: dropdown
+    id: activity
+    attributes:
+      label: "Trait 1: Activity (1 = Calm/Indoor <-> 5 = Active/Outdoor)"
+      options:
+        - "1.0 - Very calm & indoor"
+        - "2.0 - Mostly relaxed"
+        - "3.0 - Balanced"
+        - "4.0 - Active / physical"
+        - "5.0 - High-energy outdoor"
+    validations:
+      required: true
+  - type: dropdown
+    id: output
+    attributes:
+      label: "Trait 2: Output (1 = Experience/Process <-> 5 = Tangible Creation)"
+      options:
+        - "1.0 - Pure experience / enjoyment"
+        - "2.0 - Mostly process-focused"
+        - "3.0 - Mix of experience & result"
+        - "4.0 - Produces noticeable artifacts"
+        - "5.0 - Strongly creation/craft oriented"
+    validations:
+      required: true
+  - type: dropdown
+    id: mastery
+    attributes:
+      label: "Trait 3: Mastery (1 = Casual Refresh <-> 5 = Deep Gear/Theory)"
+      options:
+        - "1.0 - Pick up & enjoy casually"
+        - "2.0 - Light skill progression"
+        - "3.0 - Moderate depth"
+        - "4.0 - Rich technique & equipment"
+        - "5.0 - Deep rabbit hole of theory & gear"
+    validations:
+      required: true
+  - type: dropdown
+    id: social
+    attributes:
+      label: "Trait 4: Social (1 = Solo Focus <-> 5 = Group Interaction)"
+      options:
+        - "1.0 - Purely solo"
+        - "2.0 - Mostly solo"
+        - "3.0 - Great solo or with others"
+        - "4.0 - Usually social / club-based"
+        - "5.0 - Strongly team / community driven"
+    validations:
+      required: true
+  - type: dropdown
+    id: novelty
+    attributes:
+      label: "Trait 5: Novelty (1 = Familiar Routine <-> 5 = Niche/Unconventional Challenge)"
+      options:
+        - "1.0 - Classic & familiar routine"
+        - "2.0 - Well-known mainstream hobby"
+        - "3.0 - Moderately fresh"
+        - "4.0 - Distinct & unconventional"
+        - "5.0 - Rare hidden gem / adventurous"
+    validations:
+      required: true
+  - type: dropdown
+    id: budget
+    attributes:
+      label: Typical Monthly / Starter Budget Tier
+      options:
+        - "1 - Low ($0 - $30)"
+        - "2 - Medium ($30 - $100)"
+        - "3 - High ($100+)"
+    validations:
+      required: true
+  - type: dropdown
+    id: time
+    attributes:
+      label: Typical Time Per Session
+      options:
+        - "1 - Short (< 30 min)"
+        - "2 - Medium (1 - 2 hours)"
+        - "3 - Long (Half-day+)"
+    validations:
+      required: true
+  - type: dropdown
+    id: space
+    attributes:
+      label: Primary Space
+      options:
+        - indoor
+        - outdoor
+        - both
+    validations:
+      required: true
+  - type: input
+    id: guide-link
+    attributes:
+      label: Reference or brog.app Tag (Optional)
+      placeholder: e.g., disc-golf

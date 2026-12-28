@@ -1,0 +1,29 @@
+name: Request Trait Score Adjustment
+description: Suggest more accurate 5-axis scores or constraints for an existing hobby
+title: "[Score Adjustment]: "
+labels: ["score-adjustment", "data"]
+body:
+  - type: input
+    id: hobby-id
+    attributes:
+      label: Hobby ID (from data/hobbies.json)
+      placeholder: e.g., disc-golf
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-changes
+    attributes:
+      label: Proposed Score or Constraint Changes
+      description: List the fields you think should change (current value -> proposed value).
+      placeholder: |
+        - mastery: 3.5 -> 4.0
+        - budgetTier: 1 -> 2
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why should this change?
+      description: Share your experience with this hobby so maintainers can evaluate the adjustment.
+    validations:
+      required: true

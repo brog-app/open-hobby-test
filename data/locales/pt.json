@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "language": "pt",
+    "label": "Português"
+  },
+  "intro": {
+    "badge": "Código Aberto · MIT",
+    "headline": "Descubra sua verdadeira personalidade de hobbies em 1 minuto",
+    "subheadline": "Um teste open-source em 5 eixos que combina seu ritmo, orçamento e tempo livre com hobbies que você realmente vai manter.",
+    "metaTime": "1 min (12 perguntas)",
+    "metaNoLogin": "Sem cadastro",
+    "metaOpenSource": "Código aberto no GitHub",
+    "ctaStart": "Começar o teste"
+  },
+  "quiz": {
+    "back": "Voltar",
+    "questionProgress": "{current} / {total}",
+    "filterHint": "Filtro prático · Prioriza hobbies que cabem no seu tempo e orçamento"
+  },
+  "axes": {
+    "activity": {
+      "label": "Atividade",
+      "low": "Calmo / Interno",
+      "high": "Ativo / Ar livre"
+    },
+    "output": {
+      "label": "Criação",
+      "low": "Processo e vivência",
+      "high": "Criação e resultado"
+    },
+    "mastery": {
+      "label": "Domínio",
+      "low": "Relaxamento leve",
+      "high": "Equipamento e técnica"
+    },
+    "social": {
+      "label": "Social",
+      "low": "Foco solo",
+      "high": "Grupo e comunidade"
+    },
+    "novelty": {
+      "label": "Novidade",
+      "low": "Rotina familiar",
+      "high": "Desafio diferente"
+    }
+  },
+  "constraints": {
+    "budget": {
+      "1": "R$ 0 – R$ 150",
+      "2": "R$ 150 – R$ 500",
+      "3": "R$ 500+"
+    },
+    "time": {
+      "1": "< 30 min",
+      "2": "1 – 2 h",
+      "3": "Meio dia+"
+    },
+    "space": {
+      "indoor": "Interno",
+      "outdoor": "Ar livre",
+      "both": "Interno e ar livre"
+    }
+  },
+  "tiers": {
+    "bestMatch": {
+      "badge": "Melhor Combinação",
+      "subtitle": "O encaixe mais preciso para seu perfil, orçamento e rotina"
+    },
+    "hiddenGem": {
+      "badge": "Joia Escondida",
+      "subtitle": "Um hobby diferente com altíssima afinidade que vale descobrir"
+    },
+    "lowBarrier": {
+      "badge": "Início Fácil",
+      "subtitle": "Acessível e rápido para experimentar ainda esta semana"
+    }
+  },
+  "result": {
+    "yourPersona": "Seu Perfil de Hobby",
+    "traitProfile": "Perfil em 5 Eixos",
+    "recommendationsTitle": "Suas 3 Recomendações Sob Medida",
+    "matchRate": "{score}% Match",
+    "btnGuide": "Ver publicações relacionadas",
+    "btnSearch": "Pesquisar publicações",
+    "btnTroubleshooting": "Erros comuns",
+    "gearTitle": "Itens para começar",
+    "shareStory": "Salvar Story 9:16",
+    "shareFeed": "Salvar Feed 1:1",
+    "copyLink": "Copiar link",
+    "copied": "Link copiado!",
+    "shareX": "Compartilhar no X",
+    "shareThreads": "Compartilhar no Threads",
+    "shareCopy": "Meu perfil de hobby é \"{persona}\"! Melhor combinação: {hobby} ({score}%) 🎯",
+    "retake": "Refazer teste",
+    "ossBannerTitle": "Faltou o seu hobby favorito?",
+    "ossBannerBody": "O open-hobby-test é 100% open source. Sugira um hobby ou envie um PR no GitHub — sem precisar programar!",
+    "ossBannerCta": "Sugerir hobby no GitHub",
+    "watermark": "brog.app/quiz · open-hobby-test"
+  }
+}

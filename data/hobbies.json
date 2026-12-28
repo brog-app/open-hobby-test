@@ -1,0 +1,2943 @@
+[
+  {
+    "id": "disc-golf",
+    "name": {
+      "en": "Disc Golf",
+      "ko": "디스크골프",
+      "ja": "ディスクゴルフ",
+      "zh": "飞盘高尔夫",
+      "es": "Disc Golf",
+      "fr": "Disc Golf",
+      "de": "Discgolf",
+      "pt": "Disc Golf"
+    },
+    "summary": {
+      "en": "A low-cost outdoor sport combining frisbee skills with golf strategy.",
+      "ko": "프리스비와 골프 전략이 결합된 가성비 높은 야외 스포츠.",
+      "ja": "フリスビーの技術とゴルフの戦略を融合させた、コスパ抜群のアウトドアスポーツ。",
+      "zh": "结合飞盘投掷技巧与高尔夫策略的高性价比户外运动。",
+      "es": "Un deporte al aire libre económico que combina técnica de frisbee con estrategia de golf.",
+      "fr": "Un sport de plein air économique mêlant lancer de frisbee et stratégie de golf.",
+      "de": "Ein günstiger Outdoor-Sport, der Frisbee-Technik mit Golf-Strategie verbindet.",
+      "pt": "Um esporte acessível ao ar livre que combina técnica de frisbee com estratégia de golfe."
+    },
+    "traits": {
+      "activity": 4.5,
+      "output": 2,
+      "mastery": 3.5,
+      "social": 3.5,
+      "novelty": 4
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": true,
+    "tags": [
+      "outdoor",
+      "sport",
+      "strategy",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "disc-golf",
+      "guideUrl": "https://brog.app/tag/disc-golf",
+      "starterGear": [
+        {
+          "name": {
+            "en": "3-Disc Starter Set (Driver, Mid-Range, Putter)",
+            "ko": "입문자용 디스크 3종 스타터 세트",
+            "ja": "初心者向けディスク3枚スターターセット",
+            "zh": "飞盘高尔夫新手三盘入门套装",
+            "es": "Set inicial de 3 discos (Driver, Mid-Range y Putter)",
+            "fr": "Kit débutant de 3 disques (Driver, Mid-Range, Putter)",
+            "de": "3er-Einsteiger-Disc-Set (Driver, Mid-Range, Putter)",
+            "pt": "Kit iniciante com 3 discos (Driver, Mid-Range e Putter)"
+          },
+          "priceHint": "$25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "urban-sketching",
+    "name": {
+      "en": "Urban Sketching",
+      "ko": "어반 스케칭",
+      "ja": "アーバンスケッチ",
+      "zh": "城市速写",
+      "es": "Dibujo Urbano (Urban Sketching)",
+      "fr": "Croquis Urbain (Urban Sketching)",
+      "de": "Urban Sketching",
+      "pt": "Desenho Urbano (Urban Sketching)"
+    },
+    "summary": {
+      "en": "Capture everyday street corners, cafes, and travels in a pocket sketchbook.",
+      "ko": "포켓 스케치북과 펜 하나로 일상 풍경과 카페를 기록하는 현장 드로잉.",
+      "ja": "ポケットスケッチブックとペンで街角やカフェ、旅先の風景を切り取る現場ドローイング。",
+      "zh": "带上口袋速写本与钢笔，随时随地记录街角、咖啡馆与旅途风景。",
+      "es": "Captura esquinas cotidianas, cafés y viajes en un cuaderno de bocetos de bolsillo.",
+      "fr": "Croquez coins de rue, cafés et voyages sur le vif dans un carnet de poche.",
+      "de": "Halte Straßenecken, Cafés und Reiseeindrücke direkt im Taschen-Skizzenbuch fest.",
+      "pt": "Capture esquinas, cafés e viagens do cotidiano em um caderno de bolso."
+    },
+    "traits": {
+      "activity": 3,
+      "output": 5,
+      "mastery": 3,
+      "social": 2,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": false,
+    "tags": [
+      "art",
+      "drawing",
+      "walking",
+      "creative"
+    ],
+    "brog": {
+      "tag": "urban-sketching",
+      "guideUrl": "https://brog.app/tag/urban-sketching",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Waterproof Fineliner & Pocket Sketchbook",
+            "ko": "방수 피그먼트 라이너 & 포켓 스케치북",
+            "ja": "耐水性ミリペン＆ポケットスケッチブック",
+            "zh": "防水针管笔与口袋速写本",
+            "es": "Rotulador calibrado resistente al agua y cuaderno de bolsillo",
+            "fr": "Feutre fin imperméable et carnet de croquis de poche",
+            "de": "Wasserfester Fineliner & Taschen-Skizzenbuch",
+            "pt": "Caneta nanquim à prova d'água e sketchbook de bolso"
+          },
+          "priceHint": "$18"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pour-over-coffee",
+    "name": {
+      "en": "Pour-Over Coffee Brewing",
+      "ko": "핸드드립 커피 브루잉",
+      "ja": "ハンドドリップコーヒー",
+      "zh": "手冲咖啡",
+      "es": "Café de Filtro (Pour-Over)",
+      "fr": "Café Filtre Manuel (Pour-Over)",
+      "de": "Handfilter-Kaffee (Pour-Over)",
+      "pt": "Café Coado Artesanal (Pour-Over)"
+    },
+    "summary": {
+      "en": "Dial in grind size, water temperature, and pour technique for cafe-grade cups at home.",
+      "ko": "분쇄도·물 온도·추출 레시피를 조절하며 나만의 한 잔을 완성하는 홈카페 취미.",
+      "ja": "挽き目・湯温・注ぎ方を微調整して、自宅でカフェ品質の一杯を淹れる奥深い趣味。",
+      "zh": "精准调节研磨度、水温与注水手法，在家冲出一杯媲美精品咖啡馆的好咖啡。",
+      "es": "Ajusta molienda, temperatura y vertido para preparar tazas de cafetería en casa.",
+      "fr": "Maîtrisez mouture, température et versement pour des tasses dignes d'un coffee shop.",
+      "de": "Optimiere Mahlgrad, Wassertemperatur und Aufguss für Café-Qualität zuhause.",
+      "pt": "Ajuste moagem, temperatura e fluxo de água para extrair xícaras de cafeteria em casa."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 3.5,
+      "mastery": 4.5,
+      "social": 2,
+      "novelty": 2.5
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "coffee",
+      "ritual",
+      "precision",
+      "home"
+    ],
+    "brog": {
+      "tag": "pour-over-coffee",
+      "guideUrl": "https://brog.app/search?q=Pour-Over%20Coffee%20Brewing",
+      "starterGear": [
+        {
+          "name": {
+            "en": "V60 Dripper & Gooseneck Kettle",
+            "ko": "V60 드리퍼 & 드립포트 입문 세트",
+            "ja": "V60ドリッパー＆細口ドリップケトル",
+            "zh": "V60 滤杯与细口手冲壶套装",
+            "es": "Cafetera V60 y hervidor cuello de cisne",
+            "fr": "Dripper V60 et bouilloire col de cygne",
+            "de": "V60-Handfilter & Schwanenhals-Wasserkocher",
+            "pt": "Coador V60 e chaleira bico de ganso"
+          },
+          "priceHint": "$45"
+        },
+        {
+          "name": {
+            "en": "0.1g Coffee Scale with Timer",
+            "ko": "타이머 내장 0.1g 커피 저울",
+            "ja": "タイマー付き0.1g単位コーヒースケール",
+            "zh": "带计时器 0.1g 精度咖啡电子秤",
+            "es": "Báscula de café de 0,1 g con temporizador",
+            "fr": "Balance à café 0,1 g avec chronomètre",
+            "de": "0,1g-Kaffeewaage mit Timer",
+            "pt": "Balança de café 0,1g com cronômetro"
+          },
+          "priceHint": "$25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bouldering",
+    "name": {
+      "en": "Indoor Bouldering",
+      "ko": "실내 볼더링",
+      "ja": "室内ボルダリング",
+      "zh": "室内抱石攀岩",
+      "es": "Búlder en Rocódromo",
+      "fr": "Escalade de Bloc en Salle",
+      "de": "Indoor-Bouldern",
+      "pt": "Boulder Indoor (Escalada)"
+    },
+    "summary": {
+      "en": "Solve physical puzzles on short climbing walls with zero ropes and a friendly gym community.",
+      "ko": "로프 없이 몸으로 문제를 푸는 실내 클라이밍으로 성취감과 커뮤니티가 뛰어난 스포츠.",
+      "ja": "ロープなしで壁の課題を体で解くパズル感覚のクライミング。ジム仲間との交流も魅力。",
+      "zh": "无需绳索、用身体破解岩壁路线的立体解谜运动，岩馆社区氛围极佳。",
+      "es": "Resuelve retos físicos en muros cortos sin cuerdas y con una comunidad muy amigable.",
+      "fr": "Résolvez des problèmes physiques sur murs courts sans corde, dans une ambiance conviviale.",
+      "de": "Löse körperliche Kletter-Puzzles ohne Seil in einer offenen Hallen-Community.",
+      "pt": "Resolva quebra-cabeças físicos em paredes curtas sem cordas, numa comunidade acolhedora."
+    },
+    "traits": {
+      "activity": 4.5,
+      "output": 1.5,
+      "mastery": 4,
+      "social": 3.5,
+      "novelty": 3.5
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "climbing",
+      "fitness",
+      "puzzle",
+      "community"
+    ],
+    "brog": {
+      "tag": "bouldering",
+      "guideUrl": "https://brog.app/tag/bouldering",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Chalk Bag & Liquid Chalk",
+            "ko": "초크백 & 리퀴드 초크",
+            "ja": "チョークバッグ＆リキッドチョーク",
+            "zh": "防滑镁粉袋与液体镁粉",
+            "es": "Magnesera y magnesio líquido",
+            "fr": "Sac à magnésie et magnésie liquide",
+            "de": "Chalkbag & Flüssigchalk",
+            "pt": "Saco de magnésio e magnésio líquido"
+          },
+          "priceHint": "$25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mechanical-keyboards",
+    "name": {
+      "en": "Custom Mechanical Keyboards",
+      "ko": "커스텀 기계식 키보드",
+      "ja": "カスタムメカニカルキーボード",
+      "zh": "客制化机械键盘",
+      "es": "Teclados Mecánicos Personalizados",
+      "fr": "Claviers Mécaniques Custom",
+      "de": "Custom-Mechanische Tastaturen",
+      "pt": "Teclados Mecânicos Customizados"
+    },
+    "summary": {
+      "en": "Tune switches, stabilizers, and keycaps to engineer your dream typing sound and feel.",
+      "ko": "스위치·윤활·흡음재·키캡을 조합해 나만의 타건감과 소리를 설계하는 데스크 취미.",
+      "ja": "スイッチ・スタビライザー・キーキャップを自在に組み替え、理想の打鍵感と音を設計する趣味。",
+      "zh": "自由搭配轴体、卫星轴、填充棉与键帽，亲手调校出梦寐以求的打字手感与声音。",
+      "es": "Ajusta switches, estabilizadores y keycaps para diseñar tu sonido y tacto de escritura ideal.",
+      "fr": "Composez switches, stabilisateurs et keycaps pour façonner votre frappe et acoustique idéales.",
+      "de": "Stimme Switches, Stabilisatoren und Keycaps für dein Traum-Tippgefühl ab.",
+      "pt": "Combine switches, estabilizadores e keycaps para criar o som e o toque perfeitos ao digitar."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 4.5,
+      "mastery": 5,
+      "social": 2.5,
+      "novelty": 4
+    },
+    "constraints": {
+      "budgetTier": 3,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": true,
+    "tags": [
+      "tech",
+      "craft",
+      "gear",
+      "desk"
+    ],
+    "brog": {
+      "tag": "mechanical-keyboards",
+      "guideUrl": "https://brog.app/search?q=Custom%20Mechanical%20Keyboards",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Hot-Swap 75% Barebones Kit",
+            "ko": "핫스왑 75% 베어본 키트",
+            "ja": "ホットスワップ対応 75% ベアボーンキット",
+            "zh": "热插拔 75% 客制化套件",
+            "es": "Kit barebone 75% hot-swap",
+            "fr": "Kit barebone 75 % hot-swap",
+            "de": "Hot-Swap 75%-Barebone-Kit",
+            "pt": "Kit barebone 75% hot-swap"
+          },
+          "priceHint": "$75"
+        }
+      ]
+    }
+  },
+  {
+    "id": "film-photography",
+    "name": {
+      "en": "Analog Film Photography",
+      "ko": "아날로그 필름 사진",
+      "ja": "アナログフィルム写真",
+      "zh": "胶片摄影",
+      "es": "Fotografía Analógica en Carrete",
+      "fr": "Photographie Argentique",
+      "de": "Analoge Filmfotografie",
+      "pt": "Fotografia Analógica em Filme"
+    },
+    "summary": {
+      "en": "Slow down to 36 intentional frames per roll and rediscover tactile light and grain.",
+      "ko": "한 롤 36장의 제한 속에서 빛과 구도를 신중하게 담아내는 아날로그 사진 취미.",
+      "ja": "1本36枚の限られたシャッターに向き合い、光と粒子感の味わいを再発見する写真体験。",
+      "zh": "在每卷36张的克制节奏中放慢脚步，重新体会光线、构图与胶片颗粒的质感。",
+      "es": "Baja el ritmo a 36 disparos intencionales por carrete y redescubre la luz y el grano.",
+      "fr": "Ralentissez à 36 clichés choisis par pellicule et redécouvrez lumière et grain argentique.",
+      "de": "Entschleunige auf 36 bewusste Aufnahmen pro Rolle und entdecke Licht und Filmkorn neu.",
+      "pt": "Desacelere para 36 cliques intencionais por rolo e redescubra luz e granulação."
+    },
+    "traits": {
+      "activity": 3.5,
+      "output": 4.5,
+      "mastery": 4,
+      "social": 2,
+      "novelty": 3.5
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "both"
+    },
+    "niche": false,
+    "tags": [
+      "photography",
+      "analog",
+      "creative",
+      "walking"
+    ],
+    "brog": {
+      "tag": "film-photography",
+      "guideUrl": "https://brog.app/tag/film-photography",
+      "starterGear": [
+        {
+          "name": {
+            "en": "35mm Reusable Camera + 400 ISO Film",
+            "ko": "35mm 입문 필름 카메라 & ISO 400 필름",
+            "ja": "35mmフィルムカメラ＆ISO400フィルム",
+            "zh": "入门 35mm 胶片相机与 ISO 400 胶卷",
+            "es": "Cámara reutilizable de 35 mm + carrete ISO 400",
+            "fr": "Appareil photo 35 mm réutilisable + pellicule ISO 400",
+            "de": "Wiederverwendbare 35mm-Kamera + ISO-400-Film",
+            "pt": "Câmera 35mm reutilizável + filme ISO 400"
+          },
+          "priceHint": "$55"
+        }
+      ]
+    }
+  },
+  {
+    "id": "sourdough-baking",
+    "name": {
+      "en": "Sourdough Baking",
+      "ko": "사워도우 베이킹",
+      "ja": "サワードウ・パン作り",
+      "zh": "天然酵母酸面包烘焙",
+      "es": "Panadería de Masa Madre",
+      "fr": "Boulangerie au Levain Naturel",
+      "de": "Sauerteig-Backen",
+      "pt": "Panificação com Fermentação Natural"
+    },
+    "summary": {
+      "en": "Nurture a living wild-yeast starter and bake crusty artisan loaves with flour, water, and salt.",
+      "ko": "천연 발효종을 키우고 밀가루·물·소금만으로 깊은 풍미의 식사빵을 굽는 발효 베이킹.",
+      "ja": "自家製の天然酵母を育て、小麦粉・水・塩だけで香り高いハードパンを焼き上げる発酵クラフト。",
+      "zh": "养一瓶鲜活的天然酵母种，仅用面粉、水与盐烤出外脆内软的匠心欧包。",
+      "es": "Cuida tu masa madre viva y hornea hogazas artesanales solo con harina, agua y sal.",
+      "fr": "Élevez un levain naturel vivant et cuisez des pains croustillants à l'ancienne.",
+      "de": "Pflege deinen eigenen Sauerteig-Starter und backe knusprige Brote aus Mehl, Wasser und Salz.",
+      "pt": "Cultive seu fermento natural vivo e asse pães artesanais cascudos com farinha, água e sal."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 5,
+      "mastery": 4.5,
+      "social": 2,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 3,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "baking",
+      "food",
+      "science",
+      "craft"
+    ],
+    "brog": {
+      "tag": "sourdough-baking",
+      "guideUrl": "https://brog.app/search?q=Sourdough%20Baking",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Banneton Proofing Basket & Lame",
+            "ko": "반느통 발효 바구니 & 쿠프 나이프",
+            "ja": "バヌトン発酵かご＆クープナイフ",
+            "zh": "藤编发酵篮与割包刀套装",
+            "es": "Cesta de fermentación (banneton) y cuchilla de panadero",
+            "fr": "Banneton de fermentation et lame de boulanger",
+            "de": "Gärkorb (Banneton) & Bäckermesser",
+            "pt": "Cesto banneton de fermentação e lâmina para cortes"
+          },
+          "priceHint": "$22"
+        }
+      ]
+    }
+  },
+  {
+    "id": "trail-running",
+    "name": {
+      "en": "Trail Running",
+      "ko": "트레일 러닝",
+      "ja": "トレイルランニング",
+      "zh": "越野跑",
+      "es": "Trail Running",
+      "fr": "Trail Running",
+      "de": "Trailrunning",
+      "pt": "Trail Running (Corrida em Trilha)"
+    },
+    "summary": {
+      "en": "Trade concrete monotony for forest paths, elevation climbs, and scenic mountain ridges.",
+      "ko": "아스팔트를 벗어나 숲길과 능선을 달리며 자연과 체력을 동시에 만나는 아웃도어 러닝.",
+      "ja": "単調な舗装路を飛び出し、森の小道や稜線を駆け抜ける爽快なアウトドアランニング。",
+      "zh": "告别枯燥柏油路，在林间土径、起伏坡道与壮丽山脊中自由奔跑。",
+      "es": "Cambia el asfalto monótono por senderos de bosque, desniveles y crestas panorámicas.",
+      "fr": "Troquez le bitume contre sentiers forestiers, dénivelés et crêtes panoramiques.",
+      "de": "Tausche eintönigen Asphalt gegen Waldwege, Höhenmeter und aussichtsreiche Bergkämme.",
+      "pt": "Troque o asfalto monótono por trilhas de mata, subidas e paisagens de montanha."
+    },
+    "traits": {
+      "activity": 5,
+      "output": 1,
+      "mastery": 3,
+      "social": 2,
+      "novelty": 3.5
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": false,
+    "tags": [
+      "running",
+      "nature",
+      "endurance",
+      "outdoor"
+    ],
+    "brog": {
+      "tag": "trail-running",
+      "guideUrl": "https://brog.app/tag/trail-running",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Trail Running Shoes with Lugged Outsole",
+            "ko": "접지력 좋은 입문 트레일 러닝화",
+            "ja": "グリップ力の高い入門トレイルランニングシューズ",
+            "zh": "强抓地齿纹入门越野跑鞋",
+            "es": "Zapatillas de trail con suela de tacos",
+            "fr": "Chaussures de trail à crampons accrocheurs",
+            "de": "Trailrunning-Schuhe mit griffigem Profil",
+            "pt": "Tênis de trail com solado de cravos"
+          },
+          "priceHint": "$90"
+        }
+      ]
+    }
+  },
+  {
+    "id": "board-games",
+    "name": {
+      "en": "Modern Board Gaming",
+      "ko": "전략 보드게임",
+      "ja": "モダン・ボードゲーム",
+      "zh": "现代策略桌游",
+      "es": "Juegos de Mesa Modernos",
+      "fr": "Jeux de Société Modernes",
+      "de": "Moderne Brettspiele",
+      "pt": "Jogos de Tabuleiro Modernos"
+    },
+    "summary": {
+      "en": "Gather around clever Eurogames, co-op mysteries, and social deduction classics.",
+      "ko": "유로 전략 게임부터 협력 추리 게임까지, 사람들과 머리를 맞대는 오프라인 사교 취미.",
+      "ja": "奥深いユーロゲームから協力型推理、正体隠匿系まで仲間と頭脳戦を楽しむオフライン交流趣味。",
+      "zh": "从德式策略到合作解谜与社交推理，围坐一桌和朋友享受面对面博弈的快乐。",
+      "es": "Reúnete en torno a eurojuegos ingeniosos, misterios cooperativos y clásicos sociales.",
+      "fr": "Rassemblez-vous autour de jeux stratégiques, enquêtes coopératives et jeux d'ambiance.",
+      "de": "Entdecke clevere Eurogames, kooperative Rätsel und gesellige Spieleabende.",
+      "pt": "Reúna amigos em torno de jogos estratégicos, mistérios cooperativos e clássicos sociais."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 1.5,
+      "mastery": 3.5,
+      "social": 5,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "games",
+      "social",
+      "strategy",
+      "tabletop"
+    ],
+    "brog": {
+      "tag": "board-games",
+      "guideUrl": "https://brog.app/tag/board-games",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Gateway Strategy Board Game (Azul / Cascadia)",
+            "ko": "입문 전략 보드게임 (아줄 / 캐스캐디아)",
+            "ja": "入門戦略ボードゲーム（アズール／カスカディア）",
+            "zh": "入门策略桌游（花砖物语 / 卡斯卡迪亚）",
+            "es": "Juego estratégico de iniciación (Azul / Cascadia)",
+            "fr": "Jeu de stratégie passerelle (Azul / Cascadia)",
+            "de": "Einsteiger-Strategiespiel (Azul / Cascadia)",
+            "pt": "Jogo estratégico de entrada (Azul / Cascadia)"
+          },
+          "priceHint": "$35"
+        }
+      ]
+    }
+  },
+  {
+    "id": "terrarium-making",
+    "name": {
+      "en": "Moss Terrarium Making",
+      "ko": "이끼 테라리움 제작",
+      "ja": "苔テラリウム制作",
+      "zh": "微景观苔藓生态瓶",
+      "es": "Creación de Terrarios de Musgo",
+      "fr": "Création de Terrariums de Mousse",
+      "de": "Moos-Terrarien gestalten",
+      "pt": "Montagem de Terrários de Musgo"
+    },
+    "summary": {
+      "en": "Build tiny self-sustaining forest worlds inside glass jars using moss, stone, and soil.",
+      "ko": "유리병 안에 이끼와 돌, 흙으로 스스로 순환하는 작은 숲을 꾸미는 반려식물 공예.",
+      "ja": "ガラス瓶の中に苔・石・土で小さな循環する森を閉じ込める癒やしのボタニカルクラフト。",
+      "zh": "用苔藓、石头与基质在玻璃瓶中打造一座自给自足的迷你森林世界。",
+      "es": "Construye diminutos bosques autosostenibles en frascos de vidrio con musgo, piedra y tierra.",
+      "fr": "Créez de minuscules forêts autonomes en bocal de verre avec mousse, pierres et substrat.",
+      "de": "Baue winzige, selbst erhaltende Mini-Wälder aus Moos, Steinen und Erde im Glas.",
+      "pt": "Monte pequenas florestas autossustentáveis em potes de vidro com musgo, pedras e substrato."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 5,
+      "mastery": 3,
+      "social": 1.5,
+      "novelty": 4
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": true,
+    "tags": [
+      "plants",
+      "craft",
+      "miniature",
+      "calm"
+    ],
+    "brog": {
+      "tag": "terrarium-making",
+      "guideUrl": "https://brog.app/search?q=Moss%20Terrarium%20Making",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Glass Jar + Long Tweezers Terrarium Kit",
+            "ko": "유리병 & 롱 핀셋 테라리움 스타터 키트",
+            "ja": "ガラス容器＆ロングピンセット・テラリウムキット",
+            "zh": "玻璃生态瓶与长柄镊子入门工具组",
+            "es": "Frasco de vidrio y kit de pinzas largas para terrario",
+            "fr": "Bocal en verre et kit de pinces longues pour terrarium",
+            "de": "Glasgefäß & Terrarium-Set mit langer Pinzette",
+            "pt": "Pote de vidro e kit de pinças longas para terrário"
+          },
+          "priceHint": "$24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "origami",
+    "name": {
+      "en": "Artistic Origami",
+      "ko": "아티스틱 종이접기 (오리가미)",
+      "ja": "アート折り紙",
+      "zh": "艺术折纸",
+      "es": "Origami Artístico",
+      "fr": "Origami Artistique",
+      "de": "Kunst-Origami",
+      "pt": "Origami Artístico"
+    },
+    "summary": {
+      "en": "Transform a single square of paper into geometric sculptures and intricate animals.",
+      "ko": "정사각형 종이 한 장을 정교한 기하학 조형물과 동물 작품으로 빚어내는 종이 공예.",
+      "ja": "たった1枚の正方形の紙から、幾何学造形や繊細な動物を生み出す静かなペーパークラフト。",
+      "zh": "仅用一张正方形纸，折出精巧的几何雕塑与栩栩如生的立体动物。",
+      "es": "Transforma un simple cuadrado de papel en esculturas geométricas y animales detallados.",
+      "fr": "Transformez un simple carré de papier en sculptures géométriques et animaux raffinés.",
+      "de": "Verwandle ein einziges Quadrat Papier in geometrische Skulpturen und feine Figuren.",
+      "pt": "Transforme um único quadrado de papel em esculturas geométricas e animais detalhados."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 4.5,
+      "mastery": 3.5,
+      "social": 1.5,
+      "novelty": 2.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "paper",
+      "craft",
+      "mindful",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "origami",
+      "guideUrl": "https://brog.app/tag/origami",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Kami & Tant Origami Paper Pack",
+            "ko": "카미 & 탄트 고급 오리가미 색종이 세트",
+            "ja": "折り紙＆タント紙アソートパック",
+            "zh": "专用折纸与特种压纹纸套装",
+            "es": "Paquete de papel origami Kami y Tant",
+            "fr": "Lot de papiers origami Kami et Tant",
+            "de": "Kami- & Tant-Origamipapier-Set",
+            "pt": "Pacote de papéis para origami Kami e Tant"
+          },
+          "priceHint": "$12"
+        }
+      ]
+    }
+  },
+  {
+    "id": "birdwatching",
+    "name": {
+      "en": "Birdwatching",
+      "ko": "탐조 (버드워칭)",
+      "ja": "バードウォッチング（探鳥）",
+      "zh": "观鸟",
+      "es": "Observación de Aves",
+      "fr": "Observation des Oiseaux",
+      "de": "Vogelbeobachtung (Birding)",
+      "pt": "Observação de Aves"
+    },
+    "summary": {
+      "en": "Turn ordinary park walks into real-life nature treasure hunts with binoculars and sound ID.",
+      "ko": "쌍안경과 울음소리 앱만으로 평소 지나치던 공원이 생태 탐험지로 바뀌는 관찰 취미.",
+      "ja": "双眼鏡と鳴き声識別アプリだけで、いつもの公園散歩がリアル自然探検に変わる観察趣味。",
+      "zh": "一副望远镜加上鸟鸣识别应用，就能把日常公园散步变成真实的自然寻宝之旅。",
+      "es": "Convierte paseos cotidianos por el parque en búsquedas de naturaleza con binoculares y sonido.",
+      "fr": "Transformez vos balades au parc en véritables explorations nature aux jumelles et à l'oreille.",
+      "de": "Mache normale Parkspaziergänge mit Fernglas und Stimmen-App zur echten Natur-Schatzsuche.",
+      "pt": "Transforme caminhadas no parque em expedições pela natureza com binóculos e identificação sonora."
+    },
+    "traits": {
+      "activity": 4,
+      "output": 2,
+      "mastery": 3.5,
+      "social": 2.5,
+      "novelty": 4.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": true,
+    "tags": [
+      "nature",
+      "walking",
+      "observation",
+      "wildlife"
+    ],
+    "brog": {
+      "tag": "birdwatching",
+      "guideUrl": "https://brog.app/tag/birdwatching",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Compact 8x32 Binoculars",
+            "ko": "경량 8x32 탐조용 입문 쌍안경",
+            "ja": "軽量 8×32 コンパクト双眼鏡",
+            "zh": "轻便 8x32 入门观鸟双筒望远镜",
+            "es": "Binoculares compactos 8x32",
+            "fr": "Jumelles compactes 8x32",
+            "de": "Kompaktes 8x32-Fernglas",
+            "pt": "Binóculos compactos 8x32"
+          },
+          "priceHint": "$30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pickleball",
+    "name": {
+      "en": "Pickleball",
+      "ko": "피클볼",
+      "ja": "ピックルボール",
+      "zh": "匹克球",
+      "es": "Pickleball",
+      "fr": "Pickleball",
+      "de": "Pickleball",
+      "pt": "Pickleball"
+    },
+    "summary": {
+      "en": "Fast-to-learn paddle rallies blending tennis, badminton, and ping-pong for all ages.",
+      "ko": "테니스·배드민턴·탁구의 장점을 합쳐 초보자도 10분 만에 랠리를 즐기는 라켓 스포츠.",
+      "ja": "テニス・バドミントン・卓球の良さを融合し、初心者でもすぐラリーを楽しめる新感覚ラケットスポーツ。",
+      "zh": "融合网球、羽毛球与乒乓球特点，零基础10分钟就能爽快对打的全民球拍运动。",
+      "es": "Deporte de pala fácil de aprender que mezcla tenis, bádminton y ping-pong para todas las edades.",
+      "fr": "Sport de raquette convivial mêlant tennis, badminton et ping-pong, accessible en 10 minutes.",
+      "de": "Leicht erlernbarer Rückschlagsport aus Tennis, Badminton und Tischtennis für jedes Alter.",
+      "pt": "Esporte de raquete fácil de aprender que mistura tênis, badminton e pingue-pongue."
+    },
+    "traits": {
+      "activity": 4.5,
+      "output": 1.5,
+      "mastery": 2.5,
+      "social": 4.5,
+      "novelty": 3.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": true,
+    "tags": [
+      "sport",
+      "social",
+      "racket",
+      "beginner-friendly"
+    ],
+    "brog": {
+      "tag": "pickleball",
+      "guideUrl": "https://brog.app/tag/pickleball",
+      "starterGear": [
+        {
+          "name": {
+            "en": "2-Paddle Pickleball Starter Pack",
+            "ko": "피클볼 2인용 패들 & 볼 스타터 세트",
+            "ja": "ピックルボール パドル2本＆ボール入門セット",
+            "zh": "匹克球双拍与球入门套装",
+            "es": "Pack inicial de pickleball con 2 palas y pelotas",
+            "fr": "Pack débutant pickleball (2 raquettes et balles)",
+            "de": "2er-Pickleball-Starterset mit Schlägern & Bällen",
+            "pt": "Kit iniciante de pickleball com 2 raquetes e bolinhas"
+          },
+          "priceHint": "$28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "leathercraft",
+    "name": {
+      "en": "Leathercraft",
+      "ko": "가죽공예",
+      "ja": "レザークラフト（革細工）",
+      "zh": "手工皮具",
+      "es": "Marroquinería Artesanal (Cuero)",
+      "fr": "Travail du Cuir",
+      "de": "Lederhandwerk",
+      "pt": "Artesanato em Couro"
+    },
+    "summary": {
+      "en": "Cut, saddle-stitch, and burnish vegetable-tanned leather into heirloom wallets and straps.",
+      "ko": "베지터블 가죽을 재단하고 새들스티치로 꿰매 평생 쓰는 지갑·소품을 만드는 공예.",
+      "ja": "ヌメ革を裁断し、手縫いとコバ磨きで一生使える財布や小物を仕立てる本格クラフト。",
+      "zh": "裁切植鞣革、双针手缝并打磨封边，亲手打造能陪伴多年的钱包与皮质小物。",
+      "es": "Corta, cose a mano y pule cuero curtido vegetal para crear carteras y correas duraderas.",
+      "fr": "Découpez, cousez au point sellier et lustrez du cuir végétal pour créer des objets durables.",
+      "de": "Schneide, nähe im Sattlerstich und poliere Leder zu langlebigen Geldbörsen und Accessoires.",
+      "pt": "Corte, costure à mão e dê acabamento em couro vegetal para criar carteiras e peças duráveis."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 5,
+      "mastery": 4.5,
+      "social": 1.5,
+      "novelty": 3.5
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "craft",
+      "handmade",
+      "tactile",
+      "tools"
+    ],
+    "brog": {
+      "tag": "leathercraft",
+      "guideUrl": "https://brog.app/tag/leathercraft",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Leather Saddle-Stitching Tool Kit",
+            "ko": "가죽공예 입문 공구 & 카드지갑 DIY 키트",
+            "ja": "レザークラフト基本工具＆カードケース制作キット",
+            "zh": "手工皮具双针手缝工具与卡包 DIY 材料包",
+            "es": "Kit de herramientas de costura en cuero y tarjetero DIY",
+            "fr": "Kit d'outils de couture sellier pour le cuir",
+            "de": "Leder-Sattlerstich-Werkzeugset für Einsteiger",
+            "pt": "Kit de ferramentas de costura em couro para iniciantes"
+          },
+          "priceHint": "$40"
+        }
+      ]
+    }
+  },
+  {
+    "id": "journaling",
+    "name": {
+      "en": "Mindful Bullet Journaling",
+      "ko": "불렛 저널링 & 기록",
+      "ja": "マインドフル・バレットジャーナル",
+      "zh": "正念子弹笔记",
+      "es": "Bullet Journaling Consciente",
+      "fr": "Bullet Journal & Écriture Calme",
+      "de": "Achtsames Bullet Journaling",
+      "pt": "Bullet Journal Consciente"
+    },
+    "summary": {
+      "en": "Clear mental clutter in 10 minutes a day with simple pen-and-paper reflection spreads.",
+      "ko": "하루 10분 종이와 펜으로 생각을 정리하고 일상 루틴을 가꾸는 마음 챙김 기록 취미.",
+      "ja": "1日10分、紙とペンで思考を整理し日々のリズムを整えるシンプルな記録習慣。",
+      "zh": "每天10分钟，用纸笔梳理杂念、记录日常点滴，找回清晰的节奏感。",
+      "es": "Despeja el ruido mental en 10 minutos al día con páginas sencillas de reflexión en papel.",
+      "fr": "Allégez votre esprit en 10 minutes par jour grâce à des pages simples sur papier.",
+      "de": "Lichte Gedankenchaos in 10 Minuten täglich mit klaren Papier-und-Stift-Routinen.",
+      "pt": "Organize a mente em 10 minutos por dia com páginas simples de reflexão no papel."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 3.5,
+      "mastery": 1.5,
+      "social": 1,
+      "novelty": 1.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "writing",
+      "mindful",
+      "routine",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "journaling",
+      "guideUrl": "https://brog.app/tag/journaling",
+      "starterGear": [
+        {
+          "name": {
+            "en": "A5 Dot-Grid Notebook & Gel Pen",
+            "ko": "A5 도트 그리드 노트 & 젤펜",
+            "ja": "A5ドット方眼ノート＆書き心地の良いゲルペン",
+            "zh": "A5 点阵笔记本与顺滑中性笔",
+            "es": "Cuaderno A5 de puntos y bolígrafo de gel",
+            "fr": "Carnet A5 à points et stylo gel",
+            "de": "A5-Punktraster-Notizbuch & Gelstift",
+            "pt": "Caderno A5 pontilhado e caneta gel"
+          },
+          "priceHint": "$14"
+        }
+      ]
+    }
+  },
+  {
+    "id": "synth-music",
+    "name": {
+      "en": "Pocket Synth & Beatmaking",
+      "ko": "포켓 신디사이저·비트메이킹",
+      "ja": "ポケットシンセ＆ビートメイク",
+      "zh": "口袋合成器与节奏编曲",
+      "es": "Sintetizadores de Bolsillo y Beats",
+      "fr": "Mini-Synthé & Beatmaking",
+      "de": "Pocket-Synth & Beatmaking",
+      "pt": "Mini Sintetizador e Beatmaking"
+    },
+    "summary": {
+      "en": "Sculpt electronic loops and lo-fi beats on portable synthesizers without needing music theory.",
+      "ko": "복잡한 화성학 없이도 손바닥만 한 신디사이저로 나만의 비트와 사운드를 조합하는 음악 취미.",
+      "ja": "音楽理論がなくても、手のひらサイズのシンセで電子音ループやローファイビートを組み立てる音楽遊び。",
+      "zh": "无需深厚乐理，用掌上便携合成器自由拼搭电子循环与 Lo-Fi 节奏。",
+      "es": "Crea loops electrónicos y beats lo-fi en sintetizadores portátiles sin saber teoría musical.",
+      "fr": "Façonnez des boucles électroniques et beats lo-fi sur mini-synthés sans solfège.",
+      "de": "Bastle elektronische Loops und Lo-Fi-Beats auf kompakten Synths – ganz ohne Musiktheorie.",
+      "pt": "Crie loops eletrônicos e beats lo-fi em sintetizadores portáteis sem precisar de teoria musical."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 4.5,
+      "mastery": 4.5,
+      "social": 2,
+      "novelty": 4.5
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": true,
+    "tags": [
+      "music",
+      "electronic",
+      "creative",
+      "gear"
+    ],
+    "brog": {
+      "tag": "synth-music",
+      "guideUrl": "https://brog.app/search?q=Pocket%20Synth%20%26%20Beatmaking",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Pocket Operator Mini Synthesizer",
+            "ko": "포켓 오퍼레이터 미니 신디사이저",
+            "ja": "ポケットオペレーター ミニシンセサイザー",
+            "zh": "Pocket Operator 便携迷你合成器",
+            "es": "Mini sintetizador portátil Pocket Operator",
+            "fr": "Mini-synthétiseur Pocket Operator",
+            "de": "Pocket Operator Mini-Synthesizer",
+            "pt": "Mini sintetizador Pocket Operator"
+          },
+          "priceHint": "$79"
+        }
+      ]
+    }
+  },
+  {
+    "id": "geocaching",
+    "name": {
+      "en": "Geocaching",
+      "ko": "지오캐싱 (현실 보물찾기)",
+      "ja": "ジオキャッシング（リアル宝探し）",
+      "zh": "地理藏宝（GPS 寻宝）",
+      "es": "Geocaching (Búsqueda del Tesoro GPS)",
+      "fr": "Géocaching",
+      "de": "Geocaching (GPS-Schatzsuche)",
+      "pt": "Geocaching (Caça ao Tesouro GPS)"
+    },
+    "summary": {
+      "en": "Use GPS coordinates to uncover hidden containers tucked into cities and trails worldwide.",
+      "ko": "GPS 좌표를 따라 도심과 숲속에 숨겨진 보물 상자(캐시)를 찾는 글로벌 야외 탐험 게임.",
+      "ja": "GPS座標を頼りに、街中やトレイルに隠された世界中のキャッシュを探し出す冒険ゲーム。",
+      "zh": "跟随 GPS 坐标，在城市街角与自然步道中搜寻藏在世界各地的神秘宝盒。",
+      "es": "Usa coordenadas GPS para descubrir contenedores ocultos en ciudades y senderos de todo el mundo.",
+      "fr": "Suivez des coordonnées GPS pour dénicher des caches secrètes en ville et sur les sentiers.",
+      "de": "Nutze GPS-Koordinaten, um weltweit versteckte Schätze in Städten und auf Wanderwegen zu finden.",
+      "pt": "Use coordenadas de GPS para encontrar caixinhas escondidas em cidades e trilhas pelo mundo."
+    },
+    "traits": {
+      "activity": 4.5,
+      "output": 1.5,
+      "mastery": 2,
+      "social": 3,
+      "novelty": 4.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": true,
+    "tags": [
+      "adventure",
+      "walking",
+      "puzzle",
+      "free"
+    ],
+    "brog": {
+      "tag": "geocaching",
+      "guideUrl": "https://brog.app/search?q=Geocaching",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Smartphone + Compact Pen (No Gear Needed)",
+            "ko": "스마트폰 & 미니 볼펜 (초기 비용 무료)",
+            "ja": "スマートフォン＆携帯ペン（初期費用ゼロ）",
+            "zh": "智能手机与随身小笔（零成本起步）",
+            "es": "Smartphone y bolígrafo compacto (sin equipo extra)",
+            "fr": "Smartphone et petit stylo (aucun matériel requis)",
+            "de": "Smartphone & Kompaktstift (keine Ausrüstung nötig)",
+            "pt": "Smartphone e caneta compacta (custo zero)"
+          },
+          "priceHint": "$0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "improv-comedy",
+    "name": {
+      "en": "Improv Comedy Workshop",
+      "ko": "즉흥 연기 (임프로브)",
+      "ja": "インプロ（即興演劇ワークショップ）",
+      "zh": "即兴喜剧工作坊",
+      "es": "Taller de Comedia de Improvisación",
+      "fr": "Atelier d'Improvisation Théâtrale",
+      "de": "Improvisationstheater (Improv)",
+      "pt": "Oficina de Comédia de Improviso"
+    },
+    "summary": {
+      "en": "Practice spontaneous \"Yes, and\" storytelling games that sharpen wit and dissolve stage fright.",
+      "ko": "대본 없이 'Yes, and' 규칙으로 즉흥 장면을 만들며 순발력과 유쾌함을 키우는 소셜 취미.",
+      "ja": "台本なしで「Yes, and」のルールで掛け合い、瞬発力とユーモア、度胸を磨くソーシャル趣味。",
+      "zh": "没有剧本，围绕“Yes, and”规则展开即兴互动，锻炼反应力、幽默感与自信。",
+      "es": "Practica juegos espontáneos de \"Sí, y además\" que agudizan el ingenio y quitan el miedo escénico.",
+      "fr": "Pratiquez le jeu spontané du « Oui, et » pour aiguiser votre répartie et vaincre le trac.",
+      "de": "Trainiere spontane „Ja, und“-Spiele für Schlagfertigkeit, Spaß und Bühnensicherheit.",
+      "pt": "Pratique jogos espontâneos de \"Sim, e...\" que afiam o humor e dissolvem a timidez."
+    },
+    "traits": {
+      "activity": 3,
+      "output": 2.5,
+      "mastery": 3,
+      "social": 5,
+      "novelty": 4.5
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": true,
+    "tags": [
+      "theater",
+      "social",
+      "spontaneous",
+      "communication"
+    ],
+    "brog": {
+      "tag": "improv-comedy",
+      "guideUrl": "https://brog.app/search?q=Improv%20Comedy%20Workshop",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Drop-In Beginner Improv Session Pass",
+            "ko": "원데이 임프로브 입문 워크숍 수강권",
+            "ja": "初心者向けインプロ体験セッション参加券",
+            "zh": "即兴喜剧新手单次体验工作坊门票",
+            "es": "Entrada a una sesión abierta de improvisación para principiantes",
+            "fr": "Séance découverte d'improvisation débutant",
+            "de": "Schnupper-Workshop für Impro-Einsteiger",
+            "pt": "Ingresso para aula avulsa de improviso para iniciantes"
+          },
+          "priceHint": "$35"
+        }
+      ]
+    }
+  },
+  {
+    "id": "calligraphy",
+    "name": {
+      "en": "Fountain Pen Calligraphy",
+      "ko": "만년필 캘리그라피",
+      "ja": "万年筆カリグラフィー",
+      "zh": "钢笔书法与花体字",
+      "es": "Caligrafía con Pluma Estilográfica",
+      "fr": "Calligraphie au Stylo-Plume",
+      "de": "Füllfederhalter-Kalligrafie",
+      "pt": "Caligrafia com Caneta-Tinteiro"
+    },
+    "summary": {
+      "en": "Explore ink shading, nib flex, and graceful lettering for cards, quotes, and daily notes.",
+      "ko": "잉크의 농담과 펜촉의 필감을 즐기며 문장을 아름다운 손글씨 작품으로 옮기는 취미.",
+      "ja": "インクの濃淡やペン先のしなりを味わいながら、言葉やカードを美しい手書き文字で彩る趣味。",
+      "zh": "感受墨水层次与笔尖弹性，把喜欢的句子与贺卡写成赏心悦目的手写作品。",
+      "es": "Explora matices de tinta, flexibilidad del plumín y letras elegantes para tarjetas y notas.",
+      "fr": "Explorez nuances d'encre, souplesse de plume et lettrage élégant pour cartes et citations.",
+      "de": "Entdecke Tintenschattierungen, Federflex und schwungvolles Lettering für Karten und Zitate.",
+      "pt": "Explore nuances de tinta, flexibilidade da pena e letras elegantes para cartões e cadernos."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 4.5,
+      "mastery": 3.5,
+      "social": 1.5,
+      "novelty": 2.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "writing",
+      "art",
+      "stationery",
+      "calm"
+    ],
+    "brog": {
+      "tag": "calligraphy",
+      "guideUrl": "https://brog.app/tag/calligraphy",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Entry Fountain Pen & Bottled Ink",
+            "ko": "입문용 만년필 & 병잉크 세트",
+            "ja": "入門用万年筆＆ボトルインクセット",
+            "zh": "入门钢笔与瓶装彩墨套装",
+            "es": "Pluma estilográfica de iniciación y tintero",
+            "fr": "Stylo-plume débutant et flacon d'encre",
+            "de": "Einsteiger-Füller & Tintenglas",
+            "pt": "Caneta-tinteiro inicial e frasco de tinta"
+          },
+          "priceHint": "$22"
+        }
+      ]
+    }
+  },
+  {
+    "id": "urban-cycling",
+    "name": {
+      "en": "Urban & Riverfront Cycling",
+      "ko": "도심·강변 자전거 라이딩",
+      "ja": "街乗り・リバーサイドサイクリング",
+      "zh": "城市与滨江骑行",
+      "es": "Ciclismo Urbano y de Ribera",
+      "fr": "Cyclisme Urbain et Bords de Rivière",
+      "de": "Urban- & Flussradeln",
+      "pt": "Ciclismo Urbano e de Orla"
+    },
+    "summary": {
+      "en": "Cruise bike lanes and riverside paths to turn commuting and weekend mornings into freedom.",
+      "ko": "자전거 도로와 강변 코스를 달리며 바람과 풍경을 만끽하는 클래식 야외 유산소 취미.",
+      "ja": "自転車道や川沿いのサイクリングロードを風を切って走り、休日の朝を自由な旅に変える定番趣味。",
+      "zh": "沿着城市绿道与河岸骑行道御风前行，把通勤与周末清晨变成自由探索。",
+      "es": "Recorre carriles bici y paseos fluviales para convertir tus mañanas de fin de semana en libertad.",
+      "fr": "Parcourez pistes cyclables et berges pour transformer vos matinées en parenthèses de liberté.",
+      "de": "Gleite über Radwege und Flussufer und verwandle Wochenendmorgen in pure Freiheit.",
+      "pt": "Pedale por ciclovias e parques lineares para transformar manhãs de fim de semana em liberdade."
+    },
+    "traits": {
+      "activity": 4.5,
+      "output": 1.5,
+      "mastery": 3,
+      "social": 2.5,
+      "novelty": 2
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": false,
+    "tags": [
+      "cycling",
+      "cardio",
+      "outdoor",
+      "exploration"
+    ],
+    "brog": {
+      "tag": "urban-cycling",
+      "guideUrl": "https://brog.app/search?q=Urban%20%26%20Riverfront%20Cycling",
+      "starterGear": [
+        {
+          "name": {
+            "en": "MIPS Bike Helmet & Front/Rear Lights",
+            "ko": "자전거 헬멧 & 전후방 안전등",
+            "ja": "MIPS対応ヘルメット＆前後セーフティライト",
+            "zh": "MIPS 骑行头盔与前后安全车灯",
+            "es": "Casco de bici MIPS y luces delantera/trasera",
+            "fr": "Casque vélo MIPS et éclairages avant/arrière",
+            "de": "MIPS-Fahrradhelm & Front-/Rücklicht",
+            "pt": "Capacete de bike MIPS e luzes dianteira/traseira"
+          },
+          "priceHint": "$65"
+        }
+      ]
+    }
+  },
+  {
+    "id": "home-fermentation",
+    "name": {
+      "en": "Home Fermentation (Kombucha & Pickles)",
+      "ko": "홈 발효 (콤부차·수제 피클)",
+      "ja": "ホーム発酵（コンブチャ＆ピクルス）",
+      "zh": "家庭发酵（康普茶与自制泡菜）",
+      "es": "Fermentación Casera (Kombucha y Encurtidos)",
+      "fr": "Fermentation Maison (Kombucha & Pickles)",
+      "de": "Home-Fermentation (Kombucha & Pickles)",
+      "pt": "Fermentação Caseira (Kombucha e Picles)"
+    },
+    "summary": {
+      "en": "Experiment with microbes, flavors, and glass jars to brew tangy kombucha and crisp ferments.",
+      "ko": "유리병과 유산균으로 콤부차·핫소스·수제 피클을 실험하는 주방 속 미생물 과학 취미.",
+      "ja": "ガラス瓶と微生物の働きを実験し、爽やかなコンブチャや自家製ピクルスを仕込む台所サイエンス。",
+      "zh": "在玻璃罐里玩转微生物与风味实验，亲手酿造气泡清爽的康普茶与爽脆泡菜。",
+      "es": "Experimenta con microbios, sabores y frascos para elaborar kombucha y encurtidos crujientes.",
+      "fr": "Expérimentez ferments, saveurs et bocaux pour brasser kombucha et pickles maison.",
+      "de": "Experimentiere mit Kulturen, Gewürzen und Gläsern für spritzigen Kombucha und knackiges Gemüse.",
+      "pt": "Experimente culturas, sabores e vidros para fazer kombucha refrescante e picles crocantes."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 4.5,
+      "mastery": 3.5,
+      "social": 1.5,
+      "novelty": 4
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": true,
+    "tags": [
+      "food",
+      "science",
+      "diy",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "home-fermentation",
+      "guideUrl": "https://brog.app/search?q=Home%20Fermentation%20(Kombucha%20%26%20Pickles)",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Wide-Mouth Fermentation Jars & Weights",
+            "ko": "발효 전용 유리병 & 누름돌 세트",
+            "ja": "広口発酵ガラス瓶＆重石セット",
+            "zh": "宽口发酵玻璃罐与压菜石套装",
+            "es": "Frascos de boca ancha y pesas de fermentación",
+            "fr": "Bocaux de fermentation large ouverture et poids",
+            "de": "Weithals-Fermentiergläser & Beschwerungssteine",
+            "pt": "Potes de vidro boca larga e pesos de fermentação"
+          },
+          "priceHint": "$20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "running-club",
+    "name": {
+      "en": "Social Running Crew",
+      "ko": "러닝 크루",
+      "ja": "ソーシャル・ランニングクルー",
+      "zh": "城市社交跑团",
+      "es": "Club Social de Running",
+      "fr": "Club de Course Convivial",
+      "de": "Social Running Crew",
+      "pt": "Grupo Social de Corrida"
+    },
+    "summary": {
+      "en": "Run conversational 5K loops with neighborhood crews followed by post-run coffee.",
+      "ko": "동네 러닝 크루와 함께 5km를 달리고 러닝 후 커피로 에너지를 나누는 건강한 소셜 취미.",
+      "ja": "地域の仲間とおしゃべりペースで5kmを走り、ラン後のコーヒーを楽しむ健康的なソーシャル趣味。",
+      "zh": "和附近跑团以轻松聊天配速跑完5公里，跑后再一起喝杯咖啡的活力社交习惯。",
+      "es": "Corre 5 km a ritmo de charla con grupos locales y remata con un café posentreno.",
+      "fr": "Courez 5 km à allure conviviale en groupe local, suivis d'un café bien mérité.",
+      "de": "Laufe lockere 5-km-Runden in der Nachbarschafts-Crew inklusive Kaffee danach.",
+      "pt": "Corra 5 km em ritmo de conversa com grupos locais e feche com um café pós-treino."
+    },
+    "traits": {
+      "activity": 5,
+      "output": 1.5,
+      "mastery": 2.5,
+      "social": 4.5,
+      "novelty": 2
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": false,
+    "tags": [
+      "running",
+      "social",
+      "fitness",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "running-club",
+      "guideUrl": "https://brog.app/search?q=Social%20Running%20Crew",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Lightweight Running Belt & Socks",
+            "ko": "러닝 웨이스트 벨트 & 기능성 러닝 양말",
+            "ja": "軽量ランニングポーチ＆高機能ランソックス",
+            "zh": "轻便运动腰包与速干跑步袜",
+            "es": "Cinturón ligero de running y calcetines técnicos",
+            "fr": "Ceinture de course légère et chaussettes techniques",
+            "de": "Leichter Laufgürtel & Funktions-Laufsocken",
+            "pt": "Cinto leve de corrida e meias esportivas"
+          },
+          "priceHint": "$24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "scale-models",
+    "name": {
+      "en": "Gunpla & Scale Model Building",
+      "ko": "프라모델·건프라 조립",
+      "ja": "ガンプラ・スケールモデル制作",
+      "zh": "高达与比例模型拼装",
+      "es": "Modelismo a Escala y Gunpla",
+      "fr": "Maquettes et Modélisme Gunpla",
+      "de": "Modellbau & Gunpla",
+      "pt": "Modelismo e Montagem de Gunpla"
+    },
+    "summary": {
+      "en": "Snap-fit, panel-line, and weather precision plastic kits into display-worthy mecha or dioramas.",
+      "ko": "정밀한 파츠 조립부터 먹선·도색까지 몰입해 완성도 높은 전시 모델을 만드는 취미.",
+      "ja": "精密なパーツ組み立てからスミ入れ・ウェザリングまで没頭し、飾れる力作を仕上げる模型趣味。",
+      "zh": "从精密素组到渗线、旧化涂装，全神贯注打造值得陈列的精致机甲或微缩场景。",
+      "es": "Ensambla, perfila y envejece maquetas de precisión hasta crear piezas listas para exhibir.",
+      "fr": "Assemblez, lignez et patinez des maquettes de précision dignes d'une vitrine.",
+      "de": "Baue, panel-line und altere detailreiche Plastikbausätze zu echten Vitrinenstücken.",
+      "pt": "Monte, detalhe e finalize kits plásticos de precisão dignos de prateleira."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 5,
+      "mastery": 4.5,
+      "social": 1.5,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "models",
+      "craft",
+      "precision",
+      "indoor"
+    ],
+    "brog": {
+      "tag": "scale-models",
+      "guideUrl": "https://brog.app/search?q=Gunpla%20%26%20Scale%20Model%20Building",
+      "starterGear": [
+        {
+          "name": {
+            "en": "HG Starter Model Kit & Flush Nippers",
+            "ko": "HG 입문 건프라 키트 & 정밀 니퍼",
+            "ja": "HG入門ガンプラキット＆精密薄刃ニッパー",
+            "zh": "HG 入门高达模型与水口剪钳",
+            "es": "Maqueta inicial HG y alicates de corte al ras",
+            "fr": "Maquette HG débutant et pince coupante de précision",
+            "de": "HG-Einsteiger-Bausatz & Präzisions-Seitenschneider",
+            "pt": "Kit HG iniciante e alicate de corte rente"
+          },
+          "priceHint": "$35"
+        }
+      ]
+    }
+  },
+  {
+    "id": "balcony-gardening",
+    "name": {
+      "en": "Balcony Herb Gardening",
+      "ko": "베란다 허브 가드닝",
+      "ja": "ベランダ・ハーブガーデニング",
+      "zh": "阳台香草园艺",
+      "es": "Huerto de Hierbas en Balcón",
+      "fr": "Jardinage d'Herbes sur Balcon",
+      "de": "Balkon-Kräutergarten",
+      "pt": "Horta de Ervas na Varanda"
+    },
+    "summary": {
+      "en": "Grow fresh basil, rosemary, and cherry tomatoes right on a sunny windowsill or balcony.",
+      "ko": "햇볕 드는 창가나 베란다에서 바질·로즈마리·방울토마토를 직접 키워 수확하는 힐링 취미.",
+      "ja": "日当たりの良い窓辺やベランダでバジルやローズマリー、ミニトマトを育てて収穫する癒やし趣味。",
+      "zh": "在向阳窗台或阳台亲手栽种罗勒、迷迭香与小番茄，体验从发芽到采摘的喜悦。",
+      "es": "Cultiva albahaca, romero y tomates cherry frescos en una ventana soleada o balcón.",
+      "fr": "Faites pousser basilic, romarin et tomates cerises sur un rebord de fenêtre ou un balcon.",
+      "de": "Ziehe frisches Basilikum, Rosmarin und Kirschtomaten direkt auf Fensterbank oder Balkon.",
+      "pt": "Cultive manjericão, alecrim e tomatinhos frescos na janela ou varanda ensolarada."
+    },
+    "traits": {
+      "activity": 2.5,
+      "output": 4,
+      "mastery": 3,
+      "social": 1.5,
+      "novelty": 2
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "both"
+    },
+    "niche": false,
+    "tags": [
+      "plants",
+      "home",
+      "routine",
+      "sustainable"
+    ],
+    "brog": {
+      "tag": "balcony-gardening",
+      "guideUrl": "https://brog.app/search?q=Balcony%20Herb%20Gardening",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Terracotta Pots, Soil & Basil Seeds",
+            "ko": "토분, 분갈이 흙 & 허브 씨앗 세트",
+            "ja": "素焼き鉢・培養土＆ハーブの種セット",
+            "zh": "红陶花盆、营养土与罗勒种子套装",
+            "es": "Macetas de terracota, sustrato y semillas de albahaca",
+            "fr": "Pots en terre cuite, terreau et graines de basilic",
+            "de": "Terrakotta-Töpfe, Pflanzerde & Basilikumsamen",
+            "pt": "Vasos de cerâmica, substrato e sementes de manjericão"
+          },
+          "priceHint": "$20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "backyard-astronomy",
+    "name": {
+      "en": "Stargazing & Backyard Astronomy",
+      "ko": "별 관측·아마추어 천문",
+      "ja": "天体観測・アマチュア天文",
+      "zh": "观星与业余天文",
+      "es": "Astronomía Amateur y Observación Estelar",
+      "fr": "Astronomie Amateur & Observation du Ciel",
+      "de": "Sternegucken & Hobby-Astronomie",
+      "pt": "Astronomia Amadora e Observação do Céu"
+    },
+    "summary": {
+      "en": "Track constellations, Jupiter's moons, and meteor showers under dark night skies.",
+      "ko": "밤하늘의 별자리와 목성의 위성, 유성우를 관측하며 우주의 스케일을 체감하는 취미.",
+      "ja": "暗い夜空の下で星座や木星の衛星、流星群を追いかけ、宇宙のスケールを体感するロマン趣味。",
+      "zh": "在澄澈夜空下追踪星座、木星卫星与流星雨，亲眼感受浩瀚宇宙的震撼。",
+      "es": "Sigue constelaciones, lunas de Júpiter y lluvias de meteoros bajo cielos oscuros.",
+      "fr": "Observez constellations, lunes de Jupiter et pluies d'étoiles filantes sous un ciel noir.",
+      "de": "Verfolge Sternbilder, Jupitermonde und Sternschnuppen unter dunklem Nachthimmel.",
+      "pt": "Observe constelações, luas de Júpiter e chuvas de meteoros sob céus estrelados."
+    },
+    "traits": {
+      "activity": 3.5,
+      "output": 1.5,
+      "mastery": 4.5,
+      "social": 2.5,
+      "novelty": 4.5
+    },
+    "constraints": {
+      "budgetTier": 3,
+      "timePerSession": 3,
+      "space": "outdoor"
+    },
+    "niche": true,
+    "tags": [
+      "science",
+      "night",
+      "nature",
+      "gear"
+    ],
+    "brog": {
+      "tag": "backyard-astronomy",
+      "guideUrl": "https://brog.app/search?q=Stargazing%20%26%20Backyard%20Astronomy",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Tabletop Dobsonian Telescope",
+            "ko": "입문용 탁상형 돕소니안 망원경",
+            "ja": "入門用卓上ドブソニアン望遠鏡",
+            "zh": "入门桌面道布森天文望远镜",
+            "es": "Telescopio Dobsoniano de sobremesa",
+            "fr": "Télescope Dobson de table débutant",
+            "de": "Kompaktes Tisch-Dobson-Teleskop",
+            "pt": "Telescópio Dobsoniano de mesa"
+          },
+          "priceHint": "$160"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tabletop-rpg",
+    "name": {
+      "en": "Tabletop RPG (TRPG)",
+      "ko": "TRPG (테이블탑 RPG)",
+      "ja": "TRPG（テーブルトークRPG）",
+      "zh": "桌面角色扮演游戏（跑团 TRPG）",
+      "es": "Juegos de Rol de Mesa (TRPG)",
+      "fr": "Jeu de Rôle sur Table (JDR)",
+      "de": "Pen-&-Paper-Rollenspiele (TRPG)",
+      "pt": "RPG de Mesa (TRPG)"
+    },
+    "summary": {
+      "en": "Co-author epic fantasy or mystery campaigns with dice, character sheets, and creative friends.",
+      "ko": "주사위와 캐릭터 시트를 들고 친구들과 함께 하나의 이야기를 만들어가는 협력 스토리텔링 게임.",
+      "ja": "ダイスとキャラクターシートを手に、仲間と壮大なファンタジーや推理物語を共創する協力ゲーム。",
+      "zh": "拿着骰子与角色卡，和伙伴一起即兴共创史诗奇幻或悬疑冒险战役。",
+      "es": "Co-crea campañas épicas de fantasía o misterio con dados, hojas de personaje y amigos.",
+      "fr": "Co-écrivez des campagnes épiques ou des enquêtes avec dés, fiches de personnage et amis.",
+      "de": "Erschaffe mit Würfeln, Charakterbögen und Freunden epische Fantasy- oder Krimi-Kampagnen.",
+      "pt": "Crie campanhas épicas de fantasia ou mistério com dados, fichas de personagem e amigos."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 3.5,
+      "mastery": 4,
+      "social": 5,
+      "novelty": 4
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 3,
+      "space": "indoor"
+    },
+    "niche": true,
+    "tags": [
+      "games",
+      "storytelling",
+      "social",
+      "imagination"
+    ],
+    "brog": {
+      "tag": "tabletop-rpg",
+      "guideUrl": "https://brog.app/search?q=Tabletop%20RPG%20(TRPG)",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Polyhedral 7-Dice Set & Starter Rulebook",
+            "ko": "다면체 주사위 7종 세트 & 입문 룰북",
+            "ja": "多面体ダイス7種セット＆入門ルールブック",
+            "zh": "七颗多面体骰子套装与入门规则书",
+            "es": "Set de 7 dados poliédricos y manual de inicio",
+            "fr": "Set de 7 dés polyédriques et livre d'initiation",
+            "de": "7er-Würfelset & Einsteiger-Regelwerk",
+            "pt": "Kit de 7 dados poliédricos e livro básico"
+          },
+          "priceHint": "$20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "wood-carving",
+    "name": {
+      "en": "Spoon & Relief Wood Carving",
+      "ko": "우드카빙 (나무깎기)",
+      "ja": "ウッドカービング（木彫りスプーン作り）",
+      "zh": "手工木雕（木勺与浮雕）",
+      "es": "Talla en Madera (Cucharas y Relieves)",
+      "fr": "Sculpture sur Bois (Cuillères & Figurines)",
+      "de": "Holzschnitzen (Löffel & Figuren)",
+      "pt": "Entalhe em Madeira"
+    },
+    "summary": {
+      "en": "Whittle basswood blanks into smooth spoons and little figurines with meditative knife strokes.",
+      "ko": "조각칼로 부드러운 나무 블록을 천천히 깎아 스푼과 소품을 만드는 힐링 목공예.",
+      "ja": "柔らかな木材をナイフで少しずつ削り出し、温かみのあるスプーンや小物を仕上げる瞑想的手仕事。",
+      "zh": "用刻刀在细腻的椴木上缓慢削出圆润木勺与小摆件，感受治愈的手作禅意。",
+      "es": "Talla bloques de tilo con cortes tranquilos para crear cucharas suaves y pequeñas figuras.",
+      "fr": "Taillez du bois de tilleul en cuillères lisses et petites figurines au rythme apaisant du couteau.",
+      "de": "Schnitze aus weichem Lindenholz glatte Löffel und kleine Figuren in meditativer Ruhe.",
+      "pt": "Entalhe blocos de madeira macia em colheres suaves e miniaturas com golpes meditativos."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 5,
+      "mastery": 3.5,
+      "social": 1.5,
+      "novelty": 3.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "woodwork",
+      "craft",
+      "tactile",
+      "mindful"
+    ],
+    "brog": {
+      "tag": "wood-carving",
+      "guideUrl": "https://brog.app/search?q=Spoon%20%26%20Relief%20Wood%20Carving",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Carving Knife, Cut-Resistant Gloves & Basswood",
+            "ko": "우드카빙 나이프, 방베장갑 & 피나무 블랭크",
+            "ja": "カービングナイフ・防刃手袋＆シナノキ材セット",
+            "zh": "木雕刀、防割手套与椴木坯料套装",
+            "es": "Cuchillo de talla, guantes anticorte y bloques de tilo",
+            "fr": "Couteau à sculpter, gants anti-coupure et blocs de tilleul",
+            "de": "Schnitzmesser, Schnittschutzhandschuhe & Lindenholz-Rohlinge",
+            "pt": "Faca de entalhe, luvas anticorte e blocos de madeira"
+          },
+          "priceHint": "$28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "kayaking",
+    "name": {
+      "en": "Recreational Kayaking",
+      "ko": "카약·패들링",
+      "ja": "カヤック・パドリング",
+      "zh": "休闲皮划艇",
+      "es": "Kayak Recreativo",
+      "fr": "Kayak de Loisir",
+      "de": "Freizeit-Kajakfahren",
+      "pt": "Caiaque Recreativo"
+    },
+    "summary": {
+      "en": "Glide quietly across lakes, coves, and calm rivers for a full-body outdoor escape.",
+      "ko": "잔잔한 호수와 강 위를 패들로 가르며 물 위에서만 볼 수 있는 풍경을 만나는 수상 아웃도어.",
+      "ja": "穏やかな湖や入り江、川面をパドルで静かに進み、水上からしか見られない景色を満喫する冒険。",
+      "zh": "划着桨轻盈掠过静谧湖面、海湾与缓流，畅享全身舒展的水上逃离时光。",
+      "es": "Deslízate en silencio por lagos, calas y ríos tranquilos para una escapada activa al aire libre.",
+      "fr": "Glissez en silence sur lacs, criques et rivières calmes pour une évasion complète.",
+      "de": "Gleite lautlos über Seen, Buchten und ruhige Flüsse für ein echtes Natur-Erlebnis.",
+      "pt": "Deslize em silêncio por lagos, enseadas e rios calmos em uma fuga completa ao ar livre."
+    },
+    "traits": {
+      "activity": 4.5,
+      "output": 1,
+      "mastery": 3,
+      "social": 3,
+      "novelty": 4
+    },
+    "constraints": {
+      "budgetTier": 3,
+      "timePerSession": 3,
+      "space": "outdoor"
+    },
+    "niche": false,
+    "tags": [
+      "water",
+      "outdoor",
+      "nature",
+      "adventure"
+    ],
+    "brog": {
+      "tag": "kayaking",
+      "guideUrl": "https://brog.app/search?q=Recreational%20Kayaking",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Dry Bag & Quick-Dry Paddling Shoes",
+            "ko": "방수 드라이백 & 아쿠아 패들링 슈즈",
+            "ja": "防水ドライバッグ＆速乾パドリングシューズ",
+            "zh": "防水漂流袋与速干涉水鞋",
+            "es": "Bolsa estanca y escarpines de secado rápido",
+            "fr": "Sac étanche et chaussures nautiques à séchage rapide",
+            "de": "Wasserdichter Drybag & schnell trocknende Wasserschuhe",
+            "pt": "Saco estanque e sapatilha aquática de secagem rápida"
+          },
+          "priceHint": "$45"
+        }
+      ]
+    }
+  },
+  {
+    "id": "language-exchange",
+    "name": {
+      "en": "Casual Language Exchange",
+      "ko": "언어 교환 모임",
+      "ja": "カジュアル言語交換ミートアップ",
+      "zh": "轻松语言交换聚会",
+      "es": "Intercambio de Idiomas Informal",
+      "fr": "Échange Linguistique Convivial",
+      "de": "Lockerer Sprachaustausch",
+      "pt": "Intercâmbio de Idiomas Casual"
+    },
+    "summary": {
+      "en": "Swap conversation, culture, and coffee with people from around the world every week.",
+      "ko": "매주 카페나 라운지에서 다양한 국적의 사람들과 언어와 문화를 나누는 교류 취미.",
+      "ja": "コーヒー片手に世界各国の人と言葉や文化を交換しながら視野を広げる毎週の交流タイム。",
+      "zh": "每周和来自世界各地的朋友边喝咖啡边互练语言、聊文化，轻松拓展视野。",
+      "es": "Intercambia conversación, cultura y café cada semana con personas de todo el mundo.",
+      "fr": "Échangez discussions, cultures et cafés chaque semaine avec des gens du monde entier.",
+      "de": "Tausche jede Woche bei Kaffee Sprache und Kultur mit Menschen aus aller Welt aus.",
+      "pt": "Troque conversas, cultura e café toda semana com pessoas do mundo inteiro."
+    },
+    "traits": {
+      "activity": 2,
+      "output": 2,
+      "mastery": 3,
+      "social": 5,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "social",
+      "learning",
+      "culture",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "language-exchange",
+      "guideUrl": "https://brog.app/search?q=Casual%20Language%20Exchange",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Pocket Phrasebook & Conversation Prompt Cards",
+            "ko": "포켓 회화 노트 & 스몰토크 주제 카드",
+            "ja": "ポケット会話帳＆トークテーマカード",
+            "zh": "口袋会话手册与破冰话题卡",
+            "es": "Guía de frases de bolsillo y tarjetas de conversación",
+            "fr": "Guide de conversation de poche et cartes de sujets",
+            "de": "Taschen-Sprachführer & Gesprächskarten",
+            "pt": "Guia de bolso de frases e cartões de conversa"
+          },
+          "priceHint": "$10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "crochet-knitting",
+    "name": {
+      "en": "Crochet & Knitting",
+      "ko": "코바늘·뜨개질",
+      "ja": "かぎ針・編み物",
+      "zh": "钩针与毛线编织",
+      "es": "Ganchillo y Punto",
+      "fr": "Crochet et Tricot",
+      "de": "Häkeln & Stricken",
+      "pt": "Crochê e Tricô"
+    },
+    "summary": {
+      "en": "Turn rhythmic yarn loops into coasters, beanies, and cozy gifts while watching shows.",
+      "ko": "리드미컬하게 실을 엮어 코스터·모자·소품을 완성하는 포근하고 실용적인 손뜨개 취미.",
+      "ja": "動画を見ながらリズミカルに毛糸を編み、コースターやニット帽、温かい贈り物を仕上げる手芸。",
+      "zh": "追剧时跟着节奏一针一线钩出杯垫、毛线帽与温暖礼物，治愈又实用。",
+      "es": "Convierte lazadas rítmicas de lana en posavasos, gorros y regalos acogedores viendo series.",
+      "fr": "Transformez des mailles rythmées en dessous-de-verre, bonnets et cadeaux douillets.",
+      "de": "Verwandle rhythmische Maschen beim Serienschauen in Untersetzer, Mützen und Geschenke.",
+      "pt": "Transforme pontos rítmicos de fio em porta-copos, gorros e presentes aconchegantes."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 5,
+      "mastery": 3,
+      "social": 2.5,
+      "novelty": 1.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "craft",
+      "yarn",
+      "cozy",
+      "routine"
+    ],
+    "brog": {
+      "tag": "crochet-knitting",
+      "guideUrl": "https://brog.app/search?q=Crochet%20%26%20Knitting",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Ergonomic Crochet Hook Set & Cotton Yarn",
+            "ko": "인체공학 코바늘 세트 & 입문용 면사",
+            "ja": "持ちやすいかぎ針セット＆コットン毛糸",
+            "zh": "人体工学钩针套装与入门棉线",
+            "es": "Set de agujas de crochet ergonómicas e hilo de algodón",
+            "fr": "Lot de crochets ergonomiques et pelotes de coton",
+            "de": "Ergonomisches Häkelnadel-Set & Baumwollgarn",
+            "pt": "Kit de agulhas ergonômicas de crochê e fio de algodão"
+          },
+          "priceHint": "$16"
+        }
+      ]
+    }
+  },
+  {
+    "id": "loose-leaf-tea",
+    "name": {
+      "en": "Loose-Leaf Tea Tasting",
+      "ko": "잎차 테이스팅 (티 세레머니)",
+      "ja": "リーフティー・テイスティング（茶芸）",
+      "zh": "散茶品鉴与功夫茶道",
+      "es": "Cata de Té en Hebras",
+      "fr": "Dégustation de Thés en Feuilles",
+      "de": "Loser-Tee-Verkostung",
+      "pt": "Degustação de Chás em Folhas"
+    },
+    "summary": {
+      "en": "Explore oolongs, pu-erh, and green teas across steep times and stoneware vessels.",
+      "ko": "우롱차·보이차·녹차의 산지와 우리는 시간에 따른 향미 변화를 음미하는 다도 취미.",
+      "ja": "烏龍茶・プーアル茶・緑茶の産地や抽出時間、茶器による香り変化をじっくり味わう静かな嗜み。",
+      "zh": "细品乌龙、普洱与绿茶在不同冲泡时间与器皿下展现的细腻层次与茶韵。",
+      "es": "Explora oolongs, pu-erh y tés verdes jugando con tiempos de infusión y piezas de cerámica.",
+      "fr": "Explorez oolongs, pu-erh et thés verts au fil des infusions et de la céramique.",
+      "de": "Entdecke Oolong, Pu-Erh und Grüntee über Ziehzeiten, Temperaturen und Keramikgefäße.",
+      "pt": "Explore chás oolong, pu-erh e verdes variando tempos de infusão e cerâmicas."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 2,
+      "mastery": 4,
+      "social": 2.5,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "tea",
+      "ritual",
+      "tasting",
+      "calm"
+    ],
+    "brog": {
+      "tag": "loose-leaf-tea",
+      "guideUrl": "https://brog.app/search?q=Loose-Leaf%20Tea%20Tasting",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Porcelain Gaiwan & Oolong Sampler",
+            "ko": "입문용 백자 개완 & 우롱차 샘플러",
+            "ja": "白磁の蓋碗＆烏龍茶テイスティングセット",
+            "zh": "白瓷盖碗与乌龙茶试饮礼盒",
+            "es": "Gaiwan de porcelana y surtido de té oolong",
+            "fr": "Gaiwan en porcelaine et coffret découverte oolong",
+            "de": "Porzellan-Gaiwan & Oolong-Probierpaket",
+            "pt": "Gaiwan de porcelana e kit degustação de oolong"
+          },
+          "priceHint": "$35"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slacklining",
+    "name": {
+      "en": "Park Slacklining",
+      "ko": "슬랙라인 (공원 줄타기)",
+      "ja": "パーク・スラックライン",
+      "zh": "公园扁带（走扁带）",
+      "es": "Slackline en el Parque",
+      "fr": "Slackline au Parc",
+      "de": "Park-Slacklining",
+      "pt": "Slackline no Parque"
+    },
+    "summary": {
+      "en": "Walk a tensioned webbing line between two park trees to train core balance and focus.",
+      "ko": "공원의 두 나무 사이에 탄성 줄을 걸고 균형을 잡으며 코어와 집중력을 단련하는 액티브 취미.",
+      "ja": "公園の木と木の間に張ったラインの上を歩き、体幹バランスと集中力を楽しく鍛える新感覚スポーツ。",
+      "zh": "在公园两棵树之间架起弹力扁带，在行走与平衡中锻炼核心力量与极度专注。",
+      "es": "Camina sobre una cinta tensada entre dos árboles del parque para entrenar equilibrio y foco.",
+      "fr": "Marchez sur une sangle tendue entre deux arbres pour travailler équilibre et concentration.",
+      "de": "Balanciere auf einem gespannten Gurtband zwischen zwei Bäumen für Core-Kraft und Fokus.",
+      "pt": "Caminhe sobre uma fita esticada entre duas árvores para treinar equilíbrio e concentração."
+    },
+    "traits": {
+      "activity": 4.5,
+      "output": 1.5,
+      "mastery": 3.5,
+      "social": 3.5,
+      "novelty": 5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": true,
+    "tags": [
+      "balance",
+      "outdoor",
+      "sport",
+      "unusual"
+    ],
+    "brog": {
+      "tag": "slacklining",
+      "guideUrl": "https://brog.app/search?q=Park%20Slacklining",
+      "starterGear": [
+        {
+          "name": {
+            "en": "50ft Beginner Slackline Kit with Tree Protectors",
+            "ko": "나무 보호대 포함 15m 입문 슬랙라인 키트",
+            "ja": "ツリープロテクター付き15m入門スラックライン",
+            "zh": "含护树垫的 15 米入门走扁带套装",
+            "es": "Kit de slackline de 15 m para principiantes con protectores de árbol",
+            "fr": "Kit slackline débutant 15 m avec protections d'arbres",
+            "de": "15m-Einsteiger-Slackline-Set inkl. Baumschutz",
+            "pt": "Kit slackline iniciante de 15m com protetores de árvore"
+          },
+          "priceHint": "$30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pottery-ceramics",
+    "name": {
+      "en": "Wheel-Thrown Pottery",
+      "ko": "도예 (물레 성형)",
+      "ja": "陶芸（電動ろくろ）",
+      "zh": "拉坯陶艺",
+      "es": "Cerámica en Torno",
+      "fr": "Poterie au Tour",
+      "de": "Töpfern an der Drehscheibe",
+      "pt": "Cerâmica no Torno"
+    },
+    "summary": {
+      "en": "Center spinning clay into mugs and bowls in a studio full of tactile focus and community.",
+      "ko": "돌아가는 물레 위에서 흙의 중심을 잡아 직접 쓸 머그컵과 그릇을 빚는 공방 도예.",
+      "ja": "回るろくろの上で土の芯を取り、普段使いのマグカップや器を自分の手で成形する工房クラフト。",
+      "zh": "在旋转的陶轮上亲手定中心、拉坯成形，烧制出日常使用的专属马克杯与器皿。",
+      "es": "Centra arcilla giratoria para dar forma a tazas y cuencos en un taller lleno de calma.",
+      "fr": "Centrez l'argile au tour pour façonner mugs et bols dans un atelier chaleureux.",
+      "de": "Zentriere Ton auf der Drehscheibe und forme eigene Tassen und Schalen im Studio.",
+      "pt": "Centralize a argila girando no torno para moldar canecas e tigelas num ateliê acolhedor."
+    },
+    "traits": {
+      "activity": 2,
+      "output": 5,
+      "mastery": 4,
+      "social": 3,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 3,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "ceramics",
+      "craft",
+      "studio",
+      "tactile"
+    ],
+    "brog": {
+      "tag": "pottery-ceramics",
+      "guideUrl": "https://brog.app/search?q=Wheel-Thrown%20Pottery",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Canvas Studio Apron & Basic Pottery Tool Roll",
+            "ko": "도예용 캔버스 앞치마 & 기초 정형 도구 세트",
+            "ja": "キャンバスエプロン＆基本陶芸ツールロール",
+            "zh": "陶艺帆布围裙与基础修坯工具卷",
+            "es": "Delantal de lona y estuche básico de herramientas de cerámica",
+            "fr": "Tablier en toile et trousse d'outils de poterie de base",
+            "de": "Canvas-Schürze & Basis-Töpferwerkzeugset",
+            "pt": "Avental de lona e estojo básico de ferramentas de cerâmica"
+          },
+          "priceHint": "$32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "book-club",
+    "name": {
+      "en": "Neighborhood Book Club",
+      "ko": "독서 모임",
+      "ja": "読書会（ブッククラブ）",
+      "zh": "同城读书会",
+      "es": "Club de Lectura",
+      "fr": "Club de Lecture",
+      "de": "Buchclub",
+      "pt": "Clube do Livro"
+    },
+    "summary": {
+      "en": "Read one curated book a month and trade fresh perspectives over tea or wine.",
+      "ko": "한 달에 한 권의 책을 읽고 다양한 시각과 생각을 나누는 지적 교류 소모임.",
+      "ja": "月に1冊の本をみんなで読み、お茶やワインを片手に多様な視点や感想を語り合う知的コミュニティ。",
+      "zh": "每月共读一本精选好书，伴着茶香或小酒碰撞多元视角与思想火花。",
+      "es": "Lee un libro seleccionado al mes e intercambia nuevas perspectivas con té o vino.",
+      "fr": "Lisez un livre choisi par mois et partagez vos points de vue autour d'un thé ou d'un verre.",
+      "de": "Lies ein ausgewähltes Buch pro Monat und tausche bei Tee oder Wein neue Perspektiven aus.",
+      "pt": "Leia um livro selecionado por mês e troque olhares diferentes tomando um chá ou vinho."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 2,
+      "mastery": 2.5,
+      "social": 4,
+      "novelty": 2
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "reading",
+      "social",
+      "discussion",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "book-club",
+      "guideUrl": "https://brog.app/search?q=Neighborhood%20Book%20Club",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Library Card + Page Flags & Reading Notebook",
+            "ko": "도서관 회원증 & 독서 인덱스 플래그",
+            "ja": "図書館カード＆読書ふせん・メモノート",
+            "zh": "图书馆借阅卡、索引贴与读书笔记",
+            "es": "Carné de biblioteca, marcapáginas adhesivos y libreta",
+            "fr": "Carte de bibliothèque, marque-pages et carnet de lecture",
+            "de": "Bibliotheksausweis, Klebemarkierer & Lesenotizbuch",
+            "pt": "Carteirinha de biblioteca, marcadores e caderno de leitura"
+          },
+          "priceHint": "$8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "calisthenics",
+    "name": {
+      "en": "Bodyweight Calisthenics",
+      "ko": "맨몸운동 (칼리스데닉스)",
+      "ja": "自重トレーニング（カリステニクス）",
+      "zh": "街头健身与自重训练",
+      "es": "Calistenia con Peso Corporal",
+      "fr": "Callisthénie (Poids du Corps)",
+      "de": "Calisthenics (Eigengewicht)",
+      "pt": "Calistenia (Peso do Corpo)"
+    },
+    "summary": {
+      "en": "Unlock pull-ups, handstands, and raw strength anywhere using only gravity and a bar.",
+      "ko": "헬스장 기구 없이 철봉과 맨몸만으로 턱걸이·물구나무 등 실전 근력을 키우는 운동.",
+      "ja": "ジム器具に頼らず重力と鉄棒だけで懸垂や倒立、しなやかな実戦筋力を解放するミニマル運動。",
+      "zh": "不靠健身房器械，只凭单杠与重力解锁引体向上、倒立与实用力量。",
+      "es": "Domina dominadas, pinos y fuerza funcional en cualquier lugar usando solo gravedad y una barra.",
+      "fr": "Débloquez tractions, équilibres et force pure n'importe où avec une simple barre.",
+      "de": "Meistere Klimmzüge, Handstand und echte Kraft überall – nur mit Schwerkraft und Stange.",
+      "pt": "Desbloqueie barras, paradas de mão e força real em qualquer lugar usando apenas o corpo."
+    },
+    "traits": {
+      "activity": 4.5,
+      "output": 2,
+      "mastery": 3.5,
+      "social": 2,
+      "novelty": 2.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "both"
+    },
+    "niche": false,
+    "tags": [
+      "fitness",
+      "strength",
+      "minimalist",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "calisthenics",
+      "guideUrl": "https://brog.app/tag/calisthenics",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Gymnastic Wood Rings & Resistance Band",
+            "ko": "우드 짐네스틱 링 & 풀업 보조 밴드",
+            "ja": "木製体操つり輪＆懸垂アシストバンド",
+            "zh": "木质体操吊环与引体助力弹力带",
+            "es": "Anillas de madera de gimnasia y banda elástica",
+            "fr": "Anneaux de gymnastique en bois et bande élastique",
+            "de": "Holz-Turnringe & Widerstandsband",
+            "pt": "Argolas de madeira e elástico de resistência"
+          },
+          "priceHint": "$29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "diy-electronics",
+    "name": {
+      "en": "DIY Electronics & Arduino",
+      "ko": "아두이노·DIY 전자공작",
+      "ja": "電子工作＆Arduino DIY",
+      "zh": "Arduino 与 DIY 电子制作",
+      "es": "Electrónica DIY y Arduino",
+      "fr": "Électronique DIY & Arduino",
+      "de": "DIY-Elektronik & Arduino",
+      "pt": "Eletrônica DIY e Arduino"
+    },
+    "summary": {
+      "en": "Wire sensors, LEDs, and microcontrollers to build clever smart gadgets from scratch.",
+      "ko": "센서와 LED, 마이크로컨트롤러를 연결해 나만의 스마트 가젯을 직접 만드는 메이커 취미.",
+      "ja": "センサー・LED・マイコンを配線して、自分だけのスマートガジェットをゼロから作るメイカー趣味。",
+      "zh": "连接传感器、LED 与微控制器，从零亲手打造实用又好玩的智能小装置。",
+      "es": "Conecta sensores, LED y microcontroladores para construir tus propios gadgets inteligentes.",
+      "fr": "Câblez capteurs, LED et microcontrôleurs pour inventer vos propres gadgets connectés.",
+      "de": "Verdrahte Sensoren, LEDs und Mikrocontroller zu eigenen smarten Gadgets.",
+      "pt": "Conecte sensores, LEDs e microcontroladores para construir seus próprios gadgets inteligentes."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 5,
+      "mastery": 5,
+      "social": 2,
+      "novelty": 4
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": true,
+    "tags": [
+      "maker",
+      "tech",
+      "coding",
+      "hardware"
+    ],
+    "brog": {
+      "tag": "diy-electronics",
+      "guideUrl": "https://brog.app/search?q=DIY%20Electronics%20%26%20Arduino",
+      "starterGear": [
+        {
+          "name": {
+            "en": "ESP32 / Arduino Sensor Starter Kit",
+            "ko": "아두이노·ESP32 센서 올인원 스타터 키트",
+            "ja": "ESP32／Arduino センサー入門スターターキット",
+            "zh": "ESP32 / Arduino 传感器全能入门套件",
+            "es": "Kit inicial de sensores ESP32 / Arduino",
+            "fr": "Kit de démarrage capteurs ESP32 / Arduino",
+            "de": "ESP32 / Arduino Sensor-Starterkit",
+            "pt": "Kit iniciante de sensores ESP32 / Arduino"
+          },
+          "priceHint": "$38"
+        }
+      ]
+    }
+  },
+  {
+    "id": "speedcubing",
+    "name": {
+      "en": "Speedcubing",
+      "ko": "스피드큐빙 (루빅스 큐브)",
+      "ja": "スピードキュービング（ルービックキューブ）",
+      "zh": "竞速魔方",
+      "es": "Speedcubing (Cubo de Rubik)",
+      "fr": "Speedcubing (Rubik's Cube)",
+      "de": "Speedcubing (Zauberwürfel)",
+      "pt": "Speedcubing (Cubo Mágico)"
+    },
+    "summary": {
+      "en": "Learn finger tricks and algorithms to shave your Rubik's Cube solve time down to seconds.",
+      "ko": "알고리즘과 핑거트릭을 연마해 루빅스 큐브 기록을 수십 초 단위로 단축하는 두뇌·손기술 취미.",
+      "ja": "指さばきと解法アルゴリズムを磨き、ルービックキューブのタイムを数秒単位へ縮める頭脳スキル。",
+      "zh": "练习手法与公式，把三阶魔方复原时间一路压缩到几十秒甚至十几秒的指尖竞技。",
+      "es": "Aprende movimientos rápidos y algoritmos para resolver el cubo de Rubik en segundos.",
+      "fr": "Maîtrisez finger tricks et algorithmes pour résoudre le Rubik's Cube en quelques secondes.",
+      "de": "Lerne Fingertricks und Algorithmen, um den Zauberwürfel in Sekunden zu lösen.",
+      "pt": "Aprenda movimentos rápidos e algoritmos para resolver o cubo mágico em segundos."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 1.5,
+      "mastery": 4.5,
+      "social": 2,
+      "novelty": 3.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": true,
+    "tags": [
+      "puzzle",
+      "skill",
+      "portable",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "speedcubing",
+      "guideUrl": "https://brog.app/search?q=Speedcubing",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Magnetic 3x3 Speedcube (RS3M)",
+            "ko": "자석 3x3 스피드큐브 (입문 추천작)",
+            "ja": "磁石内蔵 3×3 スピードキューブ（RS3M）",
+            "zh": "磁力定位三阶竞速魔方（RS3M 入门款）",
+            "es": "Cubo de velocidad magnético 3x3 (RS3M)",
+            "fr": "Speedcube magnétique 3x3 (RS3M)",
+            "de": "Magnetischer 3x3-Speedcube (RS3M)",
+            "pt": "Cubo mágico magnético 3x3 de velocidade (RS3M)"
+          },
+          "priceHint": "$12"
+        }
+      ]
+    }
+  },
+  {
+    "id": "supper-club-cooking",
+    "name": {
+      "en": "Home Cooking & Supper Club",
+      "ko": "홈쿠킹·소셜 다이닝",
+      "ja": "ホームクッキング＆サパークラブ",
+      "zh": "家庭料理与私房饭局",
+      "es": "Cocina Casera y Club de Cenas",
+      "fr": "Cuisine Maison & Dîners entre Amis",
+      "de": "Home-Cooking & Supper Club",
+      "pt": "Culinária Caseira e Jantares entre Amigos"
+    },
+    "summary": {
+      "en": "Master signature global dishes and host intimate dinner nights for friends.",
+      "ko": "세계 각국의 시그니처 요리를 익히고 지인들을 초대해 따뜻한 식탁을 나누는 요리 취미.",
+      "ja": "世界各国の得意料理をレパートリーに加え、友人を迎えて温かい食卓を囲むおもてなし趣味。",
+      "zh": "练就几道拿手的各国招牌菜，邀请三五好友围桌共享热气腾腾的私房晚餐。",
+      "es": "Domina platos icónicos del mundo y organiza cenas íntimas inolvidables para amigos.",
+      "fr": "Maîtrisez des plats signature du monde et organisez des dîners chaleureux pour vos proches.",
+      "de": "Meistere internationale Lieblingsgerichte und lade Freunde zu gemütlichen Dinner-Abenden ein.",
+      "pt": "Domine pratos marcantes do mundo e organize jantares intimistas para receber amigos."
+    },
+    "traits": {
+      "activity": 2,
+      "output": 4.5,
+      "mastery": 3,
+      "social": 4.5,
+      "novelty": 2.5
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "cooking",
+      "social",
+      "food",
+      "hosting"
+    ],
+    "brog": {
+      "tag": "supper-club-cooking",
+      "guideUrl": "https://brog.app/search?q=Home%20Cooking%20%26%20Supper%20Club",
+      "starterGear": [
+        {
+          "name": {
+            "en": "8-Inch Chef's Knife & Digital Thermometer",
+            "ko": "다용도 셰프 나이프 & 디지털 심부 온도계",
+            "ja": "20cmシェフナイフ＆デジタル中心温度計",
+            "zh": "8英寸主厨刀与数显探针温度计",
+            "es": "Cuchillo de chef de 20 cm y termómetro digital",
+            "fr": "Couteau de chef 20 cm et thermomètre numérique",
+            "de": "20-cm-Kochmesser & digitales Bratenthermometer",
+            "pt": "Faca do chef de 8 polegadas e termômetro digital"
+          },
+          "priceHint": "$50"
+        }
+      ]
+    }
+  },
+  {
+    "id": "freediving-snorkeling",
+    "name": {
+      "en": "Freediving & Snorkeling",
+      "ko": "프리다이빙·스노클링",
+      "ja": "フリーダイビング＆シュノーケリング",
+      "zh": "自由潜水与浮潜",
+      "es": "Apnea y Snorkel",
+      "fr": "Apnée & Snorkeling",
+      "de": "Freitauchen & Schnorcheln",
+      "pt": "Mergulho Livre e Snorkel"
+    },
+    "summary": {
+      "en": "Train breath-hold calm and glide effortlessly through clear underwater reefs on a single breath.",
+      "ko": "한 번의 호흡으로 물속 고요함을 유영하며 바다 생태계를 가까이 만나는 수중 스포츠.",
+      "ja": "ひと息の静けさを鍛え、透き通った海のサンゴ礁を軽やかに泳ぐ非日常のウォータースポーツ。",
+      "zh": "训练一口气的沉静闭气，轻盈滑翔在澄澈海底珊瑚礁间的蔚蓝水下运动。",
+      "es": "Entrena la calma en apnea y deslízate sin esfuerzo por arrecifes cristalinos con una sola respiración.",
+      "fr": "Entraînez votre souffle et glissez sans effort dans des eaux limpides en une seule respiration.",
+      "de": "Trainiere ruhiges Luftanhalten und gleite schwerelos durch klare Unterwasserwelten.",
+      "pt": "Treine a calma na apneia e deslize sem esforço por águas cristalinas com uma única respiração."
+    },
+    "traits": {
+      "activity": 5,
+      "output": 1,
+      "mastery": 4,
+      "social": 3,
+      "novelty": 4.5
+    },
+    "constraints": {
+      "budgetTier": 3,
+      "timePerSession": 3,
+      "space": "outdoor"
+    },
+    "niche": true,
+    "tags": [
+      "water",
+      "adventure",
+      "breathing",
+      "outdoor"
+    ],
+    "brog": {
+      "tag": "freediving",
+      "guideUrl": "https://brog.app/search?q=Freediving%20%26%20Snorkeling",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Low-Volume Dive Mask & Snorkel",
+            "ko": "저용량 프리다이빙 마스크 & 스노클",
+            "ja": "ローボリューム・ダイビングマスク＆シュノーケル",
+            "zh": "低容积自由潜面镜与呼吸管套装",
+            "es": "Máscara de bajo volumen y tubo de snorkel",
+            "fr": "Masque petit volume et tuba d'apnée",
+            "de": "Volumenarme Tauchmaske & Schnorchel",
+            "pt": "Máscara de baixo volume e snorkel"
+          },
+          "priceHint": "$60"
+        }
+      ]
+    }
+  },
+  {
+    "id": "watercolor-painting",
+    "name": {
+      "en": "Relaxed Watercolor Painting",
+      "ko": "수채화 드로잉",
+      "ja": "ゆるやか水彩画ペインティング",
+      "zh": "轻松水彩手绘",
+      "es": "Acuarela Relajada",
+      "fr": "Aquarelle Détente",
+      "de": "Entspanntes Aquarellmalen",
+      "pt": "Pintura em Aquarela Relaxante"
+    },
+    "summary": {
+      "en": "Let translucent pigments bloom on textured paper for soothing, expressive mini paintings.",
+      "ko": "물과 물감이 종이 위에서 자연스럽게 번지는 우연의 미학을 즐기는 감성 페인팅.",
+      "ja": "水と絵の具が紙の上で自然ににじむ偶然の美しさを楽しみながら、小さな絵を描く癒やしアート。",
+      "zh": "让清透颜料在纹理水彩纸上自然晕染，轻松画出温柔治愈的小幅画作。",
+      "es": "Deja que pigmentos translúcidos fluyan sobre papel texturizado en pequeñas pinturas relajantes.",
+      "fr": "Laissez les pigments translucides fuser sur papier grainé pour de douces aquarelles expressives.",
+      "de": "Lass zarte Pigmente auf strukturiertem Papier verlaufen für entspannte kleine Kunstwerke.",
+      "pt": "Deixe pigmentos translúcidos florescerem no papel texturizado em pequenas pinturas relaxantes."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 4.5,
+      "mastery": 2.5,
+      "social": 1.5,
+      "novelty": 2
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "art",
+      "painting",
+      "relaxing",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "watercolor-painting",
+      "guideUrl": "https://brog.app/search?q=Relaxed%20Watercolor%20Painting",
+      "starterGear": [
+        {
+          "name": {
+            "en": "12-Color Pocket Watercolor Set & 300gsm Pad",
+            "ko": "12색 고체 수채화 팔레트 & 300g 코튼지",
+            "ja": "12色携帯固形水彩セット＆300g水彩紙パッド",
+            "zh": "12色便携固体水彩盒与 300g 全棉水彩本",
+            "es": "Estuche de bolsillo de 12 acuarelas y bloc de 300 g",
+            "fr": "Boîte de poche 12 aquarelles et bloc 300 g/m²",
+            "de": "12er-Reise-Aquarellkasten & 300g-Aquarellblock",
+            "pt": "Estojo portátil de 12 aquarelas e bloco 300g"
+          },
+          "priceHint": "$22"
+        }
+      ]
+    }
+  },
+  {
+    "id": "badminton",
+    "name": {
+      "en": "Club Badminton",
+      "ko": "배드민턴 동호회",
+      "ja": "クラブ・バドミントン",
+      "zh": "羽毛球俱乐部",
+      "es": "Bádminton en Club",
+      "fr": "Badminton en Club",
+      "de": "Vereins-Badminton",
+      "pt": "Badminton em Clube"
+    },
+    "summary": {
+      "en": "High-tempo indoor doubles rallies that deliver cardio, reflexes, and instant local camaraderie.",
+      "ko": "경쾌한 스매시와 랠리로 유산소 운동과 동네 친목을 한 번에 챙기는 실내 라켓 스포츠.",
+      "ja": "テンポの良いダブルスのラリーで有酸素運動・反射神経・地域の仲間づくりが一気に叶う屋内スポーツ。",
+      "zh": "高节奏双打多拍拉锯，一次收获有氧燃脂、敏捷反应与热闹球友圈。",
+      "es": "Partidos rápidos de dobles en interior que combinan cardio, reflejos y camaradería inmediata.",
+      "fr": "Échanges rapides en double qui combinent cardio, réflexes et esprit de club immédiat.",
+      "de": "Flotte Hallen-Doppel für Ausdauer, Reflexe und sofortigen Anschluss im Verein.",
+      "pt": "Jogos dinâmicos em duplas que unem cardio, reflexos rápidos e amizade imediata."
+    },
+    "traits": {
+      "activity": 4.5,
+      "output": 1,
+      "mastery": 2.5,
+      "social": 4.5,
+      "novelty": 1.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "sport",
+      "social",
+      "cardio",
+      "indoor"
+    ],
+    "brog": {
+      "tag": "badminton",
+      "guideUrl": "https://brog.app/tag/badminton",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Graphite Badminton Racket & Shuttlecocks",
+            "ko": "입문용 카본 배드민턴 라켓 & 셔틀콕",
+            "ja": "グラファイト製バドミントンラケット＆シャトル",
+            "zh": "全碳素入门羽毛球拍与耐打羽毛球",
+            "es": "Raqueta de grafito de bádminton y volantes",
+            "fr": "Raquette de badminton en graphite et volants",
+            "de": "Graphit-Badmintonschläger & Federbälle",
+            "pt": "Raquete de grafite de badminton e petecas"
+          },
+          "priceHint": "$28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "indie-blogging",
+    "name": {
+      "en": "Indie Blogging & Micro-Newsletter",
+      "ko": "인디 블로깅·뉴스레터 발행",
+      "ja": "個人ブログ＆ミニニュースレター",
+      "zh": "独立博客与微通讯写作",
+      "es": "Blog Independiente y Micro-Newsletter",
+      "fr": "Blog Indépendant & Micro-Newsletter",
+      "de": "Indie-Blogging & Mikro-Newsletter",
+      "pt": "Blog Independente e Micro-Newsletter"
+    },
+    "summary": {
+      "en": "Turn curiosity into short essays, reviews, or curated links shared with kindred readers online.",
+      "ko": "나만의 관심사와 경험을 글로 정리해 온라인 독자들과 소통하는 디지털 기록·창작 취미.",
+      "ja": "日々の好奇心を短いエッセイやレビューにまとめ、感性の近い読者へ発信するデジタル創作趣味。",
+      "zh": "把好奇心写成短文、评测或精选书签，与志同道合的互联网读者分享交流。",
+      "es": "Convierte tu curiosidad en ensayos cortos, reseñas o enlaces curados para lectores afines.",
+      "fr": "Transformez votre curiosité en courts essais, critiques ou sélections pour des lecteurs complices.",
+      "de": "Verwandle deine Neugier in kurze Essays, Reviews oder kuratierte Tipps für Gleichgesinnte.",
+      "pt": "Transforme curiosidade em textos curtos, resenhas e curadorias para leitores afins."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 4.5,
+      "mastery": 3,
+      "social": 3,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "writing",
+      "digital",
+      "creative",
+      "free"
+    ],
+    "brog": {
+      "tag": "indie-blogging",
+      "guideUrl": "https://brog.app/search?q=Indie%20Blogging%20%26%20Micro-Newsletter",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Free Publishing Platform & Markdown Editor",
+            "ko": "무료 블로그·뉴스레터 플랫폼 (초기 비용 무료)",
+            "ja": "無料ブログ・ニュースレター基盤＆Markdownエディタ",
+            "zh": "免费博客/邮件订阅平台与 Markdown 编辑器",
+            "es": "Plataforma gratuita de publicación y editor Markdown",
+            "fr": "Plateforme de publication gratuite et éditeur Markdown",
+            "de": "Kostenlose Publishing-Plattform & Markdown-Editor",
+            "pt": "Plataforma gratuita de publicação e editor Markdown"
+          },
+          "priceHint": "$0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "botanical-walks",
+    "name": {
+      "en": "Urban Plant ID & Botanical Walks",
+      "ko": "식물 도감 산책 (보태니컬 워킹)",
+      "ja": "街の植物観察・ボタニカル散歩",
+      "zh": "城市植物识别与博物散步",
+      "es": "Paseos Botánicos e Identificación de Plantas",
+      "fr": "Balades Botaniques & Flore Urbaine",
+      "de": "Botanik-Spaziergänge & Pflanzenbestimmung",
+      "pt": "Caminhadas Botânicas e Identificação de Plantas"
+    },
+    "summary": {
+      "en": "Identify neighborhood trees, wildflowers, and seasonal blooms while logging your own field guide.",
+      "ko": "동네 가로수와 야생화, 계절 식물을 관찰하고 나만의 생태 도감을 채워가는 야외 산책.",
+      "ja": "近所の街路樹や野草、季節の花を見分けながら、自分だけのフィールド図鑑を綴る自然散歩。",
+      "zh": "辨认身边的行道树、野花与应季草木，在散步中悄悄攒出一本专属自然笔记。",
+      "es": "Identifica árboles, flores silvestres y brotes de temporada creando tu propia guía de campo.",
+      "fr": "Identifiez arbres, fleurs sauvages et saisons tout en tenant votre propre herbier de terrain.",
+      "de": "Bestimme Bäume, Wildblumen und saisonale Pflanzen und führe dein eigenes Naturtagebuch.",
+      "pt": "Identifique árvores, flores silvestres e estações enquanto monta seu próprio guia de campo."
+    },
+    "traits": {
+      "activity": 3.5,
+      "output": 2.5,
+      "mastery": 3,
+      "social": 2,
+      "novelty": 4
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": true,
+    "tags": [
+      "nature",
+      "plants",
+      "walking",
+      "free"
+    ],
+    "brog": {
+      "tag": "botanical-walks",
+      "guideUrl": "https://brog.app/search?q=Urban%20Plant%20ID%20%26%20Botanical%20Walks",
+      "starterGear": [
+        {
+          "name": {
+            "en": "10x Pocket Jeweler's Loupe & Field App",
+            "ko": "10배율 포켓 확대경 루페 & 식물 도감 앱",
+            "ja": "10倍ポケットルーペ＆植物図鑑アプリ",
+            "zh": "10倍便携植物放大镜与识花应用",
+            "es": "Lupa de bolsillo 10x y app de identificación botánica",
+            "fr": "Loupe de poche 10x et application botanique",
+            "de": "10x-Taschenlupe & Pflanzenbestimmungs-App",
+            "pt": "Lupa de bolso 10x e app de identificação botânica"
+          },
+          "priceHint": "$12"
+        }
+      ]
+    }
+  },
+  {
+    "id": "minimalist-backpacking",
+    "name": {
+      "en": "Minimalist Backpacking",
+      "ko": "미니멀 백패킹",
+      "ja": "ミニマル・バックパッキング",
+      "zh": "轻量化徒步露营（UL 背包客）",
+      "es": "Mochilismo Minimalista (Backpacking)",
+      "fr": "Bivouac & Randonnée Ultralégère",
+      "de": "Minimalistisches Backpacking",
+      "pt": "Mochilão Minimalista e Trilha"
+    },
+    "summary": {
+      "en": "Optimize an ultralight pack to camp beneath stars along scenic trails with zero clutter.",
+      "ko": "배낭 하나의 경량 장비로 자연 속 야영지를 찾아 떠나는 깊이 있는 아웃도어 캠핑.",
+      "ja": "ウルトラライト装備を最適化し、無駄のないバックパックひとつで星空の下に泊まる本格キャンプ。",
+      "zh": "精简优化超轻装备清单，只背一只背包深入山野、枕星而眠的进阶户外体验。",
+      "es": "Optimiza una mochila ultraligera para acampar bajo las estrellas sin cargar peso innecesario.",
+      "fr": "Optimisez un sac ultraléger pour bivouaquer sous les étoiles le long de beaux sentiers.",
+      "de": "Optimiere dein Ultraleicht-Gepäck und biwakiere ohne Ballast unter freiem Sternenhimmel.",
+      "pt": "Otimize uma mochila ultraleve para acampar sob as estrelas sem excesso de peso."
+    },
+    "traits": {
+      "activity": 5,
+      "output": 1.5,
+      "mastery": 4.5,
+      "social": 2.5,
+      "novelty": 4
+    },
+    "constraints": {
+      "budgetTier": 3,
+      "timePerSession": 3,
+      "space": "outdoor"
+    },
+    "niche": false,
+    "tags": [
+      "camping",
+      "hiking",
+      "gear",
+      "nature"
+    ],
+    "brog": {
+      "tag": "backpacking",
+      "guideUrl": "https://brog.app/search?q=Minimalist%20Backpacking",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Ultralight 50L Pack & Insulated Sleeping Pad",
+            "ko": "경량 50L 백팩 & 단열 매트",
+            "ja": "軽量50Lバックパック＆断熱スリーピングマット",
+            "zh": "轻量化 50L 徒步背包与防潮保温睡垫",
+            "es": "Mochila ultraligera de 50 L y esterilla aislante",
+            "fr": "Sac ultraléger 50 L et matelas isolant",
+            "de": "Ultraleichter 50L-Rucksack & isolierte Isomatte",
+            "pt": "Mochila ultraleve 50L e isolante térmico"
+          },
+          "priceHint": "$180"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vinyl-collecting",
+    "name": {
+      "en": "Vinyl Record Collecting",
+      "ko": "바이닐(LP) 수집·감상",
+      "ja": "アナログレコード（LP）収集＆鑑賞",
+      "zh": "黑胶唱片收藏与聆听",
+      "es": "Coleccionismo de Vinilos",
+      "fr": "Collection & Écoute de Vinyles",
+      "de": "Schallplatten sammeln & hören",
+      "pt": "Coleção e Audição de Vinis"
+    },
+    "summary": {
+      "en": "Crate-dig indie record stores and savor albums start-to-finish with warm analog presence.",
+      "ko": "레코드숍을 누비며 음반을 발굴하고, 한 장의 앨범을 처음부터 끝까지 음미하는 음악 취미.",
+      "ja": "街のレコード店を巡って名盤を掘り出し、アルバム1枚を最初から最後までじっくり味わう音楽時間。",
+      "zh": "逛独立唱片店淘碟，放上唱针，在温暖模拟声场中完整听完一整张专辑。",
+      "es": "Explora tiendas de discos independientes y saborea álbumes completos con calidez analógica.",
+      "fr": "Chinez chez les disquaires indépendants et savourez des albums entiers au son chaleureux.",
+      "de": "Stöbere in Plattenläden und genieße ganze Alben von vorne bis hinten mit warmem Analogklang.",
+      "pt": "Garimpe em lojas de discos e aprecie álbuns inteiros do começo ao fim com som analógico quente."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 1.5,
+      "mastery": 3.5,
+      "social": 2.5,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 3,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "music",
+      "analog",
+      "collecting",
+      "home"
+    ],
+    "brog": {
+      "tag": "vinyl-collecting",
+      "guideUrl": "https://brog.app/search?q=Vinyl%20Record%20Collecting",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Entry Belt-Drive Turntable & Carbon Brush",
+            "ko": "입문용 벨트 드라이브 턴테이블 & 클리닝 브러시",
+            "ja": "入門ベルトドライブ・ターンテーブル＆カーボンブラシ",
+            "zh": "入门皮带驱动黑胶唱机与碳纤维唱片刷",
+            "es": "Tocadiscos inicial de tracción por correa y cepillo de carbono",
+            "fr": "Platine vinyle à courroie débutant et brosse carbone",
+            "de": "Einsteiger-Plattenspieler (Riemenantrieb) & Carbonbürste",
+            "pt": "Toca-discos de correia inicial e escova de carbono"
+          },
+          "priceHint": "$150"
+        }
+      ]
+    }
+  },
+  {
+    "id": "strategy-chess",
+    "name": {
+      "en": "Strategy Chess",
+      "ko": "전략 체스",
+      "ja": "戦略チェス",
+      "zh": "国际象棋策略对弈",
+      "es": "Ajedrez Estratégico",
+      "fr": "Échecs Stratégiques",
+      "de": "Strategie-Schach",
+      "pt": "Xadrez Estratégico"
+    },
+    "summary": {
+      "en": "Sharpen tactical calculation in 10-minute rapid games online or over wooden boards in cafes.",
+      "ko": "10분 래피드 온라인 대국부터 카페 체스 모임까지, 깊이가 무한한 클래식 두뇌 전략 게임.",
+      "ja": "オンラインの10分ラピッド戦からカフェの盤面対局まで、読み合いが奥深い定番の頭脳スポーツ。",
+      "zh": "无论线上10分钟快棋还是咖啡馆木盘对弈，都充满无限战术深度的经典脑力竞技。",
+      "es": "Afina el cálculo táctico en partidas rápidas de 10 minutos online o en cafeterías.",
+      "fr": "Aiguisez votre calcul tactique en parties rapides de 10 minutes en ligne ou au café.",
+      "de": "Schärfe dein taktisches Denken in 10-Minuten-Partien online oder am Holzbrett im Café.",
+      "pt": "Afie seu cálculo tático em partidas rápidas de 10 minutos online ou em cafés."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 1.5,
+      "mastery": 4.5,
+      "social": 3.5,
+      "novelty": 2
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "both"
+    },
+    "niche": false,
+    "tags": [
+      "strategy",
+      "games",
+      "mind",
+      "free"
+    ],
+    "brog": {
+      "tag": "strategy-chess",
+      "guideUrl": "https://brog.app/search?q=Strategy%20Chess",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Roll-Up Tournament Chess Set",
+            "ko": "휴대용 토너먼트 롤업 체스 세트",
+            "ja": "携帯ロールアップ式トーナメントチェスセット",
+            "zh": "便携卷式标准比赛国际象棋套装",
+            "es": "Juego de ajedrez enrollable de torneo",
+            "fr": "Jeu d'échecs enroulable format tournoi",
+            "de": "Aufrollbares Turnier-Schachset",
+            "pt": "Jogo de xadrez de torneio enrolável"
+          },
+          "priceHint": "$18"
+        }
+      ]
+    }
+  },
+  {
+    "id": "juggling-flow-arts",
+    "name": {
+      "en": "Juggling & Flow Arts",
+      "ko": "저글링·플로우 아트",
+      "ja": "ジャグリング＆フローアーツ",
+      "zh": "抛球杂耍与流光艺术",
+      "es": "Malabares y Flow Arts",
+      "fr": "Jonglage & Arts du Flow",
+      "de": "Jonglieren & Flow Arts",
+      "pt": "Malabarismo e Flow Arts"
+    },
+    "summary": {
+      "en": "Train eye-hand rhythm and playful focus anywhere with three beanbags and zero screens.",
+      "ko": "작은 공 세 개만으로 화면에서 벗어나 리듬감과 협응력을 키우는 유쾌한 플레이 취미.",
+      "ja": "ビーンバッグ3個だけで画面から離れ、リズム感と手眼の協調性を楽しく鍛える遊び心満点の特技。",
+      "zh": "只需三颗沙包球就能离开屏幕，在轻松律动中锻炼手眼协调与专注力。",
+      "es": "Entrena coordinación ojo-mano y ritmo lejos de las pantallas con solo tres pelotas.",
+      "fr": "Travaillez coordination et rythme loin des écrans avec trois balles souples.",
+      "de": "Trainiere Hand-Auge-Koordination und spielerischen Fokus ganz ohne Bildschirm mit drei Bällen.",
+      "pt": "Treine ritmo e coordenação longe das telas usando apenas três bolinhas de malabares."
+    },
+    "traits": {
+      "activity": 3.5,
+      "output": 1.5,
+      "mastery": 3.5,
+      "social": 2.5,
+      "novelty": 4.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "both"
+    },
+    "niche": true,
+    "tags": [
+      "skill",
+      "playful",
+      "portable",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "juggling-flow-arts",
+      "guideUrl": "https://brog.app/search?q=Juggling%20%26%20Flow%20Arts",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Set of 3 Thud Juggling Beanbags",
+            "ko": "입문자용 소프트 저글링 빈백 3구 세트",
+            "ja": "初心者向けソフト・ジャグリングビーンバッグ3個セット",
+            "zh": "新手防滚落软质抛接沙包球 3 颗装",
+            "es": "Set de 3 pelotas blandas de malabares",
+            "fr": "Lot de 3 balles de jonglage souples",
+            "de": "3er-Set weiche Jonglierbälle (Beanbags)",
+            "pt": "Kit com 3 bolinhas macias de malabarismo"
+          },
+          "priceHint": "$15"
+        }
+      ]
+    }
+  },
+  {
+    "id": "morning-yoga",
+    "name": {
+      "en": "Morning Yoga & Mobility",
+      "ko": "모닝 요가·모빌리티",
+      "ja": "モーニングヨガ＆モビリティ",
+      "zh": "晨间瑜伽与身体灵活度训练",
+      "es": "Yoga Matutino y Movilidad",
+      "fr": "Yoga Matinal & Mobilité",
+      "de": "Morgen-Yoga & Mobility",
+      "pt": "Yoga Matinal e Mobilidade"
+    },
+    "summary": {
+      "en": "Unwind stiffness and reset your nervous system with a gentle 20-minute mat routine.",
+      "ko": "매트 한 장 위에서 하루 20분 굳은 몸을 풀고 호흡에 집중하는 부담 없는 웰니스 루틴.",
+      "ja": "マット1枚で毎朝20分、凝り固まった体と呼吸をやさしくほぐして自律神経を整えるウェルネス習慣。",
+      "zh": "一张瑜伽垫、每天20分钟温和伸展，舒缓僵硬身体并重启平和心境。",
+      "es": "Libera rigidez y reinicia tu sistema nervioso con una rutina suave de 20 minutos en esterilla.",
+      "fr": "Dénouez les tensions et apaisez votre système nerveux en 20 minutes douces sur tapis.",
+      "de": "Löse Verspannungen und starte mit einer sanften 20-Minuten-Mattenroutine ruhig in den Tag.",
+      "pt": "Alivie a rigidez e equilibre a mente com uma rotina leve de 20 minutos no tapete."
+    },
+    "traits": {
+      "activity": 3,
+      "output": 1,
+      "mastery": 2,
+      "social": 1.5,
+      "novelty": 1.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "wellness",
+      "routine",
+      "stretching",
+      "calm"
+    ],
+    "brog": {
+      "tag": "morning-yoga",
+      "guideUrl": "https://brog.app/search?q=Morning%20Yoga%20%26%20Mobility",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Non-Slip 6mm TPE Yoga Mat",
+            "ko": "미끄럼 방지 6mm TPE 요가 매트",
+            "ja": "滑り止め付き 6mm TPE ヨガマット",
+            "zh": "防滑 6mm TPE 瑜伽垫",
+            "es": "Esterilla de yoga TPE antideslizante de 6 mm",
+            "fr": "Tapis de yoga antidérapant TPE 6 mm",
+            "de": "Rutschfeste 6mm-TPE-Yogamatte",
+            "pt": "Tapete de yoga TPE antiderrapante de 6mm"
+          },
+          "priceHint": "$22"
+        }
+      ]
+    }
+  }
+]

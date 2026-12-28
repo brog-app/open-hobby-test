@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "language": "ko",
+    "label": "한국어"
+  },
+  "intro": {
+    "badge": "오픈소스 · MIT",
+    "headline": "1분 만에 찾는 나의 진짜 취미 성향",
+    "subheadline": "5가지 성향 축과 현실 예산·시간을 바탕으로, 작심삼일 없이 오래 즐길 취미를 찾아주는 오픈소스 테스트입니다.",
+    "metaTime": "약 1분 소요 (12문항)",
+    "metaNoLogin": "로그인 없이 바로 시작",
+    "metaOpenSource": "GitHub 오픈소스 기반",
+    "ctaStart": "테스트 시작하기"
+  },
+  "quiz": {
+    "back": "이전 문항",
+    "questionProgress": "{current} / {total}",
+    "filterHint": "현실 조건 체크 · 내 예산과 시간에 딱 맞는 취미를 우선 추천합니다"
+  },
+  "axes": {
+    "activity": {
+      "label": "활동성",
+      "low": "정적 · 실내",
+      "high": "동적 · 야외"
+    },
+    "output": {
+      "label": "창작성",
+      "low": "과정 · 경험 중심",
+      "high": "결과물 · 창작 중심"
+    },
+    "mastery": {
+      "label": "탐구심",
+      "low": "가벼운 기분전환",
+      "high": "장비 · 이론 깊이 탐구"
+    },
+    "social": {
+      "label": "사교성",
+      "low": "혼자 집중",
+      "high": "사람들과 교류"
+    },
+    "novelty": {
+      "label": "새로움",
+      "low": "익숙한 루틴",
+      "high": "색다른 도전"
+    }
+  },
+  "constraints": {
+    "budget": {
+      "1": "무료 ~ 3만 원",
+      "2": "3만 ~ 10만 원",
+      "3": "10만 원 이상"
+    },
+    "time": {
+      "1": "30분 미만",
+      "2": "1 ~ 2시간",
+      "3": "반나절 이상"
+    },
+    "space": {
+      "indoor": "실내",
+      "outdoor": "야외",
+      "both": "실내·야외"
+    }
+  },
+  "tiers": {
+    "bestMatch": {
+      "badge": "최적의 매칭",
+      "subtitle": "성향과 예산·시간 조건을 모두 만족하는 1순위 추천"
+    },
+    "hiddenGem": {
+      "badge": "숨은 보석",
+      "subtitle": "내 성향과 찰떡이지만 미처 몰랐던 색다른 니치 취미"
+    },
+    "lowBarrier": {
+      "badge": "가벼운 시작",
+      "subtitle": "적은 비용과 짧은 시간으로 이번 주 바로 해볼 수 있는 취미"
+    }
+  },
+  "result": {
+    "yourPersona": "나의 취미 페르소나",
+    "traitProfile": "5축 취미 성향 프로필",
+    "recommendationsTitle": "나만을 위한 3단 맞춤 취미 추천",
+    "matchRate": "매칭률 {score}%",
+    "btnGuide": "관련 글 보기",
+    "btnSearch": "관련 글 검색",
+    "btnTroubleshooting": "초보자 흔한 실수 보기",
+    "gearTitle": "입문 추천 장비",
+    "shareStory": "9:16 스토리 이미지 저장",
+    "shareFeed": "1:1 피드 이미지 저장",
+    "copyLink": "결과 링크 복사",
+    "copied": "링크가 복사되었습니다!",
+    "shareX": "X 공유",
+    "shareThreads": "Threads 공유",
+    "shareCopy": "나의 취미 성향은 \"{persona}\"! 1순위 추천 취미는 {hobby} ({score}%) 🎯",
+    "retake": "테스트 다시 하기",
+    "ossBannerTitle": "결과에 내가 좋아하는 취미가 없나요?",
+    "ossBannerBody": "open-hobby-test는 누구나 참여할 수 있는 오픈소스입니다. 코딩을 몰라도 GitHub에서 직접 취미를 제안해 보세요!",
+    "ossBannerCta": "GitHub에서 취미 추가 제안하기",
+    "watermark": "brog.app/quiz · open-hobby-test"
+  }
+}
