@@ -117,9 +117,7 @@ function renderRadarSvg(normalized, dict, accentColor) {
     return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dfd8cc" stroke-width="1" />`;
   }).join("");
 
-  const dataCoords = TRAIT_AXES.map((axis, idx) =>
-    pointAt(idx, Math.max(8, normalized[axis]))
-  );
+  const dataCoords = TRAIT_AXES.map((axis, idx) => pointAt(idx, normalized[axis]));
   const dataPoints = dataCoords.map((p) => p.join(",")).join(" ");
 
   const dots = dataCoords
@@ -193,6 +191,7 @@ function renderIntro() {
   `;
 
   document.getElementById("start-quiz-btn").addEventListener("click", () => {
+    clearAdvanceTimer();
     state.screen = "quiz";
     state.questionIndex = 0;
     state.answers = {};
@@ -262,11 +261,15 @@ function renderQuiz() {
   });
 }
 
-function goBack() {
+function clearAdvanceTimer() {
   if (state.advanceTimer) {
     clearTimeout(state.advanceTimer);
     state.advanceTimer = null;
   }
+}
+
+function goBack() {
+  clearAdvanceTimer();
   if (state.questionIndex > 0) {
     state.questionIndex -= 1;
     render();
@@ -274,9 +277,7 @@ function goBack() {
 }
 
 function selectOption(optionId) {
-  if (state.advanceTimer) {
-    clearTimeout(state.advanceTimer);
-  }
+  clearAdvanceTimer();
   const question = questions[state.questionIndex];
   state.answers[question.id] = optionId;
 
@@ -358,15 +359,15 @@ function renderHobbyCard(match, tierKey, tierClass, dict) {
         <span class="info-tag">📍 ${escapeHtml(spaceLabel)}</span>
       </div>
 
-      <div class="brog-actions">
-        <a
+      ${links.showGuide || links.troubleshootingUrl ? `<div class="brog-actions">
+        ${links.showGuide ? `<a
           class="btn-brog-guide"
           href="${escapeHtml(links.guideUrl)}"
           target="_blank"
           rel="noopener noreferrer"
         >
           ${escapeHtml(links.isSearch ? dict.result.btnSearch : dict.result.btnGuide)} →
-        </a>
+        </a>` : ""}
         ${links.troubleshootingUrl ? `<a
           class="btn-brog-trouble"
           href="${escapeHtml(links.troubleshootingUrl)}"
@@ -375,7 +376,7 @@ function renderHobbyCard(match, tierKey, tierClass, dict) {
         >
           ${escapeHtml(dict.result.btnTroubleshooting)}
         </a>` : ""}
-      </div>
+      </div>` : ""}
 
       ${gearHtml}
     </article>
@@ -510,6 +511,7 @@ function renderResult() {
   });
 
   document.getElementById("btn-retake").addEventListener("click", () => {
+    clearAdvanceTimer();
     state.screen = "quiz";
     state.questionIndex = 0;
     state.answers = {};
@@ -555,6 +557,19 @@ function wrapCanvasLines(ctx, text, maxWidth) {
   }
   if (current) lines.push(current);
   return lines;
+}
+
+function truncateCanvasText(ctx, text, maxWidth) {
+  if (ctx.measureText(text).width <= maxWidth) return text;
+  const ellipsis = "…";
+  let out = "";
+  for (const ch of Array.from(text)) {
+    if (ctx.measureText(out + ch + ellipsis).width > maxWidth) {
+      break;
+    }
+    out += ch;
+  }
+  return out.trimEnd() + ellipsis;
 }
 
 function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -630,9 +645,9 @@ function downloadShareCard(format) {
   }
 
   // Radar chart in center (Story) or left (Feed)
-  const radarCx = isStory ? width / 2 : 310;
+  const radarCx = isStory ? width / 2 : 302;
   const radarCy = isStory ? cursorY + 260 : cursorY + 255;
-  const radarR = isStory ? 215 : 170;
+  const radarR = isStory ? 205 : 128;
 
   const angleFor = (idx) => -Math.PI / 2 + (idx * 2 * Math.PI) / TRAIT_AXES.length;
 
@@ -656,7 +671,7 @@ function downloadShareCard(format) {
   ctx.beginPath();
   TRAIT_AXES.forEach((axis, idx) => {
     const a = angleFor(idx);
-    const r = (Math.max(10, score.normalized[axis]) / 100) * radarR;
+    const r = (score.normalized[axis] / 100) * radarR;
     const x = radarCx + r * Math.cos(a);
     const y = radarCy + r * Math.sin(a);
     if (idx === 0) ctx.moveTo(x, y);
@@ -669,19 +684,45 @@ function downloadShareCard(format) {
   ctx.lineWidth = 6;
   ctx.stroke();
 
-  // Radar vertex labels
-  ctx.font = `700 ${isStory ? 26 : 22}px sans-serif`;
+  // Radar vertex labels (aligned by side so labels never clip borders or boxes)
+  const labelFontSize = isStory ? 25 : 20;
+  const scoreFontSize = isStory ? 23 : 19;
+  const labelGap = isStory ? 22 : 14;
   TRAIT_AXES.forEach((axis, idx) => {
     const a = angleFor(idx);
-    const lx = radarCx + (radarR + (isStory ? 56 : 44)) * Math.cos(a);
-    const ly = radarCy + (radarR + (isStory ? 56 : 44)) * Math.sin(a);
+    const vx = radarCx + radarR * Math.cos(a);
+    const vy = radarCy + radarR * Math.sin(a);
+    const dx = Math.cos(a);
+    const dy = Math.sin(a);
+
+    let lx = vx + dx * labelGap;
+    let ly = vy + dy * labelGap;
+    let maxLabelW = isStory ? 220 : 108;
+
+    if (Math.abs(dx) < 0.15) {
+      ctx.textAlign = "center";
+      ly = vy - (isStory ? 34 : 26);
+      maxLabelW = isStory ? 300 : 200;
+    } else if (dx < 0) {
+      ctx.textAlign = "right";
+      lx = vx - labelGap;
+      ly = vy + (dy > 0.5 ? (isStory ? 24 : 18) : -4);
+      maxLabelW = Math.max(72, lx - (pad + 16));
+    } else {
+      ctx.textAlign = "left";
+      lx = vx + labelGap;
+      ly = vy + (dy > 0.5 ? (isStory ? 24 : 18) : -4);
+      const rightBoundary = isStory ? width - pad - 16 : 546;
+      maxLabelW = Math.max(72, rightBoundary - lx);
+    }
+
     ctx.fillStyle = "#181C1A";
-    ctx.textAlign = "center";
-    ctx.fillText(
-      `${dict.axes[axis].label} ${score.normalized[axis]}`,
-      lx,
-      ly + 8
-    );
+    ctx.font = `700 ${labelFontSize}px sans-serif`;
+    ctx.fillText(dict.axes[axis].label, lx, ly, maxLabelW);
+
+    ctx.fillStyle = accent;
+    ctx.font = `800 ${scoreFontSize}px sans-serif`;
+    ctx.fillText(String(score.normalized[axis]), lx, ly + (isStory ? 28 : 23), maxLabelW);
   });
 
   // Top 3 recommendations list
@@ -705,28 +746,40 @@ function downloadShareCard(format) {
     ctx.lineWidth = 2;
     ctx.stroke();
 
+    const scoreText = `${item.match.matchScore}%`;
+    ctx.font = `800 ${isStory ? 32 : 26}px sans-serif`;
+    const scoreWidth = ctx.measureText(scoreText).width;
+    const maxNameWidth = Math.max(120, boxW - 56 - scoreWidth - 20);
+
     ctx.textAlign = "left";
     ctx.fillStyle = item.color;
     ctx.font = `800 ${isStory ? 24 : 20}px sans-serif`;
     ctx.fillText(
       dict.tiers[item.key].badge.toUpperCase(),
       boxX + 28,
-      boxY + (isStory ? 46 : 38)
+      boxY + (isStory ? 46 : 38),
+      boxW - 56
     );
 
     ctx.fillStyle = "#181C1A";
-    ctx.font = `800 ${isStory ? 36 : 28}px sans-serif`;
-    ctx.fillText(
+    ctx.font = `800 ${isStory ? 36 : 26}px sans-serif`;
+    const fittedName = truncateCanvasText(
+      ctx,
       getLocalizedText(item.match.hobby.name, state.lang),
+      maxNameWidth
+    );
+    ctx.fillText(
+      fittedName,
       boxX + 28,
-      boxY + (isStory ? 104 : 84)
+      boxY + (isStory ? 104 : 84),
+      maxNameWidth
     );
 
     ctx.textAlign = "right";
     ctx.fillStyle = "#181C1A";
     ctx.font = `800 ${isStory ? 32 : 26}px sans-serif`;
     ctx.fillText(
-      `${item.match.matchScore}%`,
+      scoreText,
       boxX + boxW - 28,
       boxY + (isStory ? 96 : 80)
     );
@@ -770,12 +823,17 @@ langSelectEl.addEventListener("change", () => {
       state.evaluation = rebuilt;
       window.history.replaceState({}, "", `/quiz/result?${rebuilt.shareParams}`);
     }
+  } else {
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", state.lang);
+    window.history.replaceState({}, "", url);
   }
   render();
 });
 
 brandHomeEl.addEventListener("click", (e) => {
   e.preventDefault();
+  clearAdvanceTimer();
   state.screen = "intro";
   state.questionIndex = 0;
   state.answers = {};
@@ -787,6 +845,13 @@ brandHomeEl.addEventListener("click", (e) => {
 // Keyboard shortcuts during quiz
 window.addEventListener("keydown", (e) => {
   if (state.screen !== "quiz") return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (
+    e.target instanceof HTMLElement &&
+    ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)
+  ) {
+    return;
+  }
   const question = questions[state.questionIndex];
   const digit = Number(e.key);
   if (digit >= 1 && digit <= question.options.length) {

@@ -52,8 +52,8 @@
     },
     "time": {
       "1": "< 30 Min.",
-      "2": "1 – 2 Std.",
-      "3": "Halber Tag+"
+      "2": "30 Min. – 2 Std.",
+      "3": "Über 2 Std."
     },
     "space": {
       "indoor": "Drinnen",

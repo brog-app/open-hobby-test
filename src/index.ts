@@ -10,6 +10,7 @@ import { fromNormalized100, scoreAnswers, toNormalized100 } from "./engine/score
 import { decodeResultParams, encodeResultParams } from "./engine/url.js";
 import {
   SUPPORTED_LOCALES,
+  TRAIT_AXES,
   type EvaluateOptions,
   type LocaleDictionary,
   type QuizAnswers,
@@ -94,10 +95,9 @@ export function evaluateQuiz(
 }
 
 function evaluateScore(score: ScoreResult, options: EvaluateOptions): QuizEvaluation {
-  // Match exactly the vector a recipient can recover from the integer URL.
-  const traits = fromNormalized100(score.normalized);
+  const { traits } = score;
   return {
-    score: { ...score, traits },
+    score,
     persona: matchPersona(traits, options.personas ?? defaultPersonas),
     recommendations: matchHobbies(
       traits, score.constraints, options.hobbies ?? defaultHobbies, options
@@ -117,10 +117,14 @@ export function evaluateFromTraits(
   constraints: UserConstraints,
   options: EvaluateOptions = {}
 ): QuizEvaluation {
+  for (const axis of TRAIT_AXES) {
+    if (!Number.isFinite(traits[axis])) throw new RangeError(`Trait "${axis}" must be finite.`);
+  }
+  const normalized = toNormalized100(traits);
   return evaluateScore(
     {
-      traits,
-      normalized: toNormalized100(traits),
+      traits: fromNormalized100(normalized),
+      normalized,
       raw: traits,
       bounds: {
         activity: { min: 1, max: 5 },

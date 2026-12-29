@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
@@ -25,7 +27,10 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
+
+      - name: Validate JSON datasets
+        run: npm run validate
 
       - name: Pack from a clean checkout and verify the installed entrypoints
         run: |
@@ -37,6 +42,19 @@ jobs:
           node --input-type=module -e "import { evaluateQuiz } from 'open-hobby-test'; evaluateQuiz({})"
           node -e "require('open-hobby-test').evaluateQuiz({}); require('open-hobby-test/data/hobbies')"
           test -s node_modules/open-hobby-test/dist/esm/index.d.ts
+          test -s node_modules/open-hobby-test/dist/cjs/index.d.ts
+
+      - name: Install the source commit as a Git dependency and reinstall from lockfile
+        run: |
+          mkdir "$RUNNER_TEMP/git-consumer"
+          cd "$RUNNER_TEMP/git-consumer"
+          npm init -y
+          npm install --no-audit "git+file://$GITHUB_WORKSPACE#$GITHUB_SHA"
+          node --input-type=module -e "import { questions } from 'open-hobby-test'; if (!questions.length) process.exit(1)"
+          npm ci --no-audit
+          node -e "require('open-hobby-test').evaluateQuiz({})"
+          test -s node_modules/open-hobby-test/dist/esm/index.d.ts
+          test -s node_modules/open-hobby-test/dist/cjs/index.d.ts
 
       - name: Type-check TypeScript
         run: npm run typecheck

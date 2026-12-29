@@ -37,7 +37,7 @@ export function matchPersona(
     const dist = weightedEuclideanDistance(userTraits, candidate.prototype);
     if (
       dist < bestDistance ||
-      (dist === bestDistance && candidate.id.localeCompare(bestPersona.id) < 0)
+      (dist === bestDistance && candidate.id < bestPersona.id)
     ) {
       bestPersona = candidate;
       bestDistance = dist;

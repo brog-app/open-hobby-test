@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { readFileSync, existsSync, statSync } from "node:fs";
-import { dirname, extname, join, resolve } from "node:path";
+import { dirname, extname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -20,27 +20,50 @@ const MIME = {
   ".map": "application/json; charset=utf-8",
 };
 
-function sendFile(res, filePath) {
+function isWithinDir(baseDir, targetPath) {
+  const rel = relative(baseDir, targetPath);
+  return rel !== "" && !rel.startsWith("..") && !isAbsolute(rel);
+}
+
+function sendFile(res, filePath, isHead) {
   const ext = extname(filePath);
   const contentType = MIME[ext] || "application/octet-stream";
-  res.writeHead(200, { "Content-Type": contentType });
-  res.end(readFileSync(filePath));
+  const body = readFileSync(filePath);
+  res.writeHead(200, {
+    "Content-Type": contentType,
+    "Content-Length": body.length,
+  });
+  res.end(isHead ? undefined : body);
 }
 
 const server = createServer((req, res) => {
-  const url = new URL(req.url || "/", `http://localhost:${port}`);
-  const pathname = decodeURIComponent(url.pathname);
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.writeHead(405, { Allow: "GET, HEAD" });
+    res.end("Method Not Allowed");
+    return;
+  }
+
+  const isHead = req.method === "HEAD";
+  let pathname;
+  try {
+    const url = new URL(req.url || "/", `http://localhost:${port}`);
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400);
+    res.end("Bad Request");
+    return;
+  }
 
   // Serve compiled ESM package directly at /dist/esm/*
   if (pathname.startsWith("/dist/esm/")) {
     const rel = pathname.slice("/dist/esm/".length);
     const target = resolve(distEsmDir, rel);
     if (
-      target.startsWith(distEsmDir) &&
+      isWithinDir(distEsmDir, target) &&
       existsSync(target) &&
       statSync(target).isFile()
     ) {
-      sendFile(res, target);
+      sendFile(res, target, isHead);
       return;
     }
     res.writeHead(404);
@@ -56,18 +79,18 @@ const server = createServer((req, res) => {
     pathname === "/quiz/result" ||
     pathname === "/quiz/result/"
   ) {
-    sendFile(res, join(demoDir, "index.html"));
+    sendFile(res, join(demoDir, "index.html"), isHead);
     return;
   }
 
   // Static files in demo/
   const target = resolve(demoDir, pathname.replace(/^\/+/, ""));
   if (
-    target.startsWith(demoDir) &&
+    isWithinDir(demoDir, target) &&
     existsSync(target) &&
     statSync(target).isFile()
   ) {
-    sendFile(res, target);
+    sendFile(res, target, isHead);
     return;
   }
 

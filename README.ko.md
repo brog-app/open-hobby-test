@@ -12,7 +12,7 @@
 - **5축 취미 성향 모델:** `activity(활동성)`, `output(창작성)`, `mastery(탐구심)`, `social(사교성)`, `novelty(새로움)` 5가지 축으로 사용자 성향을 분석합니다.
 - **현실 조건 Soft Filtering & 3단 맞춤 추천:** 가중 유클리드 거리(Weighted Euclidean Distance) 기반으로 **최적의 매칭(Best Match)**, **숨은 보석(Hidden Gem)**, **가벼운 시작(Low Barrier)** 3종의 서로 다른 취미를 추출합니다.
 - **로그인 없는 결과 공유 URL** — 링크에는 성향 점수와 예산·시간 등급이 들어갑니다. 동일한 엔진 버전과 데이터, 매칭 옵션을 사용하면 같은 페르소나와 추천 결과를 복원합니다.
-- **오픈 데이터셋 & 자동 검증 CI:** 48개 취미, 12개 설문 문항, 10종 페르소나, **8개 글로벌 언어**(`en`, `ko`, `ja`, `zh`, `es`, `fr`, `de`, `pt`)를 기본 제공하며 PR 시 GitHub Actions가 스키마와 점수 범위(1~5)를 자동 검사합니다.
+- **오픈 데이터셋 & 자동 검증 CI:** 72개 취미, 12개 설문 문항, 10종 페르소나, **8개 글로벌 언어**(`en`, `ko`, `ja`, `zh`, `es`, `fr`, `de`, `pt`)를 기본 제공하며 PR 시 GitHub Actions가 스키마와 점수 범위(1~5)를 자동 검사합니다.
 
 ---
 
@@ -24,8 +24,10 @@
 npm ci
 npm pack
 # 아래 명령은 사용할 앱의 폴더에서 실행합니다. 경로와 버전은 환경에 맞게 바꾸세요.
-npm install ../open-hobby-test/open-hobby-test-0.1.0.tgz
+npm install ../open-hobby-test/open-hobby-test-0.1.1.tgz
 ```
+
+Git에서 직접 설치하려면 0.1.1 변경 사항을 포함하는 커밋을 선택하고 `npm install "github:brog-app/open-hobby-test#<커밋 SHA>"`에 실제 커밋 ID를 넣어 실행하세요. 생성된 잠금 파일도 함께 커밋합니다. 설치 환경에 Git이 있고 npm 스크립트가 허용되어야 `prepare`가 ESM, CommonJS와 타입 선언을 빌드합니다. 최초 0.1.0 커밋에는 이 단계가 없습니다.
 
 npm 공개 후에는 패키지 이름으로 설치할 수 있습니다.
 
@@ -42,7 +44,7 @@ const result = evaluateQuiz(
     q1: "b", q2: "a", q3: "a", q4: "a", q5: "b",
     q6: "c", q7: "a", q8: "a", q9: "b", q10: "a",
     q11: "tier2", // 예산 티어 2 (3만~10만원)
-    q12: "time2", // 1회 시간 2 (1~2시간)
+    q12: "time2", // 1회 30분~2시간
   },
   { lang: "ko" }
 );
@@ -57,13 +59,17 @@ console.log(result.shareParams);
 const restored = evaluateFromQuery(`?${result.shareParams}`);
 ```
 
+한 번에 쓸 수 있는 시간은 30분 미만, 30분~2시간, 2시간 초과로 나뉩니다. ‘가벼운 시작’은 예산 1단계, 2시간 이하 후보 중 사용자의 시간 조건을 우선합니다. 직접 만든 데이터에 조건을 충족하는 세 번째 후보가 없다면 `passesConstraints`로 대체 추천 여부를 확인하세요.
+
+직접 입력하는 취미 ID는 중복될 수 없습니다. 매칭 함수의 성향값은 유한한 수여야 하고, 가중치는 모두 유한한 0 이상의 수이며 적어도 한 축이 양수여야 합니다. 잘못된 입력에는 `RangeError`가 발생합니다.
+
 ## brog.app 연동
 
 `evaluateQuiz`와 `evaluateFromTraits`는 공유 URL과 같은 정수 점수를 기준으로 매칭합니다. 응답이 모두 있어야 하는 서비스에서는 제출 전에 각 문항의 선택지를 검사하세요.
 
 `hydrateBrogRecommendations`는 기본적으로 데이터에 등록된 태그 페이지 또는 검색 주소를 사용합니다. 공개 글 유무를 실시간으로 반영하려면 서버에서 세 태그를 먼저 조회한 뒤, `Map<string, boolean>`에 담아 `hasTagPosts: tag => availability.get(tag)` 옵션으로 전달하세요. 값이 true면 태그 페이지, false면 검색 페이지, undefined면 기본 주소를 사용합니다. 검색 결과는 비어 있을 수 있습니다.
 
-`brogLinks.isSearch`에 따라 버튼을 ‘관련 글 검색’ 또는 ‘관련 글 보기’로 표시하세요. `troubleshootingUrl`, `gearUrl`, 입문 장비의 `url`은 값이 있을 때만 링크로 표시합니다.
+`brog.searchQuery`에 취미 표시명과 다른 검색어를 지정할 수 있습니다. 생략하면 영문 이름을 사용하고, `null`이면 공개 태그가 확인될 때까지 검색 버튼을 숨깁니다. `brogLinks.showGuide`가 true일 때만 버튼을 표시하고, `isSearch`에 따라 ‘관련 글 검색’ 또는 ‘관련 글 보기’로 구분하세요. `troubleshootingUrl`, `gearUrl`, 입문 장비의 `url`은 값이 있을 때만 링크로 표시합니다.
 
 ---
 

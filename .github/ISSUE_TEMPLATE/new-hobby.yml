@@ -104,8 +104,8 @@ body:
       label: Typical Time Per Session
       options:
         - "1 - Short (< 30 min)"
-        - "2 - Medium (1 - 2 hours)"
-        - "3 - Long (Half-day+)"
+        - "2 - Medium (30 minutes to 2 hours)"
+        - "3 - Long (over 2 hours)"
     validations:
       required: true
   - type: dropdown

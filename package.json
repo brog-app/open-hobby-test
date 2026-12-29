@@ -1,6 +1,6 @@
 {
   "name": "open-hobby-test",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Open-source 5-axis hobby personality test engine, curated dataset, and brog.app integration kit",
   "keywords": [
     "hobby",
@@ -29,9 +29,14 @@
   "types": "./dist/esm/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/esm/index.d.ts",
-      "import": "./dist/esm/index.js",
-      "require": "./dist/cjs/index.js"
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
     },
     "./data/hobbies": "./data/hobbies.json",
     "./data/questions": "./data/questions.json",
@@ -64,7 +69,8 @@
     "validate": "node scripts/validate-data.ts",
     "test": "npm run build && node --test tests/*.test.ts",
     "demo": "npm run build && node demo/server.mjs",
-    "prepack": "npm run validate && npm run build",
+    "prepare": "npm run build",
+    "prepack": "npm run validate",
     "prepublishOnly": "npm run typecheck && npm test"
   },
   "dependencies": {},

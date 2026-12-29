@@ -46,7 +46,7 @@ export interface LocalizedText {
 export interface HobbyConstraints {
   /** 1: $0-$30, 2: $30-$100, 3: $100+ */
   budgetTier: BudgetTier;
-  /** 1: <30m, 2: 1-2h, 3: half-day+ */
+  /** 1: <30 min, 2: 30 min through 2 h, 3: >2 h */
   timePerSession: TimePerSession;
   space: HobbySpace;
 }
@@ -59,6 +59,8 @@ export interface BrogStarterGear {
 
 export interface BrogIntegration {
   tag: string;
+  /** Use the English name when omitted. null hides searches without relevant posts. */
+  searchQuery?: string | null;
   /** A published tag feed or a search URL when no feed is available. */
   guideUrl: string;
   troubleshootingUrl?: string;
@@ -205,7 +207,7 @@ export interface ScoreResult {
 }
 
 export interface MatchOptions {
-  /** Optional per-axis weights for weighted Euclidean distance (default: 1 for all axes). */
+  /** Finite non-negative weights, at least one positive. Unspecified axes default to 1. */
   axisWeights?: Partial<TraitScores>;
   /** Soft distance penalty per budget tier above the user's selected tier (default: 0.55). */
   budgetPenaltyPerTier?: number;
@@ -282,6 +284,8 @@ export interface HydratedHobbyMatch extends HobbyMatch {
     tag: string;
     guideUrl: string;
     isSearch: boolean;
+    /** False when the dataset has no useful search results and no live tag. */
+    showGuide: boolean;
     troubleshootingUrl?: string;
     gearUrl?: string;
   };

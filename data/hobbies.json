@@ -164,7 +164,8 @@
     ],
     "brog": {
       "tag": "pour-over-coffee",
-      "guideUrl": "https://brog.app/search?q=Pour-Over%20Coffee%20Brewing",
+      "searchQuery": "pour-over",
+      "guideUrl": "https://brog.app/search?q=pour-over",
       "starterGear": [
         {
           "name": {
@@ -299,7 +300,8 @@
     ],
     "brog": {
       "tag": "mechanical-keyboards",
-      "guideUrl": "https://brog.app/search?q=Custom%20Mechanical%20Keyboards",
+      "searchQuery": "mechanical keyboard",
+      "guideUrl": "https://brog.app/search?q=mechanical%20keyboard",
       "starterGear": [
         {
           "name": {
@@ -421,7 +423,8 @@
     ],
     "brog": {
       "tag": "sourdough-baking",
-      "guideUrl": "https://brog.app/search?q=Sourdough%20Baking",
+      "searchQuery": "sourdough",
+      "guideUrl": "https://brog.app/search?q=sourdough",
       "starterGear": [
         {
           "name": {
@@ -524,10 +527,10 @@
     },
     "traits": {
       "activity": 1.5,
-      "output": 1.5,
+      "output": 2,
       "mastery": 3.5,
-      "social": 5,
-      "novelty": 3
+      "social": 4.5,
+      "novelty": 2.5
     },
     "constraints": {
       "budgetTier": 2,
@@ -584,10 +587,10 @@
       "pt": "Monte pequenas florestas autossustentáveis em potes de vidro com musgo, pedras e substrato."
     },
     "traits": {
-      "activity": 1.5,
+      "activity": 2,
       "output": 5,
       "mastery": 3,
-      "social": 1.5,
+      "social": 2.5,
       "novelty": 4
     },
     "constraints": {
@@ -604,7 +607,8 @@
     ],
     "brog": {
       "tag": "terrarium-making",
-      "guideUrl": "https://brog.app/search?q=Moss%20Terrarium%20Making",
+      "searchQuery": "terrarium",
+      "guideUrl": "https://brog.app/search?q=terrarium",
       "starterGear": [
         {
           "name": {
@@ -647,8 +651,8 @@
     "traits": {
       "activity": 1,
       "output": 4.5,
-      "mastery": 3.5,
-      "social": 1.5,
+      "mastery": 3,
+      "social": 2,
       "novelty": 2.5
     },
     "constraints": {
@@ -970,6 +974,7 @@
     ],
     "brog": {
       "tag": "synth-music",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Pocket%20Synth%20%26%20Beatmaking",
       "starterGear": [
         {
@@ -1092,6 +1097,7 @@
     ],
     "brog": {
       "tag": "improv-comedy",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Improv%20Comedy%20Workshop",
       "starterGear": [
         {
@@ -1214,7 +1220,8 @@
     ],
     "brog": {
       "tag": "urban-cycling",
-      "guideUrl": "https://brog.app/search?q=Urban%20%26%20Riverfront%20Cycling",
+      "searchQuery": "cycling",
+      "guideUrl": "https://brog.app/search?q=cycling",
       "starterGear": [
         {
           "name": {
@@ -1275,7 +1282,8 @@
     ],
     "brog": {
       "tag": "home-fermentation",
-      "guideUrl": "https://brog.app/search?q=Home%20Fermentation%20(Kombucha%20%26%20Pickles)",
+      "searchQuery": "fermentation",
+      "guideUrl": "https://brog.app/search?q=fermentation",
       "starterGear": [
         {
           "name": {
@@ -1336,7 +1344,8 @@
     ],
     "brog": {
       "tag": "running-club",
-      "guideUrl": "https://brog.app/search?q=Social%20Running%20Crew",
+      "searchQuery": "run club",
+      "guideUrl": "https://brog.app/search?q=run%20club",
       "starterGear": [
         {
           "name": {
@@ -1380,7 +1389,7 @@
       "activity": 1,
       "output": 5,
       "mastery": 4.5,
-      "social": 1.5,
+      "social": 2,
       "novelty": 3
     },
     "constraints": {
@@ -1397,7 +1406,8 @@
     ],
     "brog": {
       "tag": "scale-models",
-      "guideUrl": "https://brog.app/search?q=Gunpla%20%26%20Scale%20Model%20Building",
+      "searchQuery": "miniature",
+      "guideUrl": "https://brog.app/search?q=miniature",
       "starterGear": [
         {
           "name": {
@@ -1458,7 +1468,8 @@
     ],
     "brog": {
       "tag": "balcony-gardening",
-      "guideUrl": "https://brog.app/search?q=Balcony%20Herb%20Gardening",
+      "searchQuery": "gardening",
+      "guideUrl": "https://brog.app/search?q=gardening",
       "starterGear": [
         {
           "name": {
@@ -1519,6 +1530,7 @@
     ],
     "brog": {
       "tag": "backyard-astronomy",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Stargazing%20%26%20Backyard%20Astronomy",
       "starterGear": [
         {
@@ -1580,6 +1592,7 @@
     ],
     "brog": {
       "tag": "tabletop-rpg",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Tabletop%20RPG%20(TRPG)",
       "starterGear": [
         {
@@ -1641,7 +1654,8 @@
     ],
     "brog": {
       "tag": "wood-carving",
-      "guideUrl": "https://brog.app/search?q=Spoon%20%26%20Relief%20Wood%20Carving",
+      "searchQuery": "woodcarving",
+      "guideUrl": "https://brog.app/search?q=woodcarving",
       "starterGear": [
         {
           "name": {
@@ -1702,6 +1716,7 @@
     ],
     "brog": {
       "tag": "kayaking",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Recreational%20Kayaking",
       "starterGear": [
         {
@@ -1763,7 +1778,8 @@
     ],
     "brog": {
       "tag": "language-exchange",
-      "guideUrl": "https://brog.app/search?q=Casual%20Language%20Exchange",
+      "searchQuery": "language learner",
+      "guideUrl": "https://brog.app/search?q=language%20learner",
       "starterGear": [
         {
           "name": {
@@ -1824,7 +1840,8 @@
     ],
     "brog": {
       "tag": "crochet-knitting",
-      "guideUrl": "https://brog.app/search?q=Crochet%20%26%20Knitting",
+      "searchQuery": "knitting",
+      "guideUrl": "https://brog.app/search?q=knitting",
       "starterGear": [
         {
           "name": {
@@ -1885,6 +1902,7 @@
     ],
     "brog": {
       "tag": "loose-leaf-tea",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Loose-Leaf%20Tea%20Tasting",
       "starterGear": [
         {
@@ -1946,6 +1964,7 @@
     ],
     "brog": {
       "tag": "slacklining",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Park%20Slacklining",
       "starterGear": [
         {
@@ -2007,7 +2026,8 @@
     ],
     "brog": {
       "tag": "pottery-ceramics",
-      "guideUrl": "https://brog.app/search?q=Wheel-Thrown%20Pottery",
+      "searchQuery": "pottery",
+      "guideUrl": "https://brog.app/search?q=pottery",
       "starterGear": [
         {
           "name": {
@@ -2068,7 +2088,8 @@
     ],
     "brog": {
       "tag": "book-club",
-      "guideUrl": "https://brog.app/search?q=Neighborhood%20Book%20Club",
+      "searchQuery": "read more",
+      "guideUrl": "https://brog.app/search?q=read%20more",
       "starterGear": [
         {
           "name": {
@@ -2190,6 +2211,7 @@
     ],
     "brog": {
       "tag": "diy-electronics",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=DIY%20Electronics%20%26%20Arduino",
       "starterGear": [
         {
@@ -2251,6 +2273,7 @@
     ],
     "brog": {
       "tag": "speedcubing",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Speedcubing",
       "starterGear": [
         {
@@ -2312,7 +2335,8 @@
     ],
     "brog": {
       "tag": "supper-club-cooking",
-      "guideUrl": "https://brog.app/search?q=Home%20Cooking%20%26%20Supper%20Club",
+      "searchQuery": "cooking",
+      "guideUrl": "https://brog.app/search?q=cooking",
       "starterGear": [
         {
           "name": {
@@ -2373,6 +2397,7 @@
     ],
     "brog": {
       "tag": "freediving",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Freediving%20%26%20Snorkeling",
       "starterGear": [
         {
@@ -2434,7 +2459,8 @@
     ],
     "brog": {
       "tag": "watercolor-painting",
-      "guideUrl": "https://brog.app/search?q=Relaxed%20Watercolor%20Painting",
+      "searchQuery": "watercolor",
+      "guideUrl": "https://brog.app/search?q=watercolor",
       "starterGear": [
         {
           "name": {
@@ -2556,6 +2582,7 @@
     ],
     "brog": {
       "tag": "indie-blogging",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Indie%20Blogging%20%26%20Micro-Newsletter",
       "starterGear": [
         {
@@ -2617,7 +2644,8 @@
     ],
     "brog": {
       "tag": "botanical-walks",
-      "guideUrl": "https://brog.app/search?q=Urban%20Plant%20ID%20%26%20Botanical%20Walks",
+      "searchQuery": "plant identification",
+      "guideUrl": "https://brog.app/search?q=plant%20identification",
       "starterGear": [
         {
           "name": {
@@ -2678,7 +2706,8 @@
     ],
     "brog": {
       "tag": "backpacking",
-      "guideUrl": "https://brog.app/search?q=Minimalist%20Backpacking",
+      "searchQuery": "backpacking",
+      "guideUrl": "https://brog.app/search?q=backpacking",
       "starterGear": [
         {
           "name": {
@@ -2739,6 +2768,7 @@
     ],
     "brog": {
       "tag": "vinyl-collecting",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Vinyl%20Record%20Collecting",
       "starterGear": [
         {
@@ -2780,8 +2810,8 @@
       "pt": "Afie seu cálculo tático em partidas rápidas de 10 minutos online ou em cafés."
     },
     "traits": {
-      "activity": 1,
-      "output": 1.5,
+      "activity": 1.5,
+      "output": 2,
       "mastery": 4.5,
       "social": 3.5,
       "novelty": 2
@@ -2800,7 +2830,8 @@
     ],
     "brog": {
       "tag": "strategy-chess",
-      "guideUrl": "https://brog.app/search?q=Strategy%20Chess",
+      "searchQuery": "chess",
+      "guideUrl": "https://brog.app/search?q=chess",
       "starterGear": [
         {
           "name": {
@@ -2861,6 +2892,7 @@
     ],
     "brog": {
       "tag": "juggling-flow-arts",
+      "searchQuery": null,
       "guideUrl": "https://brog.app/search?q=Juggling%20%26%20Flow%20Arts",
       "starterGear": [
         {
@@ -2922,7 +2954,8 @@
     ],
     "brog": {
       "tag": "morning-yoga",
-      "guideUrl": "https://brog.app/search?q=Morning%20Yoga%20%26%20Mobility",
+      "searchQuery": "yoga",
+      "guideUrl": "https://brog.app/search?q=yoga",
       "starterGear": [
         {
           "name": {
@@ -2936,6 +2969,1487 @@
             "pt": "Tapete de yoga TPE antiderrapante de 6mm"
           },
           "priceHint": "$22"
+        }
+      ]
+    }
+  },
+  {
+    "id": "acoustic-guitar",
+    "name": {
+      "en": "Acoustic Guitar",
+      "ko": "통기타 연주",
+      "ja": "アコースティックギター",
+      "zh": "木吉他弹奏",
+      "es": "Guitarra acústica",
+      "fr": "Guitare acoustique",
+      "de": "Akustikgitarre",
+      "pt": "Violão acústico"
+    },
+    "summary": {
+      "en": "Learn a few chords and strum along to a favorite song.",
+      "ko": "코드 몇 개만 익혀도 좋아하는 노래에 맞춰 반주할 수 있는 클래식 악기 연주.",
+      "ja": "いくつかのコードを覚えるだけで、好きな曲に合わせて弾き語れる定番の楽器演奏。",
+      "zh": "学几个和弦，跟着喜欢的歌弹奏。",
+      "es": "Aprende unos acordes para acompañar tu canción favorita.",
+      "fr": "Apprenez quelques accords pour accompagner votre chanson préférée.",
+      "de": "Lerne ein paar Akkorde und begleite dein Lieblingslied.",
+      "pt": "Aprenda alguns acordes para acompanhar uma música de que você gosta."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 3,
+      "mastery": 4,
+      "social": 2.5,
+      "novelty": 1.5
+    },
+    "constraints": {
+      "budgetTier": 3,
+      "timePerSession": 1,
+      "space": "both"
+    },
+    "niche": false,
+    "tags": [
+      "music",
+      "strings",
+      "solo"
+    ],
+    "brog": {
+      "tag": "acoustic-guitar",
+      "guideUrl": "https://brog.app/tag/acoustic-guitar",
+      "searchQuery": "guitar",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Acoustic guitar",
+            "ko": "통기타",
+            "ja": "アコースティックギター",
+            "zh": "木吉他",
+            "es": "Guitarra acústica",
+            "fr": "Guitare acoustique",
+            "de": "Akustikgitarre",
+            "pt": "Violão acústico"
+          },
+          "priceHint": "$150"
+        }
+      ]
+    }
+  },
+  {
+    "id": "choir",
+    "name": {
+      "en": "Choir Singing",
+      "ko": "합창",
+      "ja": "合唱",
+      "zh": "合唱",
+      "es": "Canto coral",
+      "fr": "Chant choral",
+      "de": "Chorsingen",
+      "pt": "Canto coral"
+    },
+    "summary": {
+      "en": "Sing your part and hear how the voices blend into harmony.",
+      "ko": "자신의 파트를 부르며 여러 목소리가 하나의 화음으로 어우러지는 감동을 느끼는 합창.",
+      "ja": "自分のパートを歌いながら、複数の声が重なり合うハーモニーを味わう合唱。",
+      "zh": "唱好自己的声部，聆听不同人声交织成的和声。",
+      "es": "Canta tu parte y escucha cómo se mezclan las voces en armonía.",
+      "fr": "Chantez votre partie et écoutez les voix s’accorder.",
+      "de": "Sing deine Stimme und höre, wie die Stimmen zusammenklingen.",
+      "pt": "Cante sua parte e ouça as vozes se unirem em harmonia."
+    },
+    "traits": {
+      "activity": 2.5,
+      "output": 3,
+      "mastery": 3.5,
+      "social": 5,
+      "novelty": 2
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "music",
+      "singing",
+      "group",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "choir",
+      "guideUrl": "https://brog.app/search?q=singing",
+      "searchQuery": "singing",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Choir sheet music",
+            "ko": "합창 악보",
+            "ja": "合唱譜",
+            "zh": "合唱谱",
+            "es": "Partitura coral",
+            "fr": "Partition de chorale",
+            "de": "Chornoten",
+            "pt": "Partitura de coral"
+          },
+          "priceHint": "$10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "drumming",
+    "name": {
+      "en": "Drumming",
+      "ko": "드럼 연주",
+      "ja": "ドラム演奏",
+      "zh": "打鼓",
+      "es": "Batería",
+      "fr": "Batterie",
+      "de": "Schlagzeugspielen",
+      "pt": "Bateria"
+    },
+    "summary": {
+      "en": "Alternate your hands on a practice pad and experiment with accents.",
+      "ko": "연습 패드를 양손으로 번갈아 두드리며 리듬과 강세를 익히는 타악기 연주.",
+      "ja": "練習パッドを両手で交互に叩き、リズム感とアクセントを磨くドラム演奏。",
+      "zh": "双手交替敲击练习垫，试着改变重音。",
+      "es": "Alterna las manos en un pad de práctica y juega con los acentos.",
+      "fr": "Alternez les mains sur un pad d’entraînement en variant les accents.",
+      "de": "Spiele abwechselnd mit beiden Händen auf einem Übungspad und variiere die Akzente.",
+      "pt": "Alterne as mãos no pad de estudo e varie os acentos."
+    },
+    "traits": {
+      "activity": 3,
+      "output": 2.5,
+      "mastery": 4,
+      "social": 2,
+      "novelty": 2.5
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "music",
+      "rhythm",
+      "practice"
+    ],
+    "brog": {
+      "tag": "drumming",
+      "guideUrl": "https://brog.app/tag/drumming",
+      "searchQuery": "drums",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Practice pad and drumsticks",
+            "ko": "연습 패드와 드럼 스틱",
+            "ja": "練習パッドとスティック",
+            "zh": "练习垫和鼓棒",
+            "es": "Pad de práctica y baquetas",
+            "fr": "Pad d’entraînement et baguettes",
+            "de": "Übungspad und Drumsticks",
+            "pt": "Pad de estudo e baquetas"
+          },
+          "priceHint": "$35"
+        }
+      ]
+    }
+  },
+  {
+    "id": "dance-cover",
+    "name": {
+      "en": "Dance Covers",
+      "ko": "커버 댄스",
+      "ja": "コピーダンス",
+      "zh": "舞蹈翻跳",
+      "es": "Covers de baile",
+      "fr": "Reprise de chorégraphies",
+      "de": "Coverdance",
+      "pt": "Covers de dança"
+    },
+    "summary": {
+      "en": "Learn a chorus with friends and work on moving in sync.",
+      "ko": "친구들과 좋아하는 곡의 후렴구 안무를 익히며 동작을 맞추는 활기찬 댄스 활동.",
+      "ja": "仲間と好きな曲のサビの振り付けを覚え、動きを合わせる一体感が楽しいダンス。",
+      "zh": "和朋友一起学副歌的舞步，练习同步动作。",
+      "es": "Aprende con amigos los pasos del estribillo y practicad en sincronía.",
+      "fr": "Apprenez entre amis les pas du refrain et synchronisez vos mouvements.",
+      "de": "Lerne mit Freunden die Schritte zum Refrain und übt sie im gleichen Takt.",
+      "pt": "Aprenda os passos do refrão com amigos e treinem a sincronia."
+    },
+    "traits": {
+      "activity": 4,
+      "output": 3,
+      "mastery": 3.5,
+      "social": 4,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "both"
+    },
+    "niche": false,
+    "tags": [
+      "dance",
+      "music",
+      "group",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "dance-cover",
+      "guideUrl": "https://brog.app/search?q=k-pop",
+      "searchQuery": "k-pop",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Comfortable shoes",
+            "ko": "편한 운동화",
+            "ja": "動きやすい靴",
+            "zh": "舒适的运动鞋",
+            "es": "Calzado cómodo",
+            "fr": "Chaussures confortables",
+            "de": "Bequeme Schuhe",
+            "pt": "Tênis confortáveis"
+          },
+          "priceHint": "$0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "podcasting",
+    "name": {
+      "en": "Podcasting",
+      "ko": "팟캐스트 제작",
+      "ja": "ポッドキャスト制作",
+      "zh": "制作播客",
+      "es": "Creación de pódcast",
+      "fr": "Création de podcasts",
+      "de": "Podcasting",
+      "pt": "Produção de podcasts"
+    },
+    "summary": {
+      "en": "Interview a friend about a shared interest and edit a short episode.",
+      "ko": "공통 관심사에 대해 지인을 인터뷰하고 짧은 오디오 에피소드로 완성하는 음성 제작.",
+      "ja": "共通の趣味をテーマに友人へインタビューし、短い音声番組に仕上げるポッドキャスト制作。",
+      "zh": "采访朋友，聊聊共同的兴趣，剪成一期短节目。",
+      "es": "Entrevista a un amigo sobre una afición común y edita un episodio breve.",
+      "fr": "Interrogez un ami sur une passion commune et montez un court épisode.",
+      "de": "Befrage einen Freund zu einem gemeinsamen Hobby und schneide daraus eine kurze Folge.",
+      "pt": "Entreviste um amigo sobre um interesse em comum e edite um episódio curto."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 4.5,
+      "mastery": 3,
+      "social": 4,
+      "novelty": 3.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "digital",
+      "audio",
+      "storytelling",
+      "social"
+    ],
+    "brog": {
+      "tag": "podcasting",
+      "guideUrl": "https://brog.app/tag/podcasting",
+      "searchQuery": "podcast",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Phone voice recorder",
+            "ko": "스마트폰 녹음 앱",
+            "ja": "スマホの録音アプリ",
+            "zh": "手机录音应用",
+            "es": "Grabadora del móvil",
+            "fr": "Dictaphone du téléphone",
+            "de": "Aufnahme-App fürs Handy",
+            "pt": "Gravador do celular"
+          },
+          "priceHint": "$0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pixel-art",
+    "name": {
+      "en": "Pixel Art",
+      "ko": "픽셀 아트",
+      "ja": "ドット絵",
+      "zh": "像素画",
+      "es": "Arte píxel",
+      "fr": "Pixel art",
+      "de": "Pixelkunst",
+      "pt": "Pixel art"
+    },
+    "summary": {
+      "en": "Draw a tiny character on a 16 × 16 grid with just four colors.",
+      "ko": "16×16 격자에 네 가지 색만으로 개성 있는 작은 캐릭터를 그리는 레트로 디지털 아트.",
+      "ja": "16×16のマスと4色だけで愛らしいキャラクターを描くレトロなデジタルアート。",
+      "zh": "在16×16的网格里用四种颜色画一个小角色。",
+      "es": "Dibuja un personaje diminuto en una cuadrícula de 16 × 16 con solo cuatro colores.",
+      "fr": "Dessinez un petit personnage en quatre couleurs sur une grille de 16 × 16 cases.",
+      "de": "Zeichne mit nur vier Farben eine kleine Figur auf einem Raster von 16 × 16 Pixeln.",
+      "pt": "Desenhe um personagem em uma grade de 16 × 16 usando só quatro cores."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 4.5,
+      "mastery": 3,
+      "social": 2,
+      "novelty": 3.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": true,
+    "tags": [
+      "digital",
+      "art",
+      "design",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "pixel-art",
+      "guideUrl": "https://brog.app/search?q=Pixel%20Art",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Pixel art editor",
+            "ko": "픽셀 아트 편집기",
+            "ja": "ドット絵エディター",
+            "zh": "像素画编辑器",
+            "es": "Editor de arte píxel",
+            "fr": "Éditeur de pixel art",
+            "de": "Pixelgrafik-Editor",
+            "pt": "Editor de pixel art"
+          },
+          "priceHint": "$0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "phone-filmmaking",
+    "name": {
+      "en": "Smartphone Filmmaking",
+      "ko": "스마트폰 영화 만들기",
+      "ja": "スマホ映画制作",
+      "zh": "手机拍电影",
+      "es": "Cine con el móvil",
+      "fr": "Cinéma au smartphone",
+      "de": "Filmen mit dem Smartphone",
+      "pt": "Cinema com celular"
+    },
+    "summary": {
+      "en": "Tell a one-minute story with three shots filmed on your phone.",
+      "ko": "스마트폰으로 찍은 세 장면을 이어 1분짜리 짧은 이야기를 완성하는 영상 제작.",
+      "ja": "スマホで撮った3カットをつなぎ、1分間のショートストーリーを紡ぐ映像制作。",
+      "zh": "用手机拍三个镜头，剪出一分钟的故事。",
+      "es": "Cuenta una historia de un minuto con tres planos grabados con tu móvil.",
+      "fr": "Racontez une histoire d’une minute en trois plans filmés au téléphone.",
+      "de": "Erzähle mit drei Handyaufnahmen eine Geschichte in einer Minute.",
+      "pt": "Conte uma história de um minuto com três tomadas feitas no celular."
+    },
+    "traits": {
+      "activity": 3,
+      "output": 4.5,
+      "mastery": 3.5,
+      "social": 3,
+      "novelty": 2.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "both"
+    },
+    "niche": false,
+    "tags": [
+      "digital",
+      "video",
+      "storytelling",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "phone-filmmaking",
+      "guideUrl": "https://brog.app/search?q=Smartphone%20Filmmaking",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Phone camera and video editor",
+            "ko": "스마트폰 카메라와 영상 편집 앱",
+            "ja": "スマホのカメラと動画編集アプリ",
+            "zh": "手机相机和视频剪辑应用",
+            "es": "Cámara del móvil y editor de vídeo",
+            "fr": "Caméra du téléphone et appli de montage",
+            "de": "Handykamera und Videoschnitt-App",
+            "pt": "Câmera e editor de vídeo do celular"
+          },
+          "priceHint": "$0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "flash-fiction",
+    "name": {
+      "en": "Flash Fiction",
+      "ko": "초단편 소설 쓰기",
+      "ja": "ショートショート執筆",
+      "zh": "微小说创作",
+      "es": "Microrrelatos",
+      "fr": "Écriture de microfictions",
+      "de": "Kürzestgeschichten schreiben",
+      "pt": "Escrita de microcontos"
+    },
+    "summary": {
+      "en": "Write a five-sentence story that takes a turn in the last line.",
+      "ko": "마지막 줄에 반전을 담아 다섯 문장으로 한 편의 이야기를 완성하는 초단편 글쓰기.",
+      "ja": "最後の一文に仕掛けを込め、わずか5文で物語を完結させるショートショート執筆。",
+      "zh": "用五句话写一个结尾有反转的故事。",
+      "es": "Escribe un cuento de cinco frases con un giro al final.",
+      "fr": "Écrivez une histoire en cinq phrases avec une chute inattendue.",
+      "de": "Schreibe eine Geschichte in fünf Sätzen mit einer Wendung am Schluss.",
+      "pt": "Escreva uma história de cinco frases com uma reviravolta no final."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 4,
+      "mastery": 3,
+      "social": 1.5,
+      "novelty": 3.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "both"
+    },
+    "niche": true,
+    "tags": [
+      "writing",
+      "storytelling",
+      "solo",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "flash-fiction",
+      "guideUrl": "https://brog.app/search?q=Flash%20Fiction",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Notebook and pen",
+            "ko": "노트와 펜",
+            "ja": "ノートとペン",
+            "zh": "笔记本和笔",
+            "es": "Cuaderno y bolígrafo",
+            "fr": "Carnet et stylo",
+            "de": "Notizbuch und Stift",
+            "pt": "Caderno e caneta"
+          },
+          "priceHint": "$8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "embroidery",
+    "name": {
+      "en": "Hand Embroidery",
+      "ko": "손자수",
+      "ja": "手刺しゅう",
+      "zh": "手工刺绣",
+      "es": "Bordado a mano",
+      "fr": "Broderie à la main",
+      "de": "Handstickerei",
+      "pt": "Bordado à mão"
+    },
+    "summary": {
+      "en": "Stitch a tiny flower or your initials onto a fabric pocket.",
+      "ko": "옷 주머니나 천 위에 작은 꽃이나 이니셜을 한 땀씩 수놓는 섬세한 바느질 공예.",
+      "ja": "服のポケットや布地に小さな花やイニシャルを一針ずつ縫い上げる繊細な手仕事。",
+      "zh": "在衣兜上绣一朵小花或姓名首字母。",
+      "es": "Borda una flor pequeña o tus iniciales en un bolsillo.",
+      "fr": "Brodez une petite fleur ou vos initiales sur une poche.",
+      "de": "Sticke eine kleine Blume oder deine Initialen auf eine Hemdtasche.",
+      "pt": "Borde uma florzinha ou suas iniciais em um bolso."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 5,
+      "mastery": 4,
+      "social": 1.5,
+      "novelty": 2.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "craft",
+      "textiles",
+      "art",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "embroidery",
+      "guideUrl": "https://brog.app/tag/embroidery",
+      "searchQuery": "embroidery",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Embroidery needle and floss",
+            "ko": "자수 바늘과 자수실",
+            "ja": "刺しゅう針と糸",
+            "zh": "绣花针和绣线",
+            "es": "Aguja e hilo de bordar",
+            "fr": "Aiguille et fil à broder",
+            "de": "Sticknadel und Stickgarn",
+            "pt": "Agulha e linha de bordado"
+          },
+          "priceHint": "$12"
+        }
+      ]
+    }
+  },
+  {
+    "id": "paper-collage",
+    "name": {
+      "en": "Paper Collage",
+      "ko": "종이 콜라주",
+      "ja": "紙のコラージュ",
+      "zh": "纸艺拼贴",
+      "es": "Collage de papel",
+      "fr": "Collage de papier",
+      "de": "Papiercollage",
+      "pt": "Colagem de papel"
+    },
+    "summary": {
+      "en": "Turn old magazine cutouts into a postcard of an imaginary city.",
+      "ko": "헌 잡지에서 오려 낸 이미지들을 조합해 상상 속 도시 엽서를 만드는 업사이클링 아트.",
+      "ja": "古雑誌の切り抜きを組み合わせて架空の街の絵はがきを作るアップサイクルアート。",
+      "zh": "用旧杂志剪贴出一张想象中的城市明信片。",
+      "es": "Crea una postal de una ciudad imaginaria con recortes de revistas viejas.",
+      "fr": "Composez une carte postale d’une ville imaginaire avec de vieux magazines découpés.",
+      "de": "Gestalte aus alten Zeitschriftenausschnitten eine Postkarte einer erfundenen Stadt.",
+      "pt": "Crie um cartão-postal de uma cidade imaginária com recortes de revistas antigas."
+    },
+    "traits": {
+      "activity": 1.5,
+      "output": 4.5,
+      "mastery": 1.5,
+      "social": 2.5,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "art",
+      "craft",
+      "upcycling",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "paper-collage",
+      "guideUrl": "https://brog.app/search?q=Paper%20Collage",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Old magazines, scissors and glue",
+            "ko": "헌 잡지, 가위, 풀",
+            "ja": "古雑誌、はさみ、のり",
+            "zh": "旧杂志、剪刀和胶水",
+            "es": "Revistas viejas, tijeras y pegamento",
+            "fr": "Vieux magazines, ciseaux et colle",
+            "de": "Alte Zeitschriften, Schere und Kleber",
+            "pt": "Revistas antigas, tesoura e cola"
+          },
+          "priceHint": "$8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bento-making",
+    "name": {
+      "en": "Bento Making",
+      "ko": "도시락 꾸미기",
+      "ja": "お弁当作り",
+      "zh": "便当制作",
+      "es": "Preparación de bentō",
+      "fr": "Préparation de bentos",
+      "de": "Bento gestalten",
+      "pt": "Preparo de bentô"
+    },
+    "summary": {
+      "en": "Arrange rice and colorful side dishes into a playful lunchbox scene.",
+      "ko": "밥과 알록달록한 반찬을 배치해 도시락 안에 아기자기한 풍경을 담는 푸드 데코레이션.",
+      "ja": "ご飯と彩り豊かなおかずを並べて、弁当箱の中に楽しい風景を描くフードクラフト。",
+      "zh": "用米饭和彩色配菜在便当盒里拼出有趣的小景。",
+      "es": "Crea una escena divertida en tu fiambrera con arroz y guarniciones de colores.",
+      "fr": "Créez un petit paysage dans votre bento avec du riz et des accompagnements colorés.",
+      "de": "Gestalte mit Reis und bunten Beilagen eine kleine Landschaft in deiner Brotdose.",
+      "pt": "Monte uma paisagem divertida na marmita com arroz e acompanhamentos coloridos."
+    },
+    "traits": {
+      "activity": 2.5,
+      "output": 4.5,
+      "mastery": 2.5,
+      "social": 2,
+      "novelty": 2.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "food",
+      "cooking",
+      "design",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "bento-making",
+      "guideUrl": "https://brog.app/search?q=Bento%20Making",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Lunchbox with dividers",
+            "ko": "칸이 나뉜 도시락통",
+            "ja": "仕切り付き弁当箱",
+            "zh": "分格便当盒",
+            "es": "Fiambrera con separadores",
+            "fr": "Boîte à compartiments",
+            "de": "Brotdose mit Fächern",
+            "pt": "Marmita com divisórias"
+          },
+          "priceHint": "$15"
+        }
+      ]
+    }
+  },
+  {
+    "id": "card-magic",
+    "name": {
+      "en": "Card Magic",
+      "ko": "카드 마술",
+      "ja": "カードマジック",
+      "zh": "纸牌魔术",
+      "es": "Cartomagia",
+      "fr": "Magie des cartes",
+      "de": "Kartenzauberei",
+      "pt": "Mágica com cartas"
+    },
+    "summary": {
+      "en": "Practice revealing a chosen card and try different ways to build suspense.",
+      "ko": "트럼프 카드 한 벌로 관객의 카드를 맞히고 긴장감을 연출하는 손기술 퍼포먼스.",
+      "ja": "トランプ一組で相手のカードを当て、絶妙な間と演出で驚かせるテーブルマジック。",
+      "zh": "练习揭晓观众选中的牌，试试不同的悬念设计。",
+      "es": "Ensaya cómo revelar la carta elegida y prueba distintas formas de crear suspense.",
+      "fr": "Entraînez-vous à dévoiler la carte choisie en jouant sur le suspense.",
+      "de": "Übe, vor dem Aufdecken der gewählten Karte Spannung aufzubauen.",
+      "pt": "Ensaie como revelar a carta escolhida e experimente maneiras de criar suspense."
+    },
+    "traits": {
+      "activity": 2,
+      "output": 2.5,
+      "mastery": 4,
+      "social": 3.5,
+      "novelty": 4
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "both"
+    },
+    "niche": true,
+    "tags": [
+      "performance",
+      "cards",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "card-magic",
+      "guideUrl": "https://brog.app/search?q=Card%20Magic",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Deck of playing cards",
+            "ko": "트럼프 카드 한 벌",
+            "ja": "トランプ一組",
+            "zh": "一副扑克牌",
+            "es": "Baraja de cartas",
+            "fr": "Jeu de cartes",
+            "de": "Kartenspiel",
+            "pt": "Baralho"
+          },
+          "priceHint": "$6"
+        }
+      ]
+    }
+  },
+  {
+    "id": "park-cleanup",
+    "name": {
+      "en": "Community Park Cleanup",
+      "ko": "동네 공원 쓰레기 줍기",
+      "ja": "公園の清掃活動",
+      "zh": "社区公园清洁活动",
+      "es": "Limpieza comunitaria de parques",
+      "fr": "Nettoyage de parc entre voisins",
+      "de": "Gemeinsam den Park aufräumen",
+      "pt": "Mutirão de limpeza no parque"
+    },
+    "summary": {
+      "en": "Join neighbors for a walk to pick up litter along park paths.",
+      "ko": "이웃과 함께 동네 공원 산책로를 걸으며 쓰레기를 줍는 건강한 환경 봉사 활동.",
+      "ja": "地域の人と公園の小道を歩きながらごみを拾う、心地よいエコ・ボランティア活動。",
+      "zh": "和邻居一起沿公园小路散步，捡拾沿途的垃圾。",
+      "es": "Pasea con tus vecinos y recoge basura en los senderos del parque.",
+      "fr": "Avec vos voisins, ramassez les déchets en vous promenant dans le parc.",
+      "de": "Sammle mit anderen aus der Nachbarschaft auf den Parkwegen Müll auf.",
+      "pt": "Caminhe com os vizinhos recolhendo lixo nas trilhas do parque."
+    },
+    "traits": {
+      "activity": 3.5,
+      "output": 3.5,
+      "mastery": 1.5,
+      "social": 4.5,
+      "novelty": 2.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": false,
+    "tags": [
+      "community",
+      "volunteering",
+      "nature",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "park-cleanup",
+      "guideUrl": "https://brog.app/search?q=Community%20Park%20Cleanup",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Litter grabber and trash bag",
+            "ko": "집게와 쓰레기봉투",
+            "ja": "ごみ拾い用トングとごみ袋",
+            "zh": "拾物夹和垃圾袋",
+            "es": "Pinzas y bolsa de basura",
+            "fr": "Pince à déchets et sac-poubelle",
+            "de": "Greifzange und Müllsack",
+            "pt": "Pegador de lixo e saco de lixo"
+          },
+          "priceHint": "$12"
+        }
+      ]
+    }
+  },
+  {
+    "id": "museum-visits",
+    "name": {
+      "en": "Museum Visits",
+      "ko": "박물관 탐방",
+      "ja": "博物館めぐり",
+      "zh": "逛博物馆",
+      "es": "Visitas a museos",
+      "fr": "Visites de musées",
+      "de": "Museumsbesuche",
+      "pt": "Visitas a museus"
+    },
+    "summary": {
+      "en": "Pick one exhibit with a friend and compare the details you each noticed.",
+      "ko": "친구와 전시물 하나를 골라 서로 눈에 띈 디테일과 감상을 나누는 문화 탐방.",
+      "ja": "友人と展示品を一つ選び、それぞれの気づきや感想を語り合う知的な文化めぐり。",
+      "zh": "和朋友挑一件展品，聊聊各自留意到的细节。",
+      "es": "Elige una pieza con un amigo y comparad los detalles que habéis observado.",
+      "fr": "À deux, choisissez un objet exposé et comparez les détails que vous avez remarqués.",
+      "de": "Wählt zu zweit ein Ausstellungsstück und vergleicht, was euch aufgefallen ist.",
+      "pt": "Escolha uma peça com um amigo e comparem os detalhes que cada um percebeu."
+    },
+    "traits": {
+      "activity": 2.5,
+      "output": 1.5,
+      "mastery": 2,
+      "social": 3,
+      "novelty": 2.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "culture",
+      "art",
+      "history"
+    ],
+    "brog": {
+      "tag": "museum-visits",
+      "guideUrl": "https://brog.app/search?q=Museum%20Visits",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Museum floor plan",
+            "ko": "박물관 안내도",
+            "ja": "館内マップ",
+            "zh": "博物馆导览图",
+            "es": "Plano del museo",
+            "fr": "Plan du musée",
+            "de": "Museumsplan",
+            "pt": "Mapa do museu"
+          },
+          "priceHint": "$0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "kite-flying",
+    "name": {
+      "en": "Kite Flying",
+      "ko": "연날리기",
+      "ja": "凧揚げ",
+      "zh": "放风筝",
+      "es": "Vuelo de cometas",
+      "fr": "Cerf-volant",
+      "de": "Drachensteigen",
+      "pt": "Soltar pipa"
+    },
+    "summary": {
+      "en": "Watch how a kite rises and turns as the breeze changes.",
+      "ko": "바람의 흐름에 맞춰 연이 떠오르고 방향을 트는 움직임을 즐기는 여유로운 야외 놀이.",
+      "ja": "風の変化に合わせて凧が舞い上がり旋回する動きを楽しむ、爽快なアウトドア遊び。",
+      "zh": "观察风筝如何随微风的变化升高和转向。",
+      "es": "Observa cómo sube y gira la cometa al cambiar la brisa.",
+      "fr": "Observez le cerf-volant monter et tourner au gré de la brise.",
+      "de": "Beobachte, wie der Drachen bei wechselndem Wind steigt und dreht.",
+      "pt": "Observe como a pipa sobe e muda de direção com a brisa."
+    },
+    "traits": {
+      "activity": 3.5,
+      "output": 1.5,
+      "mastery": 2,
+      "social": 3.5,
+      "novelty": 3.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "outdoor"
+    },
+    "niche": false,
+    "tags": [
+      "outdoor",
+      "wind",
+      "family",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "kite-flying",
+      "guideUrl": "https://brog.app/search?q=Kite%20Flying",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Single-line kite",
+            "ko": "외줄 연",
+            "ja": "一本糸の凧",
+            "zh": "单线风筝",
+            "es": "Cometa de un hilo",
+            "fr": "Cerf-volant monofil",
+            "de": "Einleinerdrachen",
+            "pt": "Pipa de uma linha"
+          },
+          "priceHint": "$15"
+        }
+      ]
+    }
+  },
+  {
+    "id": "camping",
+    "name": {
+      "en": "Camping",
+      "ko": "캠핑",
+      "ja": "キャンプ",
+      "zh": "露营",
+      "es": "Acampada",
+      "fr": "Camping",
+      "de": "Zelten",
+      "pt": "Acampamento"
+    },
+    "summary": {
+      "en": "Pitch a tent with friends and spend an evening cooking outdoors.",
+      "ko": "친구들과 텐트를 치고 자연 속에서 함께 저녁을 만들어 먹는 클래식 아웃도어.",
+      "ja": "仲間とテントを張り、自然の中で夕食づくりと焚き火の夜を満喫する定番アウトドア。",
+      "zh": "和朋友搭起帐篷，一起在户外做晚饭。",
+      "es": "Monta una tienda con amigos y prepara la cena al aire libre.",
+      "fr": "Plantez une tente entre amis et préparez le dîner en plein air.",
+      "de": "Schlagt mit Freunden ein Zelt auf und kocht gemeinsam im Freien.",
+      "pt": "Monte uma barraca com amigos e preparem o jantar ao ar livre."
+    },
+    "traits": {
+      "activity": 3.5,
+      "output": 2,
+      "mastery": 3,
+      "social": 4,
+      "novelty": 2
+    },
+    "constraints": {
+      "budgetTier": 3,
+      "timePerSession": 3,
+      "space": "outdoor"
+    },
+    "niche": false,
+    "tags": [
+      "outdoor",
+      "nature",
+      "group"
+    ],
+    "brog": {
+      "tag": "camping",
+      "guideUrl": "https://brog.app/tag/camping",
+      "searchQuery": "camping",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Tent and sleeping bag",
+            "ko": "텐트와 침낭",
+            "ja": "テントと寝袋",
+            "zh": "帐篷和睡袋",
+            "es": "Tienda y saco de dormir",
+            "fr": "Tente et sac de couchage",
+            "de": "Zelt und Schlafsack",
+            "pt": "Barraca e saco de dormir"
+          },
+          "priceHint": "$140"
+        }
+      ]
+    }
+  },
+  {
+    "id": "fishing",
+    "name": {
+      "en": "Fishing",
+      "ko": "낚시",
+      "ja": "釣り",
+      "zh": "钓鱼",
+      "es": "Pesca",
+      "fr": "Pêche",
+      "de": "Angeln",
+      "pt": "Pesca"
+    },
+    "summary": {
+      "en": "Spend a quiet afternoon by the water learning to read a float.",
+      "ko": "물가에서 느긋한 오후를 보내며 낚시찌의 미세한 움직임을 읽는 차분한 야외 취미.",
+      "ja": "水辺で穏やかな午後を過ごしながら、ウキの繊細な動きを読み取る奥深いアウトドア趣味。",
+      "zh": "在水边悠闲地度过一个下午，学着看漂。",
+      "es": "Pasa una tarde tranquila junto al agua aprendiendo a interpretar los movimientos del flotador.",
+      "fr": "Passez un après-midi paisible au bord de l’eau à observer les mouvements du flotteur.",
+      "de": "Verbringe einen ruhigen Nachmittag am Wasser und lerne, die Bewegungen der Pose zu deuten.",
+      "pt": "Passe uma tarde tranquila à beira da água aprendendo a interpretar os movimentos da boia."
+    },
+    "traits": {
+      "activity": 3,
+      "output": 2,
+      "mastery": 3.5,
+      "social": 2,
+      "novelty": 2
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 3,
+      "space": "outdoor"
+    },
+    "niche": false,
+    "tags": [
+      "outdoor",
+      "nature",
+      "water"
+    ],
+    "brog": {
+      "tag": "fishing",
+      "guideUrl": "https://brog.app/tag/fishing",
+      "searchQuery": "fishing",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Fishing rod and float",
+            "ko": "낚싯대와 찌",
+            "ja": "釣り竿とウキ",
+            "zh": "钓竿和浮漂",
+            "es": "Caña y flotador",
+            "fr": "Canne à pêche et flotteur",
+            "de": "Angelrute und Pose",
+            "pt": "Vara de pesca e boia"
+          },
+          "priceHint": "$45"
+        }
+      ]
+    }
+  },
+  {
+    "id": "swimming",
+    "name": {
+      "en": "Lap Swimming",
+      "ko": "수영",
+      "ja": "プールで泳ぐ",
+      "zh": "泳池游泳",
+      "es": "Natación en piscina",
+      "fr": "Natation en piscine",
+      "de": "Bahnen schwimmen",
+      "pt": "Natação em piscina"
+    },
+    "summary": {
+      "en": "Swim laps at your own pace and find a rhythm for each stroke.",
+      "ko": "자신만의 페이스로 수영장 레인을 오가며 호흡과 스트로크 리듬을 다지는 전신 운동.",
+      "ja": "自分のペースでプールを往復し、呼吸とストロークのリズムを整える全身運動。",
+      "zh": "按自己的速度在泳池里来回游，找到划水的节奏。",
+      "es": "Nada largos a tu ritmo y encuentra la cadencia de cada brazada.",
+      "fr": "Enchaînez les longueurs à votre allure et trouvez votre rythme de nage.",
+      "de": "Schwimme in deinem Tempo Bahn für Bahn und finde deinen Rhythmus für die Armzüge.",
+      "pt": "Nade de um lado ao outro da piscina no seu tempo e encontre o ritmo das braçadas."
+    },
+    "traits": {
+      "activity": 4,
+      "output": 1.5,
+      "mastery": 3.5,
+      "social": 2,
+      "novelty": 1.5
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "both"
+    },
+    "niche": false,
+    "tags": [
+      "sport",
+      "water",
+      "fitness"
+    ],
+    "brog": {
+      "tag": "swimming",
+      "guideUrl": "https://brog.app/tag/swimming",
+      "searchQuery": "swimming",
+      "starterGear": [
+        {
+          "name": {
+            "en": "Swimwear and goggles",
+            "ko": "수영복과 수경",
+            "ja": "水着とゴーグル",
+            "zh": "泳衣和泳镜",
+            "es": "Traje de baño y gafas de natación",
+            "fr": "Maillot et lunettes de natation",
+            "de": "Badekleidung und Schwimmbrille",
+            "pt": "Roupa de banho e óculos de natação"
+          },
+          "priceHint": "$35"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tai-chi",
+    "name": {
+      "en": "Tai Chi",
+      "ko": "태극권",
+      "ja": "太極拳",
+      "zh": "太极拳",
+      "es": "Taichí",
+      "fr": "Tai-chi",
+      "de": "Tai-Chi",
+      "pt": "Tai chi chuan"
+    },
+    "summary": {
+      "en": "Link slow steps and flowing arm movements into a short sequence.",
+      "ko": "느린 발걸음과 부드러운 팔 동작을 연결해 균형감과 집중력을 기르는 슬로우 무브먼트.",
+      "ja": "ゆったりとした足運びと流れるような腕の動きをつなぎ、体幹と集中力を養う運動。",
+      "zh": "把缓慢的步法和流畅的手臂动作连成一小段套路。",
+      "es": "Combina pasos lentos y movimientos fluidos de brazos en una secuencia breve.",
+      "fr": "Enchaînez des pas lents et des mouvements fluides des bras.",
+      "de": "Verbinde langsame Schritte und fließende Armbewegungen zu einer kurzen Abfolge.",
+      "pt": "Combine passos lentos e movimentos suaves dos braços em uma sequência curta."
+    },
+    "traits": {
+      "activity": 3,
+      "output": 1.5,
+      "mastery": 4,
+      "social": 3,
+      "novelty": 3
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "both"
+    },
+    "niche": false,
+    "tags": [
+      "movement",
+      "balance",
+      "slow",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "tai-chi",
+      "guideUrl": "https://brog.app/search?q=Tai%20Chi",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Loose clothing",
+            "ko": "움직이기 편한 옷",
+            "ja": "ゆったりした服",
+            "zh": "宽松的衣服",
+            "es": "Ropa holgada",
+            "fr": "Vêtements amples",
+            "de": "Lockere Kleidung",
+            "pt": "Roupas folgadas"
+          },
+          "priceHint": "$0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "meditation",
+    "name": {
+      "en": "Meditation",
+      "ko": "명상",
+      "ja": "瞑想",
+      "zh": "冥想",
+      "es": "Meditación",
+      "fr": "Méditation",
+      "de": "Meditation",
+      "pt": "Meditação"
+    },
+    "summary": {
+      "en": "Sit quietly for a few minutes and notice the rhythm of your breath.",
+      "ko": "매일 몇 분간 조용히 앉아 호흡의 리듬에 집중하며 마음을 비우는 마음 챙김 습관.",
+      "ja": "毎日数分間静かに座り、呼吸のリズムに意識を向けて心を整えるマインドフルネス習慣。",
+      "zh": "静坐几分钟，感受呼吸的节奏。",
+      "es": "Siéntate en silencio unos minutos y observa el ritmo de tu respiración.",
+      "fr": "Asseyez-vous au calme quelques minutes et observez le rythme de votre respiration.",
+      "de": "Setz dich für ein paar Minuten in Ruhe hin und achte auf deinen Atemrhythmus.",
+      "pt": "Sente-se em silêncio por alguns minutos e observe o ritmo da respiração."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 1,
+      "mastery": 2.5,
+      "social": 1.5,
+      "novelty": 2
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "both"
+    },
+    "niche": false,
+    "tags": [
+      "quiet",
+      "solo",
+      "mindfulness",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "meditation",
+      "guideUrl": "https://brog.app/search?q=Meditation",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Optional timer",
+            "ko": "타이머(선택)",
+            "ja": "タイマー（任意）",
+            "zh": "计时器（可选）",
+            "es": "Temporizador opcional",
+            "fr": "Minuteur facultatif",
+            "de": "Timer nach Wunsch",
+            "pt": "Temporizador opcional"
+          },
+          "priceHint": "$0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "boccia",
+    "name": {
+      "en": "Boccia",
+      "ko": "보치아",
+      "ja": "ボッチャ",
+      "zh": "硬地滚球",
+      "es": "Boccia",
+      "fr": "Boccia",
+      "de": "Boccia",
+      "pt": "Bocha paralímpica"
+    },
+    "summary": {
+      "en": "Play seated and take turns aiming colored balls as close as possible to the white target ball.",
+      "ko": "앉은 자세로 번갈아 공을 굴리거나 던져 흰 표적구에 가까이 붙이는 정밀 전략 스포츠.",
+      "ja": "座ったまま交互に球を投げ、白い目標球にどれだけ近づけられるかを競う精密スポーツ。",
+      "zh": "坐着轮流投出或滚出彩球，让球尽量靠近白色目标球。",
+      "es": "Juega sentado y lanza por turnos las bolas de colores lo más cerca posible de la bola blanca.",
+      "fr": "En position assise, lancez à tour de rôle vos balles de couleur au plus près de la balle blanche.",
+      "de": "Spielt im Sitzen und bringt eure farbigen Bälle abwechselnd so nah wie möglich an den weißen Zielball.",
+      "pt": "Jogue sentado e, na sua vez, tente colocar as bolas coloridas o mais perto possível da bola branca."
+    },
+    "traits": {
+      "activity": 2.5,
+      "output": 1.5,
+      "mastery": 3,
+      "social": 4,
+      "novelty": 4.5
+    },
+    "constraints": {
+      "budgetTier": 2,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": true,
+    "tags": [
+      "sport",
+      "precision",
+      "accessible",
+      "group"
+    ],
+    "brog": {
+      "tag": "boccia",
+      "guideUrl": "https://brog.app/search?q=Boccia",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Set of boccia balls",
+            "ko": "보치아 공 세트",
+            "ja": "ボッチャボールセット",
+            "zh": "硬地滚球套装",
+            "es": "Juego de bolas de boccia",
+            "fr": "Jeu de balles de boccia",
+            "de": "Boccia-Ballset",
+            "pt": "Conjunto de bolas de bocha"
+          },
+          "priceHint": "$65"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rock-collecting",
+    "name": {
+      "en": "Rock Collecting",
+      "ko": "돌 수집",
+      "ja": "石集め",
+      "zh": "岩石收集",
+      "es": "Coleccionismo de rocas",
+      "fr": "Collection de roches",
+      "de": "Steine sammeln",
+      "pt": "Coleção de rochas"
+    },
+    "summary": {
+      "en": "Where collecting is allowed, pick a few stones and catalog their colors and textures.",
+      "ko": "채집이 허용된 곳에서 돌을 골라 색깔과 질감별로 기록하고 분류하는 자연 수집 취미.",
+      "ja": "採取可能な場所で石を拾い、色や手触りごとに分類・記録するネイチャーコレクション。",
+      "zh": "在允许采集的地方挑几块石头，记录它们的颜色和质地。",
+      "es": "Donde esté permitido, recoge algunas piedras y registra sus colores y texturas.",
+      "fr": "Là où la collecte est autorisée, ramassez quelques pierres et notez leurs couleurs et textures.",
+      "de": "Sammle dort, wo es erlaubt ist, einige Steine und beschreibe ihre Farbe und Oberfläche.",
+      "pt": "Onde a coleta for permitida, escolha algumas pedras e registre suas cores e texturas."
+    },
+    "traits": {
+      "activity": 3,
+      "output": 3.5,
+      "mastery": 3,
+      "social": 2,
+      "novelty": 4
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "outdoor"
+    },
+    "niche": true,
+    "tags": [
+      "nature",
+      "geology",
+      "collecting",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "rock-collecting",
+      "guideUrl": "https://brog.app/search?q=Rock%20Collecting",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Small box and labels",
+            "ko": "작은 상자와 라벨",
+            "ja": "小箱とラベル",
+            "zh": "小盒子和标签",
+            "es": "Caja pequeña y etiquetas",
+            "fr": "Petite boîte et étiquettes",
+            "de": "Kleine Schachtel und Etiketten",
+            "pt": "Caixa pequena e etiquetas"
+          },
+          "priceHint": "$10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "jigsaw-puzzles",
+    "name": {
+      "en": "Jigsaw Puzzles",
+      "ko": "직소 퍼즐",
+      "ja": "ジグソーパズル",
+      "zh": "拼图",
+      "es": "Puzles",
+      "fr": "Puzzles",
+      "de": "Puzzeln",
+      "pt": "Quebra-cabeças"
+    },
+    "summary": {
+      "en": "Sort pieces by color and build a picture together, starting with the edges.",
+      "ko": "조각을 색깔별로 분류해 가장자리부터 차근차근 하나의 그림을 완성하는 클래식 퍼즐.",
+      "ja": "ピースを色別に仕分け、外枠から少しずつ一枚の絵を組み上げていく定番パズル。",
+      "zh": "按颜色分好拼片，从边缘开始一起拼出整幅画。",
+      "es": "Clasificad las piezas por color y montad la imagen juntos empezando por los bordes.",
+      "fr": "Triez les pièces par couleur et reconstituez ensemble l’image en commençant par les bords.",
+      "de": "Sortiert die Teile nach Farben und setzt das Bild gemeinsam vom Rand aus zusammen.",
+      "pt": "Separem as peças por cor e montem a imagem juntos, começando pelas bordas."
+    },
+    "traits": {
+      "activity": 1,
+      "output": 3,
+      "mastery": 2,
+      "social": 2.5,
+      "novelty": 1.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 2,
+      "space": "indoor"
+    },
+    "niche": false,
+    "tags": [
+      "puzzle",
+      "family",
+      "quiet",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "jigsaw-puzzles",
+      "guideUrl": "https://brog.app/search?q=Jigsaw%20Puzzles",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "100-piece puzzle",
+            "ko": "100조각 퍼즐",
+            "ja": "100ピースのパズル",
+            "zh": "100片拼图",
+            "es": "Puzle de 100 piezas",
+            "fr": "Puzzle de 100 pièces",
+            "de": "Puzzle mit 100 Teilen",
+            "pt": "Quebra-cabeça de 100 peças"
+          },
+          "priceHint": "$12"
+        }
+      ]
+    }
+  },
+  {
+    "id": "soundwalks",
+    "name": {
+      "en": "Soundwalks",
+      "ko": "소리 산책",
+      "ja": "音の散歩",
+      "zh": "聆听漫步",
+      "es": "Paseos sonoros",
+      "fr": "Balades sonores",
+      "de": "Klangspaziergänge",
+      "pt": "Caminhadas sonoras"
+    },
+    "summary": {
+      "en": "Walk a familiar route and sketch a map of the sounds you hear along the way.",
+      "ko": "익숙한 산책로에서 들리는 소리에 귀 기울여 나만의 소리 지도를 그리는 감각 산책.",
+      "ja": "いつもの道で聞こえる環境音に耳を澄ませ、音の地図を描き出すユニークな散歩体験。",
+      "zh": "走一段熟悉的路，把沿途听到的声音标在简图上。",
+      "es": "Recorre un camino conocido y dibuja un mapa de los sonidos que escuches.",
+      "fr": "Suivez un trajet familier et dessinez une carte des sons entendus en chemin.",
+      "de": "Gehe einen vertrauten Weg und zeichne eine Karte der Geräusche, die du unterwegs hörst.",
+      "pt": "Percorra um caminho conhecido e desenhe um mapa dos sons que ouvir."
+    },
+    "traits": {
+      "activity": 3,
+      "output": 2,
+      "mastery": 1.5,
+      "social": 1.5,
+      "novelty": 4.5
+    },
+    "constraints": {
+      "budgetTier": 1,
+      "timePerSession": 1,
+      "space": "outdoor"
+    },
+    "niche": true,
+    "tags": [
+      "audio",
+      "walking",
+      "mindfulness",
+      "low-cost"
+    ],
+    "brog": {
+      "tag": "soundwalks",
+      "guideUrl": "https://brog.app/search?q=Soundwalks",
+      "searchQuery": null,
+      "starterGear": [
+        {
+          "name": {
+            "en": "Pocket notebook and pencil",
+            "ko": "주머니 수첩과 연필",
+            "ja": "ポケットノートと鉛筆",
+            "zh": "袖珍本和铅笔",
+            "es": "Libreta de bolsillo y lápiz",
+            "fr": "Carnet de poche et crayon",
+            "de": "Taschennotizbuch und Bleistift",
+            "pt": "Caderno de bolso e lápis"
+          },
+          "priceHint": "$6"
         }
       ]
     }

@@ -52,8 +52,8 @@
     },
     "time": {
       "1": "< 30 min",
-      "2": "1 – 2 h",
-      "3": "Meio dia+"
+      "2": "30 min a 2 h",
+      "3": "Mais de 2 h"
     },
     "space": {
       "indoor": "Interno",

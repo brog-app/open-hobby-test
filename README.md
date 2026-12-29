@@ -16,7 +16,7 @@ Finding a hobby that actually sticks is hard. Most quizzes either give vague per
 - **5-Axis Psychometric Vector** — scores users on `activity`, `output`, `mastery`, `social`, and `novelty` (1.0–5.0 internal scale, 0–100 normalized radar scale).
 - **Soft-Filtered 3-Tier Recommendations** — weighted Euclidean distance + soft budget/time penalties yielding three distinct picks: **Best Match**, **Hidden Gem**, and **Low Barrier**.
 - **Stateless Shareable URLs** — encode/decode results right in the query string (`?v=42,85,70,30,65&b=1&t=2`) with zero login or database required.
-- **Crowdsourced Open Dataset** — 48 curated hobbies, 12 balanced questions, 10 shareable personas, and **8 built-in global languages** (`en`, `ko`, `ja`, `zh`, `es`, `fr`, `de`, `pt`) with automated CI schema validation.
+- **Crowdsourced Open Dataset** — 72 curated hobbies, 12 balanced questions, 10 shareable personas, and **8 built-in global languages** (`en`, `ko`, `ja`, `zh`, `es`, `fr`, `de`, `pt`) with automated CI schema validation.
 
 ---
 
@@ -25,7 +25,7 @@ Finding a hobby that actually sticks is hard. Most quizzes either give vague per
 ```text
 open-hobby-test/
 ├── data/
-│   ├── hobbies.json          # 48 hobbies: 5-axis traits, budget, time, space, brog.app metadata
+│   ├── hobbies.json          # 72 hobbies: 5-axis traits, budget, time, space, brog.app metadata
 │   ├── questions.json        # 12 questions (10 trait + 2 reality filters)
 │   ├── personas.json         # 10 persona archetypes & prototype vectors
 │   └── locales/              # UI translations (en, ko, ja, zh, es, fr, de, pt)
@@ -61,8 +61,10 @@ Use Node 24 for development. The compiled library supports Node 20+. Before the 
 npm ci
 npm pack
 # In the consuming app, adjust the path and version as needed
-npm install ../open-hobby-test/open-hobby-test-0.1.0.tgz
+npm install ../open-hobby-test/open-hobby-test-0.1.1.tgz
 ```
+
+For a Git dependency, select a commit containing the 0.1.1 changes or later. Run `npm install "github:brog-app/open-hobby-test#<commit-sha>"` with the actual commit ID and commit the resulting lockfile. Git and npm lifecycle scripts must be available during installation. The `prepare` script builds both module formats and their TypeScript declarations. The original 0.1.0 commit lacks this step.
 
 After publication on npm, install by package name.
 
@@ -88,7 +90,7 @@ const result = evaluateQuiz(
     q9: "d",
     q10: "b",
     q11: "tier1", // Budget tier 1 ($0-$30)
-    q12: "time2", // Time per session 2 (1-2h)
+    q12: "time2", // 30 minutes to 2 hours
   },
   { lang: "en" }
 );
@@ -117,11 +119,15 @@ const restored = evaluateFromQuery("?v=42,85,70,30,65&b=1&t=2&lang=ko");
 if (restored) {
   const hydrated = hydrateBrogRecommendations(restored.recommendations);
   const links = hydrated.bestMatch.brogLinks;
-  console.log(links.isSearch ? "Search for posts" : "View related posts", links.guideUrl);
+  if (links.showGuide) {
+    console.log(links.isSearch ? "Search for posts" : "View related posts", links.guideUrl);
+  }
 }
 ```
 
 The bundled destinations reflect tag availability at release time. For live data, fetch the public post counts for the three tags first. Pass a synchronous `hasTagPosts: tag => availability.get(tag)` callback to `hydrateBrogRecommendations` where `availability` is a `Map<string, boolean>`. True selects the tag feed, false selects search, and undefined keeps the bundled URL. Search may return no posts. The optional synchronous `contentResolver` provides extra content in `externalContent`. Only render `troubleshootingUrl`, `gearUrl` and starter gear links when provided.
+
+Use `brog.searchQuery` for a curated keyword. Omitting it uses the English hobby name. Setting it to `null` hides the search button until a live tag is available. Honor `brogLinks.showGuide` before rendering the URL.
 
 ### Import Raw JSON Datasets Directly
 
@@ -155,7 +161,9 @@ Every hobby and user profile is represented on five `1.0 – 5.0` axes (normaliz
 4. **3 Distinct Tiers:**
    - **Best Match:** Closest trait fit passing the user's budget and time constraints.
    - **Hidden Gem:** Highest novelty / niche score within the top 20% closest trait matches.
-   - **Low Barrier:** Highest-scoring hobby with `budgetTier === 1` (`$0–$30`) and `timePerSession <= 2` (`<= 2h`).
+   - **Low Barrier:** Among budget tier 1 hobbies taking up to two hours, choose the closest match within the user's time limit. If a custom dataset lacks a suitable third pick, check `passesConstraints` before displaying the fallback.
+
+Session tiers cover less than 30 minutes, 30 minutes through 2 hours, and over 2 hours. Custom hobbies need unique IDs. Supply finite trait values and finite, non-negative axis weights with at least one positive weight. Invalid inputs to the matching functions throw a `RangeError`.
 
 ---
 

@@ -799,7 +799,7 @@
           "en": "Short (< 30 min) — Quick pockets of time on weekdays",
           "ko": "짧게 자주 (30분 미만)",
           "ja": "短め（30分未満）— 平日のスキマ時間でコツコツ",
-          "zh": "短时（30分钟以内）— 利用平日碎片时间",
+          "zh": "短时（少于30分钟）— 利用平日碎片时间",
           "es": "Corto (< 30 min) — Ratos breves entre semana",
           "fr": "Court (< 30 min) — Petits créneaux en semaine",
           "de": "Kurz (< 30 Min.) — Kurze Zeitfenster unter der Woche",
@@ -810,28 +810,28 @@
       {
         "id": "time2",
         "label": {
-          "en": "Medium (1 – 2 hours) — A focused evening or weekend block",
-          "ko": "적당히 몰입 (1 ~ 2시간)",
-          "ja": "標準（1 〜 2時間）— 平日夜や週末にしっかり集中",
-          "zh": "适中（1 – 2小时）— 晚上或周末的一段专注时光",
-          "es": "Medio (1 – 2 h) — Una tarde o bloque de fin de semana",
-          "fr": "Moyen (1 – 2 h) — Une soirée ou un créneau le week-end",
-          "de": "Mittel (1 – 2 Std.) — Ein fokussierter Abend oder Wochenend-Block",
-          "pt": "Médio (1 – 2 h) — Uma noite ou bloco focado no fim de semana"
+          "en": "Medium (30 min – 2 h) — A focused evening or weekend block",
+          "ko": "적당히 몰입 (30분~2시간)",
+          "ja": "標準（30分〜2時間）— 平日夜や週末にしっかり集中",
+          "zh": "适中（30分钟至2小时）— 晚上或周末的一段专注时光",
+          "es": "Medio (30 min – 2 h) — Una tarde o bloque de fin de semana",
+          "fr": "Moyen (30 min à 2 h) — Une soirée ou un créneau le week-end",
+          "de": "Mittel (30 Min. – 2 Std.) — Ein fokussierter Abend oder Wochenend-Block",
+          "pt": "Médio (30 min a 2 h) — Uma noite ou bloco focado no fim de semana"
         },
         "value": 2
       },
       {
         "id": "time3",
         "label": {
-          "en": "Long (Half-day+) — Deep weekend immersion or day trips",
-          "ko": "여유롭게 푹 (반나절 이상)",
-          "ja": "たっぷり（半日以上）— 週末にどっぷり没頭・お出かけ",
-          "zh": "充裕（半天以上）— 周末深度沉浸或短途出游",
-          "es": "Largo (Medio día+) — Inmersión profunda o escapadas de fin de semana",
-          "fr": "Long (Demi-journée+) — Immersion profonde ou sorties le week-end",
-          "de": "Lang (Halber Tag+) — Tiefes Eintauchen oder Tagesausflüge",
-          "pt": "Longo (Meio dia+) — Imersão profunda ou passeios de fim de semana"
+          "en": "Long (Over 2 h) — Deep weekend immersion or day trips",
+          "ko": "여유롭게 푹 (2시간 초과)",
+          "ja": "たっぷり（2時間超）— 週末にどっぷり没頭・お出かけ",
+          "zh": "充裕（超过2小时）— 周末深度沉浸或短途出游",
+          "es": "Largo (Más de 2 h) — Inmersión profunda o escapadas de fin de semana",
+          "fr": "Long (Plus de 2 h) — Immersion profonde ou sorties le week-end",
+          "de": "Lang (Über 2 Std.) — Tiefes Eintauchen oder Tagesausflüge",
+          "pt": "Longo (Mais de 2 h) — Imersão profunda ou passeios de fim de semana"
         },
         "value": 3
       }

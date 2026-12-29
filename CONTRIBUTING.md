@@ -10,7 +10,8 @@ Use our [Suggest a New Hobby](https://github.com/brog-app/open-hobby-test/issues
 
 1. Use Node 24 (recommended) or Node 22.18+ on the 22.x line for the TypeScript scripts and tests. Fork and clone the repository, then run `npm ci`.
 2. Edit `data/hobbies.json`. Give each hobby a unique, stable ID. Include translations in every supported language for names, summaries and starter gear names.
-3. Use a kebab-case brog tag of up to 20 characters. If the tag has public posts, use its verified feed URL. Otherwise set `guideUrl` to `https://brog.app/search?q=` followed by `encodeURIComponent(name.en)`. Omit optional links until there is a real brog post for troubleshooting or a gear page or post for the item.
+3. Use a kebab-case brog tag of up to 20 characters. If the tag has public posts, use its verified feed URL. Otherwise set `guideUrl` to `https://brog.app/search?q=` followed by `encodeURIComponent(brog.searchQuery ?? name.en)`. Check that the results are relevant. Set `searchQuery` to a short, specific term or to `null` to hide a search without useful posts. Only add troubleshooting and gear links for published content.
+4. For `timePerSession`, use 1 for less than 30 minutes, 2 for 30 minutes through 2 hours, or 3 for more than 2 hours. Keep at least three entries with both budget and time at tier 1.
 
 ```json
 {

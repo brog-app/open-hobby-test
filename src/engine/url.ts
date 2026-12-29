@@ -9,6 +9,9 @@ import {
 import { fromNormalized100 } from "./scorer.js";
 
 function clampInt(value: number, min: number, max: number): number {
+  if (!Number.isFinite(value)) {
+    return Math.round((min + max) / 2);
+  }
   return Math.round(Math.min(max, Math.max(min, value)));
 }
 

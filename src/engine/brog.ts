@@ -9,6 +9,14 @@ import type {
 
 export const DEFAULT_BROG_BASE_URL = "https://brog.app";
 
+function readOwnText(text: LocalizedText, key: string): string | undefined {
+  if (!Object.hasOwn(text, key)) {
+    return undefined;
+  }
+  const value = text[key];
+  return typeof value === "string" && value.length > 0 ? value : undefined;
+}
+
 /**
  * Resolves a LocalizedText object for the requested locale with fallback to "en".
  */
@@ -17,19 +25,26 @@ export function getLocalizedText(
   locale: string = "en"
 ): string {
   const normalized = locale.trim().toLowerCase();
-  const exact = text[locale] ?? text[normalized];
-  if (typeof exact === "string" && exact.length > 0) {
+  const exact = readOwnText(text, locale) ?? readOwnText(text, normalized);
+  if (exact !== undefined) {
     return exact;
   }
   const baseLang = normalized.split(/[-_]/)[0];
-  if (
-    baseLang &&
-    typeof text[baseLang] === "string" &&
-    text[baseLang].length > 0
-  ) {
-    return text[baseLang];
+  if (baseLang) {
+    const baseMatch = readOwnText(text, baseLang);
+    if (baseMatch !== undefined) {
+      return baseMatch;
+    }
   }
-  return text.en;
+  return readOwnText(text, "en") ?? "";
+}
+
+function isSearchGuideUrl(url: string): boolean {
+  try {
+    return new URL(url, DEFAULT_BROG_BASE_URL).pathname === "/search";
+  } catch {
+    return url.startsWith(`${DEFAULT_BROG_BASE_URL}/search?`);
+  }
 }
 
 /**
@@ -42,12 +57,15 @@ export function buildBrogLinks(
   hasTagPosts?: boolean
 ): HydratedHobbyMatch["brogLinks"] {
   const cleanBase = baseUrl.replace(/\/+$/, "");
-  const { tag, guideUrl, troubleshootingUrl, starterGear } = hobby.brog;
+  const { tag, guideUrl, searchQuery, troubleshootingUrl, starterGear } = hobby.brog;
+  const searchTerm = searchQuery?.trim() || hobby.name.en;
   const isSearch = hasTagPosts === undefined
-    ? guideUrl.startsWith(`${DEFAULT_BROG_BASE_URL}/search?`)
+    ? isSearchGuideUrl(guideUrl)
     : !hasTagPosts;
+  // An explicit blank query resets a previously configured search URL to the English name.
+  const useStoredUrl = hasTagPosts === undefined && (!isSearch || searchQuery == null);
   const path = isSearch
-    ? `/search?q=${encodeURIComponent(hobby.name.en)}`
+    ? `/search?q=${encodeURIComponent(searchTerm)}`
     : `/tag/${encodeURIComponent(tag)}`;
   const gearUrl = starterGear?.find(item => item.url)?.url;
   const rebase = (url: string) => url.startsWith(`${DEFAULT_BROG_BASE_URL}/`)
@@ -56,8 +74,9 @@ export function buildBrogLinks(
 
   return {
     tag,
-    guideUrl: hasTagPosts === undefined ? rebase(guideUrl) : cleanBase + path,
+    guideUrl: useStoredUrl ? rebase(guideUrl) : cleanBase + path,
     isSearch,
+    showGuide: !isSearch || searchQuery !== null,
     ...(troubleshootingUrl ? { troubleshootingUrl: rebase(troubleshootingUrl) } : {}),
     ...(gearUrl ? { gearUrl: rebase(gearUrl) } : {}),
   };

@@ -17,7 +17,10 @@ const DEFAULT_CONSTRAINTS: UserConstraints = {
   timePerSession: 2,
 };
 
-function clamp(value: number, min: number, max: number): number {
+function clamp(value: number, min: number, max: number, fallback = min): number {
+  if (!Number.isFinite(value)) {
+    return fallback;
+  }
   return Math.min(max, Math.max(min, value));
 }
 
@@ -68,10 +71,10 @@ export function computeAxisBounds(
  * Maps a raw sum within [min, max] onto the 1.0 - 5.0 trait scale.
  */
 export function scaleRawToTrait(raw: number, min: number, max: number): number {
-  if (max <= min) {
+  if (max <= min || !Number.isFinite(raw)) {
     return 3.0;
   }
-  const ratio = clamp((raw - min) / (max - min), 0, 1);
+  const ratio = clamp((raw - min) / (max - min), 0, 1, 0.5);
   return round2(1 + ratio * 4);
 }
 
@@ -80,11 +83,11 @@ export function scaleRawToTrait(raw: number, min: number, max: number): number {
  */
 export function toNormalized100(traits: TraitScores): NormalizedTraitScores {
   return {
-    activity: Math.round(clamp(((traits.activity - 1) / 4) * 100, 0, 100)),
-    output: Math.round(clamp(((traits.output - 1) / 4) * 100, 0, 100)),
-    mastery: Math.round(clamp(((traits.mastery - 1) / 4) * 100, 0, 100)),
-    social: Math.round(clamp(((traits.social - 1) / 4) * 100, 0, 100)),
-    novelty: Math.round(clamp(((traits.novelty - 1) / 4) * 100, 0, 100)),
+    activity: Math.round(clamp(((traits.activity - 1) / 4) * 100, 0, 100, 50)),
+    output: Math.round(clamp(((traits.output - 1) / 4) * 100, 0, 100, 50)),
+    mastery: Math.round(clamp(((traits.mastery - 1) / 4) * 100, 0, 100, 50)),
+    social: Math.round(clamp(((traits.social - 1) / 4) * 100, 0, 100, 50)),
+    novelty: Math.round(clamp(((traits.novelty - 1) / 4) * 100, 0, 100, 50)),
   };
 }
 
@@ -95,11 +98,11 @@ export function fromNormalized100(
   normalized: NormalizedTraitScores
 ): TraitScores {
   return {
-    activity: round2(1 + (clamp(normalized.activity, 0, 100) / 100) * 4),
-    output: round2(1 + (clamp(normalized.output, 0, 100) / 100) * 4),
-    mastery: round2(1 + (clamp(normalized.mastery, 0, 100) / 100) * 4),
-    social: round2(1 + (clamp(normalized.social, 0, 100) / 100) * 4),
-    novelty: round2(1 + (clamp(normalized.novelty, 0, 100) / 100) * 4),
+    activity: round2(1 + (clamp(normalized.activity, 0, 100, 50) / 100) * 4),
+    output: round2(1 + (clamp(normalized.output, 0, 100, 50) / 100) * 4),
+    mastery: round2(1 + (clamp(normalized.mastery, 0, 100, 50) / 100) * 4),
+    social: round2(1 + (clamp(normalized.social, 0, 100, 50) / 100) * 4),
+    novelty: round2(1 + (clamp(normalized.novelty, 0, 100, 50) / 100) * 4),
   };
 }
 
@@ -158,7 +161,7 @@ export function scoreAnswers(
     }
   }
 
-  const traits: TraitScores = {
+  const scaled: TraitScores = {
     activity: scaleRawToTrait(raw.activity, bounds.activity.min, bounds.activity.max),
     output: scaleRawToTrait(raw.output, bounds.output.min, bounds.output.max),
     mastery: scaleRawToTrait(raw.mastery, bounds.mastery.min, bounds.mastery.max),
@@ -166,9 +169,14 @@ export function scoreAnswers(
     novelty: scaleRawToTrait(raw.novelty, bounds.novelty.min, bounds.novelty.max),
   };
 
+  const normalized = toNormalized100(scaled);
+  // Quantize traits onto the same integer-percent grid encoded in shareable URLs
+  // so low-level scoreAnswers + matchHobbies matches evaluateQuiz & evaluateFromQuery.
+  const traits = fromNormalized100(normalized);
+
   return {
     traits,
-    normalized: toNormalized100(traits),
+    normalized,
     raw,
     bounds,
     constraints: {

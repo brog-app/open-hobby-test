@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
 import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
 
 import {
   SUPPORTED_LOCALES,
@@ -34,15 +37,18 @@ import {
 
 const require = createRequire(import.meta.url);
 const cjsPkg = require("../dist/cjs/index.js");
+const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 describe("open-hobby-test datasets & packaging", () => {
-  it("exports matching datasets in both ESM and CJS bundles", () => {
-    assert.ok(hobbies.length >= 30, `expected >= 30 hobbies, got ${hobbies.length}`);
+  it("exports matching datasets and dual declaration files in both ESM and CJS bundles", () => {
+    assert.ok(hobbies.length >= 72, `expected >= 72 hobbies, got ${hobbies.length}`);
     assert.equal(questions.length, 12);
     assert.ok(personas.length >= 8 && personas.length <= 12);
     assert.equal(cjsPkg.hobbies.length, hobbies.length);
     assert.equal(cjsPkg.questions.length, questions.length);
     assert.equal(cjsPkg.personas.length, personas.length);
+    assert.equal(existsSync(resolve(rootDir, "dist/esm/index.d.ts")), true);
+    assert.equal(existsSync(resolve(rootDir, "dist/cjs/index.d.ts")), true);
   });
 
   it("includes the canonical disc-golf hobby from the specification", () => {
@@ -81,8 +87,8 @@ describe("open-hobby-test datasets & packaging", () => {
     assert.equal(getLocale("fr-CA").meta.language, "fr");
     assert.equal(getLocale("de-AT").meta.language, "de");
     assert.equal(getLocale("pt-BR").meta.language, "pt");
-    assert.equal(resolveSupportedLocale("it-IT"), "en");
-    assert.equal(getLocale("it-IT").meta.language, "en");
+    assert.equal(resolveSupportedLocale("und"), "en");
+    assert.equal(getLocale("und").meta.language, "en");
     for (const lang of ["constructor", "constructor-US", "__proto__", " "]) {
       assert.equal(getLocale(lang).meta.language, "en");
     }
@@ -140,6 +146,30 @@ describe("scorer engine", () => {
     assert.deepEqual(fromNormalized100(norm), sample);
   });
 
+  it("handles non-finite trait inputs safely without producing NaN", () => {
+    const dirty: TraitScores = {
+      activity: Number.NaN,
+      output: Number.POSITIVE_INFINITY,
+      mastery: Number.NEGATIVE_INFINITY,
+      social: 3,
+      novelty: 5,
+    };
+    const norm = toNormalized100(dirty);
+    assert.deepEqual(norm, {
+      activity: 50,
+      output: 50,
+      mastery: 50,
+      social: 50,
+      novelty: 100,
+    });
+    const encoded = encodeResultParams(
+      { activity: Number.NaN, output: 85, mastery: 70, social: 30, novelty: 65 },
+      { budgetTier: 1, timePerSession: 2 }
+    );
+    assert.equal(encoded, "v=50,85,70,30,65&b=1&t=2");
+    assert.ok(decodeResultParams(encoded));
+  });
+
   it("maps extreme single-axis answers toward 5.0 and extracts reality filters", () => {
     const activeAnswers: QuizAnswers = {
       q1: "a",
@@ -179,6 +209,13 @@ describe("scorer engine", () => {
 });
 
 describe("matcher engine", () => {
+  it("can recommend each bundled hobby first for its own profile", () => {
+    for (const hobby of hobbies) {
+      const { bestMatch } = matchHobbies(hobby.traits, hobby.constraints, hobbies);
+      assert.equal(bestMatch.hobby.id, hobby.id, `Indistinguishable profile for ${hobby.id}`);
+    }
+  });
+
   it("computes exact Euclidean distance and 0-100 match percentage", () => {
     const a: TraitScores = { activity: 1, output: 1, mastery: 1, social: 1, novelty: 1 };
     const b: TraitScores = { activity: 5, output: 5, mastery: 5, social: 5, novelty: 5 };
@@ -188,6 +225,94 @@ describe("matcher engine", () => {
     assert.equal(distanceToMatchScore(0, dMax), 100);
     assert.ok(Math.abs(weightedEuclideanDistance(a, b) - Math.sqrt(80)) < 1e-9);
     assert.equal(distanceToMatchScore(dMax, dMax), 0);
+  });
+
+  it("rejects negative or non-finite matcher weights and options", () => {
+    const neutral: TraitScores = { activity: 3, output: 3, mastery: 3, social: 3, novelty: 3 };
+    assert.throws(
+      () => weightedEuclideanDistance(neutral, neutral, { activity: -1 }),
+      RangeError
+    );
+    assert.throws(
+      () => maxEuclideanDistance({ novelty: Number.NaN }),
+      RangeError
+    );
+    assert.throws(
+      () => matchHobbies(neutral, { budgetTier: 2, timePerSession: 2 }, hobbies, { budgetPenaltyPerTier: -0.5 }),
+      RangeError
+    );
+    assert.throws(
+      () => matchHobbies(neutral, { budgetTier: 2, timePerSession: 2 }, hobbies, { hiddenGemTopFraction: 0 }),
+      RangeError
+    );
+  });
+
+  it("rejects unusable weights, non-finite traits and duplicate IDs before ranking", () => {
+    const traits = { activity: 3, output: 3, mastery: 3, social: 3, novelty: 3 };
+    const constraints = { budgetTier: 2, timePerSession: 2 } as const;
+    const zero = { activity: 0, output: 0, mastery: 0, social: 0, novelty: 0 };
+    const dirty = { ...traits, novelty: Number.NaN };
+    assert.throws(() => matchHobbies(traits, constraints, hobbies, { axisWeights: zero }), RangeError);
+    assert.throws(() => weightedEuclideanDistance(traits, traits, zero), RangeError);
+    assert.throws(() => maxEuclideanDistance({ activity: Number.MAX_VALUE }), RangeError);
+    assert.throws(() => distanceToMatchScore(0, 0), RangeError);
+    assert.equal(maxEuclideanDistance({ ...zero, social: 1 }), 4);
+    assert.throws(() => matchHobbies(dirty, constraints, hobbies), /novelty/);
+    assert.throws(() => evaluateFromTraits(dirty, constraints), /novelty/);
+    assert.throws(() => matchPersona(dirty, personas), /novelty/);
+    assert.throws(() => matchHobbies(traits, constraints,
+      [hobbies[0]!, hobbies[0]!, hobbies[1]!]), /unique/);
+    assert.throws(() => matchHobbies(traits, constraints,
+      [{ ...hobbies[0]!, traits: dirty }, hobbies[1]!, hobbies[2]!]), /novelty/);
+  });
+
+  it("respects a short session even when the next closest cheap hobby takes longer", () => {
+    const { recommendations } = evaluateFromQuery("v=48,50,45,56,44&b=2&t=1")!;
+    const { bestMatch, hiddenGem, lowBarrier, allMatches } = recommendations;
+    const eligible = allMatches.filter(m => m !== bestMatch && m !== hiddenGem &&
+      m.isLowBarrier && m.passesConstraints);
+    assert.ok(eligible.length > 0);
+    assert.equal(lowBarrier.distance, eligible[0]!.distance);
+    assert.equal(lowBarrier.hobby.constraints.timePerSession, 1);
+  });
+
+  it("still returns distinct picks when a custom dataset lacks short sessions", () => {
+    const longer = hobbies.filter(h => h.constraints.timePerSession === 2);
+    const { bestMatch, hiddenGem, lowBarrier } = matchHobbies(longer[0]!.traits,
+      { budgetTier: 1, timePerSession: 1 }, longer);
+    assert.equal(new Set([bestMatch, hiddenGem, lowBarrier].map(m => m.hobby.id)).size, 3);
+    assert.equal(lowBarrier.passesTime, false);
+    assert.equal(lowBarrier.isLowBarrier, true);
+  });
+
+  it("orders equal matches by raw ID across all tiers regardless of input order", () => {
+    // These pairs are distinct IDs even when a locale collator treats them as equal.
+    const ids = ["cafe\u0301", "caf\u00e9", "the\u0301", "th\u00e9"];
+    const base = hobbies.find(h => h.id === "disc-golf")!;
+    const tied = ids.map(id => ({ ...base, id }));
+    for (const list of [tied, [...tied].reverse()]) {
+      const result = matchHobbies(base.traits, base.constraints, list);
+      assert.deepEqual(result.allMatches.map(m => m.hobby.id), ids);
+      assert.equal(result.bestMatch.hobby.id, ids[0]);
+      assert.equal(result.hiddenGem.hobby.id, ids[1]);
+      assert.equal(result.lowBarrier.hobby.id, ids[2]);
+    }
+  });
+
+  it("breaks ties deterministically by id in the lowBarrier final fallback", () => {
+    const base = hobbies[0]!;
+    const sharedTraits = { activity: 3, output: 3, mastery: 3, social: 3, novelty: 3 };
+    const expensive = { budgetTier: 3 as const, timePerSession: 3 as const, space: "indoor" as const };
+    const subset = [
+      { ...base, id: "alpha-pick", traits: { activity: 1, output: 1, mastery: 1, social: 1, novelty: 1 }, constraints: expensive, niche: false },
+      { ...base, id: "beta-gem", traits: { activity: 1, output: 1, mastery: 1, social: 1, novelty: 5 }, constraints: expensive, niche: true },
+      { ...base, id: "zeta-tie", traits: sharedTraits, constraints: expensive, niche: false },
+      { ...base, id: "gamma-tie", traits: sharedTraits, constraints: expensive, niche: false },
+    ];
+    const forward = matchHobbies(subset[0]!.traits, { budgetTier: 1, timePerSession: 1 }, subset);
+    const reversed = matchHobbies(subset[0]!.traits, { budgetTier: 1, timePerSession: 1 }, [...subset].reverse());
+    assert.equal(forward.lowBarrier.hobby.id, "gamma-tie");
+    assert.equal(reversed.lowBarrier.hobby.id, "gamma-tie");
   });
 
   it("applies soft penalties for over-budget hobbies without dropping them", () => {
@@ -239,6 +364,7 @@ describe("matcher engine", () => {
       assert.equal(ids.size, 3, "3 recommendation tiers must be distinct hobbies");
       assert.equal(recs.bestMatch.passesConstraints, true);
       assert.equal(recs.lowBarrier.hobby.constraints.budgetTier, 1);
+      assert.equal(recs.lowBarrier.passesConstraints, true);
       assert.ok(recs.lowBarrier.hobby.constraints.timePerSession <= 2);
 
       // Verify Hidden Gem comes from the top 20% closest trait matches (excluding bestMatch)
@@ -256,6 +382,12 @@ describe("matcher engine", () => {
 });
 
 describe("persona engine", () => {
+  it("breaks persona ties by raw ID even for equivalent Unicode spellings", () => {
+    const base = personas[0]!;
+    const tied = ["caf\u00e9", "cafe\u0301"].map(id => ({ ...base, id }));
+    assert.equal(matchPersona(base.prototype, tied).persona.id, "cafe\u0301");
+  });
+
   it("matches every persona's exact prototype back to itself with 100% similarity", () => {
     for (const p of personas) {
       const match = matchPersona(p.prototype, personas);
@@ -328,6 +460,9 @@ describe("URL share codec & brog.app integration", () => {
     const first = evaluateQuiz(answers, { lang: "ko-KR" });
     assert.equal(first.score.answeredCount, questions.length);
     assert.deepEqual(first.score.raw, score.raw);
+    assert.deepEqual(score.traits, first.score.traits);
+    assert.deepEqual(matchPersona(score.traits, personas), first.persona);
+    assert.deepEqual(matchHobbies(score.traits, score.constraints, hobbies), first.recommendations);
     assert.equal(first.shareParams, "v=56,62,50,67,56&b=2&t=1&lang=ko");
     for (const result of [first, evaluateFromTraits(score.traits, score.constraints)]) {
       const restored = evaluateFromQuery(result.shareParams);
@@ -353,17 +488,47 @@ describe("URL share codec & brog.app integration", () => {
       const links = buildBrogLinks(hobby);
       assert.ok(links.tag.length <= 20);
       const expected = links.isSearch
-        ? "/search?q=" + encodeURIComponent(hobby.name.en)
+        ? "/search?q=" + encodeURIComponent(hobby.brog.searchQuery ?? hobby.name.en)
         : "/tag/" + links.tag;
       assert.equal(links.guideUrl, "https://brog.app" + expected);
+      assert.equal(links.showGuide, !links.isSearch || hobby.brog.searchQuery !== null);
       assert.equal(buildBrogLinks(hobby, "https://preview.example/").guideUrl,
         "https://preview.example" + expected);
       assert.equal(links.troubleshootingUrl, hobby.brog.troubleshootingUrl);
       assert.equal(links.gearUrl, hobby.brog.starterGear?.find(g => g.url)?.url);
     }
     const hobby = hobbies.find(h => h.id === "freediving-snorkeling")!;
-    assert.equal(buildBrogLinks(hobby).guideUrl, "https://brog.app/search?q=Freediving%20%26%20Snorkeling");
+    assert.equal(buildBrogLinks(hobby).showGuide, false);
+    assert.equal(buildBrogLinks(hobby, undefined, true).showGuide, true);
     assert.equal(buildBrogLinks(hobby, undefined, true).guideUrl, "https://brog.app/tag/freediving");
+  });
+
+  it("uses the configured search term for both static and live search fallbacks", () => {
+    const hobby = hobbies.find(h => h.id === "balcony-gardening")!;
+    for (const hasPosts of [undefined, false]) {
+      const links = buildBrogLinks(hobby, "https://preview.example/", hasPosts);
+      assert.equal(links.guideUrl, "https://preview.example/search?q=gardening");
+      assert.ok(links.showGuide && links.isSearch);
+    }
+    const custom = { ...hobby, brog: { ...hobby.brog, searchQuery: "plants & herbs" } };
+    assert.equal(buildBrogLinks(custom, undefined, false).guideUrl,
+      "https://brog.app/search?q=plants%20%26%20herbs");
+    assert.equal(buildBrogLinks(hobby, undefined, true).guideUrl,
+      "https://brog.app/tag/balcony-gardening");
+  });
+
+  it("uses the English name for blank static and live searches without hiding the guide", () => {
+    const hobby = hobbies.find(h => h.id === "balcony-gardening")!;
+    for (const searchQuery of ["", "  \t "]) {
+      const blank = { ...hobby, brog: { ...hobby.brog, searchQuery } };
+      for (const hasPosts of [undefined, false]) {
+        const links = buildBrogLinks(blank, "https://preview.example/", hasPosts);
+        assert.equal(links.guideUrl, "https://preview.example/search?q=Balcony%20Herb%20Gardening");
+        assert.ok(links.isSearch && links.showGuide);
+      }
+      assert.equal(buildBrogLinks(blank, undefined, true).guideUrl,
+        "https://brog.app/tag/balcony-gardening");
+    }
   });
 
   it("round-trips shareable query parameters cleanly without login", () => {
@@ -444,5 +609,20 @@ describe("URL share codec & brog.app integration", () => {
       getLocalizedText(evalResult.recommendations.bestMatch.hobby.name, "sv"),
       "Disc Golf"
     );
+    for (const protoKey of ["constructor", "toString", "__proto__", "valueOf"]) {
+      assert.equal(
+        getLocalizedText(evalResult.recommendations.bestMatch.hobby.name, protoKey),
+        "Disc Golf"
+      );
+    }
+
+    const customSearchHobby = {
+      ...evalResult.recommendations.bestMatch.hobby,
+      brog: {
+        ...evalResult.recommendations.bestMatch.hobby.brog,
+        guideUrl: "https://staging.brog.app/search?q=Disc%20Golf",
+      },
+    };
+    assert.equal(buildBrogLinks(customSearchHobby, "https://staging.brog.app").isSearch, true);
   });
 });

@@ -13,8 +13,30 @@ const DEFAULT_TIME_PENALTY = 0.35;
 const DEFAULT_HIDDEN_GEM_TOP_FRACTION = 0.2;
 const MAX_AXIS_DELTA = 4; // 5.0 - 1.0
 
+// Shared results must use the same ID order across browser and server locales.
+function compareHobbyIds(a: HobbyMatch, b: HobbyMatch): number {
+  const left = a.hobby.id;
+  const right = b.hobby.id;
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
 function round4(value: number): number {
+  if (!Number.isFinite(value)) throw new RangeError("Match distance or score overflowed.");
+  if (Math.abs(value) >= Number.MAX_SAFE_INTEGER) return value;
   return Math.round(value * 10000) / 10000;
+}
+
+function resolveAxisWeight(
+  axis: (typeof TRAIT_AXES)[number],
+  axisWeights?: Partial<TraitScores>
+): number {
+  const weight = axisWeights?.[axis] ?? 1;
+  if (!Number.isFinite(weight) || weight < 0) {
+    throw new RangeError(
+      `axisWeights.${axis} must be a non-negative finite number (received ${String(weight)}).`
+    );
+  }
+  return weight;
 }
 
 /**
@@ -27,11 +49,18 @@ export function weightedEuclideanDistance(
   axisWeights?: Partial<TraitScores>
 ): number {
   let sumSq = 0;
+  let hasPositiveWeight = false;
   for (const axis of TRAIT_AXES) {
-    const weight = axisWeights?.[axis] ?? 1;
+    const weight = resolveAxisWeight(axis, axisWeights);
+    if (weight > 0) hasPositiveWeight = true;
+    if (!Number.isFinite(userTraits[axis]) || !Number.isFinite(hobbyTraits[axis])) {
+      throw new RangeError(`Trait "${axis}" must be finite in both vectors.`);
+    }
     const diff = userTraits[axis] - hobbyTraits[axis];
     sumSq += weight * diff * diff;
   }
+  if (!hasPositiveWeight) throw new RangeError("At least one axis weight must be positive.");
+  if (!Number.isFinite(sumSq)) throw new RangeError("Weighted distance overflowed.");
   return Math.sqrt(sumSq);
 }
 
@@ -41,9 +70,11 @@ export function weightedEuclideanDistance(
 export function maxEuclideanDistance(axisWeights?: Partial<TraitScores>): number {
   let sumSq = 0;
   for (const axis of TRAIT_AXES) {
-    const weight = axisWeights?.[axis] ?? 1;
+    const weight = resolveAxisWeight(axis, axisWeights);
     sumSq += weight * MAX_AXIS_DELTA * MAX_AXIS_DELTA;
   }
+  if (sumSq === 0) throw new RangeError("At least one axis weight must be positive.");
+  if (!Number.isFinite(sumSq)) throw new RangeError("Axis weights are too large.");
   return Math.sqrt(sumSq);
 }
 
@@ -52,8 +83,8 @@ export function maxEuclideanDistance(axisWeights?: Partial<TraitScores>): number
  * max(0, 100 - (d / d_max) * 100).
  */
 export function distanceToMatchScore(distance: number, maxDistance: number): number {
-  if (maxDistance <= 0) {
-    return 100;
+  if (!Number.isFinite(distance) || !Number.isFinite(maxDistance) || maxDistance <= 0) {
+    throw new RangeError("Distances must be finite and maxDistance must be positive.");
   }
   const rawPct = 100 - (distance / maxDistance) * 100;
   return Math.round(Math.max(0, Math.min(100, rawPct)));
@@ -64,7 +95,7 @@ export function distanceToMatchScore(distance: number, maxDistance: number): num
  * and extracts the 3 distinct recommendation tiers:
  * 1. Best Match: Shortest trait distance among hobbies passing reality filters.
  * 2. Hidden Gem: Within top 20% trait matches, favoring high novelty / niche hobbies.
- * 3. Low Barrier: Best trait match with budgetTier === 1 AND timePerSession <= 2.
+ * 3. Low Barrier: Prefer affordable, short activities within the user's time limit.
  */
 export function matchHobbies(
   userTraits: TraitScores,
@@ -77,11 +108,33 @@ export function matchHobbies(
       `matchHobbies requires at least 3 hobbies to generate 3-tier recommendations (received ${hobbies.length}).`
     );
   }
+  const ids = new Set<string>();
+  for (const { id } of hobbies) {
+    if (typeof id !== "string" || !id.trim() || ids.has(id)) {
+      throw new RangeError("Hobbies must have unique, non-empty IDs.");
+    }
+    ids.add(id);
+  }
 
   const budgetPenalty = options.budgetPenaltyPerTier ?? DEFAULT_BUDGET_PENALTY;
   const timePenalty = options.timePenaltyPerTier ?? DEFAULT_TIME_PENALTY;
   const hiddenGemFraction =
     options.hiddenGemTopFraction ?? DEFAULT_HIDDEN_GEM_TOP_FRACTION;
+  if (!Number.isFinite(budgetPenalty) || budgetPenalty < 0) {
+    throw new RangeError(
+      `budgetPenaltyPerTier must be a non-negative finite number (received ${String(budgetPenalty)}).`
+    );
+  }
+  if (!Number.isFinite(timePenalty) || timePenalty < 0) {
+    throw new RangeError(
+      `timePenaltyPerTier must be a non-negative finite number (received ${String(timePenalty)}).`
+    );
+  }
+  if (!Number.isFinite(hiddenGemFraction) || hiddenGemFraction <= 0 || hiddenGemFraction > 1) {
+    throw new RangeError(
+      `hiddenGemTopFraction must be in (0, 1] (received ${String(hiddenGemFraction)}).`
+    );
+  }
   const dMax = maxEuclideanDistance(options.axisWeights);
 
   const scored: HobbyMatch[] = hobbies.map((hobby) => {
@@ -138,7 +191,7 @@ export function matchHobbies(
     if (a.distance !== b.distance) {
       return a.distance - b.distance;
     }
-    return a.hobby.id.localeCompare(b.hobby.id);
+    return compareHobbyIds(a, b);
   });
 
   // 1. Best Match: shortest trait distance among hobbies passing reality filters.
@@ -149,7 +202,7 @@ export function matchHobbies(
       if (a.distance !== b.distance) {
         return a.distance - b.distance;
       }
-      return a.hobby.id.localeCompare(b.hobby.id);
+      return compareHobbyIds(a, b);
     });
 
   const bestMatch = constrainedPool[0] ?? allMatches[0]!;
@@ -162,7 +215,7 @@ export function matchHobbies(
       if (a.distance !== b.distance) {
         return a.distance - b.distance;
       }
-      return a.hobby.id.localeCompare(b.hobby.id);
+      return compareHobbyIds(a, b);
     });
 
   const topPoolSize = Math.min(
@@ -178,11 +231,10 @@ export function matchHobbies(
     if (a.distance !== b.distance) {
       return a.distance - b.distance;
     }
-    return a.hobby.id.localeCompare(b.hobby.id);
+    return compareHobbyIds(a, b);
   })[0]!;
 
-  // 3. Low Barrier: budgetTier === 1 AND timePerSession <= 2 with highest match score
-  //    (excluding Best Match and Hidden Gem).
+  // Keep all three picks distinct. Custom datasets may lack a feasible third pick.
   const remainingAfterHidden = scored.filter(
     (item) =>
       item.hobby.id !== bestMatch.hobby.id &&
@@ -202,10 +254,11 @@ export function matchHobbies(
           a.hobby.constraints.timePerSession - b.hobby.constraints.timePerSession
         );
       }
-      return a.hobby.id.localeCompare(b.hobby.id);
+      return compareHobbyIds(a, b);
     });
 
   const lowBarrier =
+    lowBarrierPool.find((item) => item.passesConstraints) ??
     lowBarrierPool[0] ??
     [...remainingAfterHidden].sort((a, b) => {
       if (a.hobby.constraints.budgetTier !== b.hobby.constraints.budgetTier) {
@@ -218,7 +271,10 @@ export function matchHobbies(
           a.hobby.constraints.timePerSession - b.hobby.constraints.timePerSession
         );
       }
-      return a.distance - b.distance;
+      if (a.distance !== b.distance) {
+        return a.distance - b.distance;
+      }
+      return compareHobbyIds(a, b);
     })[0]!;
 
   return {

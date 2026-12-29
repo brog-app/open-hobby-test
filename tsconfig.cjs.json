@@ -5,7 +5,8 @@
     "moduleResolution": "Node",
     "rootDir": "src",
     "outDir": "dist/cjs",
-    "declaration": false,
+    "declaration": true,
+    "declarationMap": true,
     "sourceMap": true
   },
   "include": ["src/**/*.ts"]

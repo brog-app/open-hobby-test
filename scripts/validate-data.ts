@@ -148,7 +148,7 @@ if (!Array.isArray(hobbies)) {
       if (typeof space !== "string" || !VALID_SPACES.has(space)) {
         fail(`${label}.constraints.space`, `must be "indoor", "outdoor", or "both" (got ${JSON.stringify(space)})`);
       }
-      if (budgetTier === 1 && (timePerSession === 1 || timePerSession === 2)) {
+      if (budgetTier === 1 && timePerSession === 1) {
         lowBarrierCount += 1;
       }
     }
@@ -166,16 +166,21 @@ if (!Array.isArray(hobbies)) {
     if (!isRecord(item.brog)) {
       fail(`${label}.brog`, "must be an object");
     } else {
-      const { tag, guideUrl, troubleshootingUrl } = item.brog;
+      const { tag, guideUrl, searchQuery, troubleshootingUrl } = item.brog;
       if (!isNonEmptyString(tag) || !KEBAB_RE.test(tag) || tag.length > 20) {
         fail(`${label}.brog.tag`, "must be a kebab-case tag of at most 20 characters");
       }
-      const searchUrl = isRecord(item.name) && isNonEmptyString(item.name.en)
-        ? `https://brog.app/search?q=${encodeURIComponent(item.name.en)}`
+      if (searchQuery != null && (!isNonEmptyString(searchQuery) ||
+          searchQuery !== searchQuery.trim() || searchQuery.length > 120)) {
+        fail(`${label}.brog.searchQuery`, "expected null or a trimmed term of 1 to 120 characters");
+      }
+      const term = searchQuery ?? (isRecord(item.name) ? item.name.en : undefined);
+      const searchUrl = isNonEmptyString(term)
+        ? `https://brog.app/search?q=${encodeURIComponent(term)}`
         : null;
       if (!isNonEmptyString(guideUrl) ||
           (guideUrl !== `https://brog.app/tag/${tag}` && guideUrl !== searchUrl)) {
-        fail(`${label}.brog.guideUrl`, "expected the matching brog.app tag or English name search URL");
+        fail(`${label}.brog.guideUrl`, "expected the matching brog.app tag or search URL");
       }
       if (troubleshootingUrl !== undefined) {
         validateBrogUrl(troubleshootingUrl, `${label}.brog.troubleshootingUrl`, /^\/post\/[a-z0-9-]+$/);
@@ -190,6 +195,9 @@ if (!Array.isArray(hobbies)) {
               return;
             }
             validateLocalizedText(gear.name, `${label}.brog.starterGear[${gIdx}].name`);
+            if (gear.priceHint !== undefined && !isNonEmptyString(gear.priceHint)) {
+              fail(`${label}.brog.starterGear[${gIdx}].priceHint`, "must be a non-empty string when provided");
+            }
             if (gear.url !== undefined) {
               validateBrogUrl(gear.url, `${label}.brog.starterGear[${gIdx}].url`, /^\/(gear|post)\/[a-z0-9-]+$/);
             }
@@ -200,7 +208,7 @@ if (!Array.isArray(hobbies)) {
   });
 
   if (lowBarrierCount < 3) {
-    fail("hobbies.json", `need at least 3 low-barrier hobbies (budgetTier=1, timePerSession<=2); found ${lowBarrierCount}`);
+    fail("hobbies.json", `need at least 3 short, low-cost hobbies (budgetTier=1, timePerSession=1); found ${lowBarrierCount}`);
   }
 }
 
