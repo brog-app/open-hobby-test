@@ -15,11 +15,28 @@ import {
 const GITHUB_REPO_URL = "https://github.com/brog-app/open-hobby-test";
 const GITHUB_NEW_HOBBY_ISSUE = `${GITHUB_REPO_URL}/issues/new?template=new-hobby.yml`;
 const AUTO_ADVANCE_MS = 200;
+const THEME_STORAGE_KEY = "brog-theme";
+const BROG_DOTS_HTML =
+  '<span class="brog-dots" aria-hidden="true">' +
+  '<span style="background:#3b82f6"></span>' +
+  '<span style="background:#ef4444"></span>' +
+  '<span style="background:#f97316"></span>' +
+  '<span style="background:#22c55e"></span>' +
+  "</span>";
+const AXIS_DOT_COLORS = {
+  activity: "#22c55e",
+  output: "#f97316",
+  mastery: "#3b82f6",
+  social: "#ef4444",
+  novelty: "#8b5cf6",
+};
 
 const appEl = document.getElementById("app");
 const toastEl = document.getElementById("toast");
 const brandHomeEl = document.getElementById("brand-home");
+const navQuizEl = document.getElementById("nav-quiz");
 const langSelectEl = document.getElementById("lang-select");
+const themeToggleEl = document.getElementById("theme-toggle");
 const supportedLocales = getSupportedLocales();
 
 for (const loc of supportedLocales) {
@@ -146,15 +163,17 @@ function renderRadarSvg(normalized, dict, accentColor) {
   const gridPolygons = levels
     .map((lv) => {
       const pts = TRAIT_AXES.map((_, idx) => pointAt(idx, lv).join(",")).join(" ");
-      return `<polygon points="${pts}" fill="none" stroke="#dcd4c7" stroke-width="${
-        lv === 100 ? 1.4 : 1
-      }" stroke-dasharray="${lv === 100 ? "" : "3 3"}" />`;
+      return `<polygon points="${pts}" fill="none" stroke="var(${
+        lv === 100 ? "--border-strong" : "--border"
+      })" stroke-width="${lv === 100 ? 1.4 : 1}" stroke-dasharray="${
+        lv === 100 ? "" : "3 3"
+      }" />`;
     })
     .join("");
 
   const spokes = TRAIT_AXES.map((_, idx) => {
     const [x, y] = pointAt(idx, 100);
-    return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dfd8cc" stroke-width="1" />`;
+    return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
   }).join("");
 
   const dataCoords = TRAIT_AXES.map((axis, idx) => pointAt(idx, normalized[axis]));
@@ -165,7 +184,7 @@ function renderRadarSvg(normalized, dict, accentColor) {
       ([x, y]) =>
         `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(
           1
-        )}" r="4.5" fill="${accentColor}" stroke="#ffffff" stroke-width="2" />`
+        )}" r="4.5" fill="${accentColor}" stroke="var(--bg-card)" stroke-width="2" />`
     )
     .join("");
 
@@ -178,10 +197,10 @@ function renderRadarSvg(normalized, dict, accentColor) {
     return `
       <text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(
         1
-      )}" text-anchor="${anchor}" font-size="11.5" font-weight="800" fill="#181c1a">${axisLabel}</text>
+      )}" text-anchor="${anchor}" font-size="11.5" font-weight="700" fill="var(--text-primary)">${axisLabel}</text>
       <text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(
         1
-      )}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="${accentColor}">${score}</text>
+      )}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="color-mix(in srgb, ${accentColor} 80%, var(--text-primary))">${score}</text>
     `;
   }).join("");
 
@@ -203,7 +222,10 @@ function renderIntro() {
   const axesHtml = TRAIT_AXES.map(
     (axis) => `
       <div class="axis-mini">
-        <div class="axis-mini-name">${escapeHtml(dict.axes[axis].label)}</div>
+        <div class="axis-mini-name">
+          <span class="axis-mini-dot" style="background:${AXIS_DOT_COLORS[axis]}" aria-hidden="true"></span>
+          <span>${escapeHtml(dict.axes[axis].label)}</span>
+        </div>
         <div class="axis-mini-poles">
           ${escapeHtml(dict.axes[axis].low)}<br />↔ ${escapeHtml(dict.axes[axis].high)}
         </div>
@@ -213,8 +235,9 @@ function renderIntro() {
 
   appEl.innerHTML = `
     <section class="intro-card">
-      <span class="oss-badge">${escapeHtml(dict.intro.badge)}</span>
+      <span class="hero-eyebrow">${BROG_DOTS_HTML}<span>${escapeHtml(dict.intro.badge)}</span></span>
       <h1 class="intro-title">${escapeHtml(dict.intro.headline)}</h1>
+      <div class="hero-accent-bar" aria-hidden="true"></div>
       <p class="intro-sub">${escapeHtml(dict.intro.subheadline)}</p>
       <div class="meta-row">
         <span class="meta-chip">⏱ ${escapeHtml(dict.intro.metaTime)}</span>
@@ -443,7 +466,7 @@ function renderResult() {
   const { score, persona: personaMatch, recommendations, shareParams } =
     state.evaluation;
   const persona = personaMatch.persona;
-  const accent = persona.accentColor || "#1f6f58";
+  const accent = persona.accentColor || "#3b82f6";
   const shareUrl = buildShareUrl(shareParams, state.round);
 
   const axisBarsHtml = TRAIT_AXES.map((axis) => {
@@ -478,7 +501,7 @@ function renderResult() {
     <div class="result-stack">
       <section class="persona-hero">
         <div>
-          <div class="persona-eyebrow">${escapeHtml(dict.result.yourPersona)}</div>
+          <div class="persona-eyebrow">${BROG_DOTS_HTML}<span>${escapeHtml(dict.result.yourPersona)}</span></div>
           <div class="persona-title-row">
             <span class="persona-emoji" aria-hidden="true">${escapeHtml(persona.emoji)}</span>
             <h1 class="persona-title">${escapeHtml(personaTitle)}</h1>
@@ -703,14 +726,14 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
 }
 
 /**
- * Pure Canvas high-DPI share card generator (zero external dependencies):
- * supports "story" (1080x1920, 9:16) and "feed" (1080x1080, 1:1) with brog.app/quiz watermark.
+ * Pure Canvas high-DPI share card generator matching brog.app og-card visual style:
+ * dark ink surface, 4-color BROG gradient frame & wordmark, supports 9:16 Story & 1:1 Feed.
  */
 function downloadShareCard(format) {
   const dict = getLocale(state.lang);
   const { score, persona: personaMatch, recommendations } = state.evaluation;
   const persona = personaMatch.persona;
-  const accent = persona.accentColor || "#1f6f58";
+  const accent = persona.accentColor || "#3B82F6";
 
   const isStory = format === "story";
   const width = 1080;
@@ -720,54 +743,120 @@ function downloadShareCard(format) {
   canvas.height = height;
   const ctx = canvas.getContext("2d");
 
-  // Warm paper background
-  ctx.fillStyle = "#FAF7F2";
+  // Outer deep ink backdrop (aligned with brog.app buildSiteCard)
+  ctx.fillStyle = "#060A14";
   ctx.fillRect(0, 0, width, height);
 
-  // Outer card frame
-  const pad = 56;
-  drawRoundedRect(ctx, pad, pad, width - pad * 2, height - pad * 2, 40);
-  ctx.fillStyle = "#FFFFFF";
+  // Signature 4-color BROG gradient frame
+  const pad = 42;
+  const frameGrad = ctx.createLinearGradient(pad, pad, width - pad, height - pad);
+  frameGrad.addColorStop(0, "#3B82F6");
+  frameGrad.addColorStop(0.34, "#EF4444");
+  frameGrad.addColorStop(0.68, "#F97316");
+  frameGrad.addColorStop(1, "#22C55E");
+  drawRoundedRect(ctx, pad, pad, width - pad * 2, height - pad * 2, 36);
+  ctx.fillStyle = frameGrad;
   ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = "#E3DCD0";
-  ctx.stroke();
 
-  // Top accent pill
-  ctx.fillStyle = accent;
-  ctx.font = "700 28px sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText(dict.result.yourPersona.toUpperCase(), width / 2, pad + 78);
+  // Inner ink card surface
+  const innerPad = pad + 4;
+  const innerW = width - innerPad * 2;
+  const innerH = height - innerPad * 2;
+  ctx.save();
+  drawRoundedRect(ctx, innerPad, innerPad, innerW, innerH, 32);
+  ctx.clip();
+
+  const bgGrad = ctx.createLinearGradient(innerPad, innerPad, width - innerPad, height - innerPad);
+  bgGrad.addColorStop(0, "#0A1020");
+  bgGrad.addColorStop(0.55, "#101B31");
+  bgGrad.addColorStop(1, "#0A1424");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(innerPad, innerPad, innerW, innerH);
+
+  // Ambient dual brand glows matching brog.app OG cards
+  const blueGlow = ctx.createRadialGradient(
+    width - innerPad - 40,
+    innerPad + 40,
+    20,
+    width - innerPad - 40,
+    innerPad + 40,
+    460
+  );
+  blueGlow.addColorStop(0, "rgba(96, 165, 250, 0.24)");
+  blueGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = blueGlow;
+  ctx.fillRect(innerPad, innerPad, innerW, innerH);
+
+  const orangeGlow = ctx.createRadialGradient(
+    innerPad + 80,
+    height - innerPad - 60,
+    20,
+    innerPad + 80,
+    height - innerPad - 60,
+    440
+  );
+  orangeGlow.addColorStop(0, "rgba(251, 146, 60, 0.18)");
+  orangeGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = orangeGlow;
+  ctx.fillRect(innerPad, innerPad, innerW, innerH);
+
+  // Header row: 4-color BROG wordmark (left) + Persona kicker (right)
+  const headerY = innerPad + (isStory ? 76 : 64);
+  const brogBrand = [
+    { ch: "B", color: "#60A5FA" },
+    { ch: "R", color: "#F87171" },
+    { ch: "O", color: "#FB923C" },
+    { ch: "G", color: "#4ADE80" },
+  ];
+  ctx.textAlign = "left";
+  ctx.font = `900 ${isStory ? 40 : 34}px Outfit, Inter, sans-serif`;
+  let markX = innerPad + 46;
+  for (const part of brogBrand) {
+    ctx.fillStyle = part.color;
+    ctx.fillText(part.ch, markX, headerY);
+    markX += ctx.measureText(part.ch).width + 2;
+  }
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#8394AC";
+  ctx.font = `700 ${isStory ? 22 : 18}px Inter, sans-serif`;
+  ctx.fillText(
+    dict.result.yourPersona.toUpperCase(),
+    width - innerPad - 46,
+    headerY - 4,
+    innerW * 0.62
+  );
 
   // Persona Emoji & Title
+  ctx.textAlign = "center";
   const titleText = `${persona.emoji}  ${getLocalizedText(persona.title, state.lang)}`;
-  ctx.fillStyle = "#181C1A";
-  ctx.font = `800 ${isStory ? 54 : 44}px sans-serif`;
-  const titleLines = wrapCanvasLines(ctx, titleText, width - pad * 2 - 80);
-  let cursorY = pad + (isStory ? 160 : 140);
+  ctx.fillStyle = "#F8FAFC";
+  ctx.font = `800 ${isStory ? 54 : 42}px Inter, sans-serif`;
+  const titleLines = wrapCanvasLines(ctx, titleText, innerW - 92);
+  let cursorY = headerY + (isStory ? 104 : 74);
   for (const line of titleLines) {
     ctx.fillText(line, width / 2, cursorY);
-    cursorY += isStory ? 68 : 56;
+    cursorY += isStory ? 66 : 52;
   }
 
   // Tagline
-  ctx.fillStyle = "#555F59";
-  ctx.font = `600 ${isStory ? 30 : 25}px sans-serif`;
+  ctx.fillStyle = "#C7D2E1";
+  ctx.font = `500 ${isStory ? 29 : 23}px Inter, sans-serif`;
   const tagLines = wrapCanvasLines(
     ctx,
     getLocalizedText(persona.tagline, state.lang),
-    width - pad * 2 - 120
+    innerW - 116
   );
-  cursorY += 8;
+  cursorY += 6;
   for (const line of tagLines.slice(0, 2)) {
     ctx.fillText(line, width / 2, cursorY);
-    cursorY += isStory ? 42 : 34;
+    cursorY += isStory ? 40 : 32;
   }
 
   // Radar chart in center (Story) or left (Feed)
-  const radarCx = isStory ? width / 2 : 302;
-  const radarCy = isStory ? cursorY + 260 : cursorY + 255;
-  const radarR = isStory ? 205 : 128;
+  const radarCx = isStory ? width / 2 : 300;
+  const radarCy = isStory ? cursorY + 255 : cursorY + 245;
+  const radarR = isStory ? 200 : 124;
 
   const angleFor = (idx) => -Math.PI / 2 + (idx * 2 * Math.PI) / TRAIT_AXES.length;
 
@@ -782,8 +871,8 @@ function downloadShareCard(format) {
       else ctx.lineTo(x, y);
     });
     ctx.closePath();
-    ctx.strokeStyle = lv === 100 ? "#CFC5B4" : "#E5DFD3";
-    ctx.lineWidth = lv === 100 ? 3 : 2;
+    ctx.strokeStyle = lv === 100 ? "rgba(255, 255, 255, 0.24)" : "rgba(255, 255, 255, 0.11)";
+    ctx.lineWidth = lv === 100 ? 2.5 : 1.5;
     ctx.stroke();
   }
 
@@ -798,10 +887,10 @@ function downloadShareCard(format) {
     else ctx.lineTo(x, y);
   });
   ctx.closePath();
-  ctx.fillStyle = `${accent}38`;
+  ctx.fillStyle = `${accent}3D`;
   ctx.fill();
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 6;
+  ctx.lineWidth = 5.5;
   ctx.stroke();
 
   // Radar vertex labels (aligned by side so labels never clip borders or boxes)
@@ -827,62 +916,69 @@ function downloadShareCard(format) {
       ctx.textAlign = "right";
       lx = vx - labelGap;
       ly = vy + (dy > 0.5 ? (isStory ? 24 : 18) : -4);
-      maxLabelW = Math.max(72, lx - (pad + 16));
+      maxLabelW = Math.max(72, lx - (innerPad + 20));
     } else {
       ctx.textAlign = "left";
       lx = vx + labelGap;
       ly = vy + (dy > 0.5 ? (isStory ? 24 : 18) : -4);
-      const rightBoundary = isStory ? width - pad - 16 : 546;
+      const rightBoundary = isStory ? width - innerPad - 20 : 542;
       maxLabelW = Math.max(72, rightBoundary - lx);
     }
 
-    ctx.fillStyle = "#181C1A";
-    ctx.font = `700 ${labelFontSize}px sans-serif`;
+    ctx.fillStyle = "#F8FAFC";
+    ctx.font = `700 ${labelFontSize}px Inter, sans-serif`;
     ctx.fillText(dict.axes[axis].label, lx, ly, maxLabelW);
 
     ctx.fillStyle = accent;
-    ctx.font = `800 ${scoreFontSize}px sans-serif`;
+    ctx.font = `800 ${scoreFontSize}px Inter, sans-serif`;
     ctx.fillText(String(score.normalized[axis]), lx, ly + (isStory ? 28 : 23), maxLabelW);
   });
 
-  // Top 3 recommendations list
+  // Top 3 recommendations list (Brog Blue / Orange / Green tier accents)
   const tiers = [
-    { key: "bestMatch", match: recommendations.bestMatch, color: "#1F6F58" },
-    { key: "hiddenGem", match: recommendations.hiddenGem, color: "#6D4C91" },
-    { key: "lowBarrier", match: recommendations.lowBarrier, color: "#C85A32" },
+    { key: "bestMatch", match: recommendations.bestMatch, color: "#60A5FA" },
+    { key: "hiddenGem", match: recommendations.hiddenGem, color: "#FB923C" },
+    { key: "lowBarrier", match: recommendations.lowBarrier, color: "#4ADE80" },
   ];
 
-  const boxX = isStory ? pad + 56 : 560;
-  const boxW = isStory ? width - (pad + 56) * 2 : width - 560 - pad - 44;
-  let boxY = isStory ? radarCy + radarR + 130 : cursorY + 75;
+  const boxX = isStory ? innerPad + 46 : 556;
+  const boxW = isStory ? innerW - 92 : width - 556 - innerPad - 40;
+  let boxY = isStory ? radarCy + radarR + 124 : cursorY + 62;
   const boxH = isStory ? 148 : 118;
-  const gap = isStory ? 24 : 18;
+  const gap = isStory ? 22 : 16;
 
   for (const item of tiers) {
-    drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 24);
-    ctx.fillStyle = "#FAF7F2";
+    ctx.save();
+    drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 20);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.055)";
     ctx.fill();
-    ctx.strokeStyle = "#E3DCD0";
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
     ctx.lineWidth = 2;
     ctx.stroke();
 
+    // Signature Brog left color bar clipped to card radius
+    ctx.clip();
+    ctx.fillStyle = item.color;
+    ctx.fillRect(boxX, boxY, 7, boxH);
+    ctx.restore();
+
     const scoreText = `${item.match.matchScore}%`;
-    ctx.font = `800 ${isStory ? 32 : 26}px sans-serif`;
+    ctx.font = `800 ${isStory ? 32 : 26}px Inter, sans-serif`;
     const scoreWidth = ctx.measureText(scoreText).width;
-    const maxNameWidth = Math.max(120, boxW - 56 - scoreWidth - 20);
+    const maxNameWidth = Math.max(120, boxW - 60 - scoreWidth - 20);
 
     ctx.textAlign = "left";
     ctx.fillStyle = item.color;
-    ctx.font = `800 ${isStory ? 24 : 20}px sans-serif`;
+    ctx.font = `800 ${isStory ? 22 : 18}px Inter, sans-serif`;
     ctx.fillText(
       dict.tiers[item.key].badge.toUpperCase(),
-      boxX + 28,
+      boxX + 30,
       boxY + (isStory ? 46 : 38),
-      boxW - 56
+      boxW - 60
     );
 
-    ctx.fillStyle = "#181C1A";
-    ctx.font = `800 ${isStory ? 36 : 26}px sans-serif`;
+    ctx.fillStyle = "#F8FAFC";
+    ctx.font = `800 ${isStory ? 35 : 25}px Inter, sans-serif`;
     const fittedName = truncateCanvasText(
       ctx,
       getLocalizedText(item.match.hobby.name, state.lang),
@@ -890,14 +986,14 @@ function downloadShareCard(format) {
     );
     ctx.fillText(
       fittedName,
-      boxX + 28,
+      boxX + 30,
       boxY + (isStory ? 104 : 84),
       maxNameWidth
     );
 
     ctx.textAlign = "right";
-    ctx.fillStyle = "#181C1A";
-    ctx.font = `800 ${isStory ? 32 : 26}px sans-serif`;
+    ctx.fillStyle = "#F8FAFC";
+    ctx.font = `800 ${isStory ? 32 : 26}px Inter, sans-serif`;
     ctx.fillText(
       scoreText,
       boxX + boxW - 28,
@@ -907,11 +1003,21 @@ function downloadShareCard(format) {
     boxY += boxH + gap;
   }
 
-  // Watermark footer
+  // Footer divider & watermark matching brog.app OG cards
+  const footerLineY = height - innerPad - 82;
+  ctx.beginPath();
+  ctx.moveTo(innerPad + 46, footerLineY);
+  ctx.lineTo(width - innerPad - 46, footerLineY);
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
   ctx.textAlign = "center";
-  ctx.fillStyle = "#555F59";
-  ctx.font = "700 26px sans-serif";
-  ctx.fillText(dict.result.watermark, width / 2, height - pad - 42);
+  ctx.fillStyle = "#C7D2E1";
+  ctx.font = `700 ${isStory ? 25 : 22}px Outfit, Inter, sans-serif`;
+  ctx.fillText(dict.result.watermark, width / 2, height - innerPad - 36);
+
+  ctx.restore();
 
   const link = document.createElement("a");
   link.download = `hobby-persona-${persona.id}-${format}.png`;
@@ -956,7 +1062,7 @@ langSelectEl.addEventListener("change", () => {
   render();
 });
 
-brandHomeEl.addEventListener("click", (e) => {
+function goHome(e) {
   e.preventDefault();
   clearAdvanceTimer();
   state.screen = "intro";
@@ -967,7 +1073,25 @@ brandHomeEl.addEventListener("click", (e) => {
   state.round = 0;
   window.history.replaceState({}, "", `/quiz?lang=${state.lang}`);
   render();
-});
+}
+
+brandHomeEl.addEventListener("click", goHome);
+if (navQuizEl) {
+  navQuizEl.addEventListener("click", goHome);
+}
+
+// Theme toggle synced with brog.app's "brog-theme" storage key
+if (themeToggleEl) {
+  themeToggleEl.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    document.documentElement.style.colorScheme = next;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {}
+  });
+}
 
 // Keyboard shortcuts during quiz
 window.addEventListener("keydown", (e) => {

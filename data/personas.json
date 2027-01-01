@@ -2,7 +2,7 @@
   {
     "id": "indoor-artisan",
     "emoji": "🛠️",
-    "accentColor": "#C26D3A",
+    "accentColor": "#EA580C",
     "title": {
       "en": "Detail-Obsessed Indoor Artisan",
       "ko": "디테일에 진심인 방구석 장인",
@@ -44,7 +44,7 @@
   {
     "id": "outdoor-trailblazer",
     "emoji": "🧭",
-    "accentColor": "#2A7B5F",
+    "accentColor": "#059669",
     "title": {
       "en": "Trailblazing Outdoor Explorer",
       "ko": "새로운 길을 여는 아웃도어 탐험가",
@@ -86,7 +86,7 @@
   {
     "id": "zen-minimalist",
     "emoji": "🍵",
-    "accentColor": "#5C7A6B",
+    "accentColor": "#0D9488",
     "title": {
       "en": "Zen Ritual Minimalist",
       "ko": "고요한 루틴의 힐링 미니멀리스트",
@@ -128,7 +128,7 @@
   {
     "id": "social-spark",
     "emoji": "✨",
-    "accentColor": "#D96B43",
+    "accentColor": "#DC2626",
     "title": {
       "en": "Social Spark Connector",
       "ko": "사람과 에너지로 채우는 소셜 커넥터",
@@ -170,7 +170,7 @@
   {
     "id": "gearhead-diver",
     "emoji": "🔬",
-    "accentColor": "#3B5998",
+    "accentColor": "#2563EB",
     "title": {
       "en": "Gearhead Deep Diver",
       "ko": "장비와 이론을 파고드는 딥다이버",
@@ -212,7 +212,7 @@
   {
     "id": "curious-experimenter",
     "emoji": "🧪",
-    "accentColor": "#7B4BB7",
+    "accentColor": "#7C3AED",
     "title": {
       "en": "Spontaneous Experimenter",
       "ko": "새로움에 뛰어드는 즉흥 실험가",
@@ -254,7 +254,7 @@
   {
     "id": "cozy-creator",
     "emoji": "🎨",
-    "accentColor": "#B85D78",
+    "accentColor": "#DB2777",
     "title": {
       "en": "Cozy Everyday Creator",
       "ko": "일상을 작품으로 남기는 감성 창작자",
@@ -296,7 +296,7 @@
   {
     "id": "field-strategist",
     "emoji": "⚡",
-    "accentColor": "#1F6F8B",
+    "accentColor": "#0284C7",
     "title": {
       "en": "Active Field Strategist",
       "ko": "땀 흘리며 호흡 맞추는 필드 전략가",
@@ -338,7 +338,7 @@
   {
     "id": "community-maker",
     "emoji": "🏡",
-    "accentColor": "#C47F2A",
+    "accentColor": "#D97706",
     "title": {
       "en": "Warm Community Maker",
       "ko": "취향을 함께 빚는 소모임 메이커",
@@ -380,7 +380,7 @@
   {
     "id": "solo-mover",
     "emoji": "🏃",
-    "accentColor": "#2E6F40",
+    "accentColor": "#16A34A",
     "title": {
       "en": "Kinetic Solo Mover",
       "ko": "나만의 리듬으로 달리는 액티브 러너",
