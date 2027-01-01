@@ -39,7 +39,7 @@
           "de": "Zuhause mit den Händen etwas basteln, bauen oder reparieren",
           "pt": "Fazer, criar ou consertar algo com as mãos em casa"
         },
-        "weights": { "activity": -2, "output": 2 }
+        "weights": { "activity": -1, "output": 2 }
       },
       {
         "id": "c",
@@ -67,7 +67,7 @@
           "de": "Ein warmes Getränk machen und ganz ruhig für mich abschalten",
           "pt": "Preparar uma bebida quente e relaxar em silêncio sozinho"
         },
-        "weights": { "activity": -1, "social": -2 }
+        "weights": { "activity": -2, "social": -2 }
       }
     ]
   },
@@ -183,7 +183,7 @@
           "de": "Mich körperlich belebt und angenehm ausgepowert zu fühlen",
           "pt": "Sentir o corpo energizado e aquele cansaço bom de se exercitar"
         },
-        "weights": { "activity": 2, "output": -2 }
+        "weights": { "activity": 2, "output": -1 }
       },
       {
         "id": "c",
@@ -413,7 +413,7 @@
           "de": "„Klingt super, wenn wir dabei etwas Selbstgemachtes mitnehmen können“",
           "pt": "\"Ótimo se a gente realmente fizer algo para levar pra casa!\""
         },
-        "weights": { "output": 1, "activity": -1 }
+        "weights": { "output": 1, "social": 1 }
       },
       {
         "id": "d",
@@ -529,7 +529,7 @@
           "de": "Befriedigende Zeitraffer vom Basteln, Kochen oder Zeichnen",
           "pt": "Timelapses satisfatórios de artesanato, culinária ou desenho do zero"
         },
-        "weights": { "output": 2, "activity": -2 }
+        "weights": { "output": 2, "activity": -1 }
       },
       {
         "id": "b",
@@ -557,7 +557,7 @@
           "de": "Tiefgehende Technik-Analysen, Gear-Vergleiche und Strategie-Guides",
           "pt": "Análises técnicas profundas, comparativos de gear e guias estratégicos"
         },
-        "weights": { "mastery": 2, "social": -1 }
+        "weights": { "mastery": 2, "social": -1, "activity": -1 }
       },
       {
         "id": "d",
@@ -715,7 +715,7 @@
           "de": "Ein sanftes, stressfreies Ritual, das meinen Kopf verlässlich beruhigt",
           "pt": "Um ritual leve e sem estresse que acalma minha mente com constância"
         },
-        "weights": { "mastery": -2, "novelty": -2 }
+        "weights": { "mastery": -2, "novelty": -1 }
       }
     ]
   },

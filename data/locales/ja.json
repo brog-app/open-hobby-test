@@ -61,6 +61,19 @@
       "both": "屋内・屋外どちらも"
     }
   },
+  "categories": {
+    "crafts-making": "クラフト・ものづくり",
+    "arts-visual": "アート・写真・映像",
+    "outdoor-nature": "アウトドア・自然",
+    "sports-fitness": "スポーツ・フィットネス",
+    "music-performance": "音楽・パフォーマンス",
+    "food-drink": "食・ドリンク",
+    "writing-media": "執筆・メディア",
+    "games-puzzles": "ゲーム・パズル",
+    "tech-diy": "テック・デジタルDIY",
+    "wellness-mindful": "ウェルネス・マインドフル",
+    "culture-community": "カルチャー・交流"
+  },
   "tiers": {
     "bestMatch": {
       "badge": "ベストマッチ",
@@ -80,10 +93,15 @@
     "traitProfile": "5軸趣味タイププロフィール",
     "recommendationsTitle": "あなたへのおすすめ3選",
     "matchRate": "マッチ度 {score}%",
+    "overConstraintsHint": "予算や時間の条件を上回りますが、相性が非常に高い候補です",
     "btnGuide": "関連記事を見る",
     "btnSearch": "記事を検索",
     "btnTroubleshooting": "初心者のよくある失敗",
     "gearTitle": "おすすめ入門アイテム",
+    "showOthers": "他の候補を見る",
+    "resetExclusions": "最初に戻す",
+    "allSeenToast": "上位候補をすべて表示したため最初に戻します！",
+    "invalidLinkToast": "無効な結果リンクです。新しく診断を始めましょう。",
     "shareStory": "9:16 ストーリー画像を保存",
     "shareFeed": "1:1 フィード画像を保存",
     "copyLink": "結果リンクをコピー",

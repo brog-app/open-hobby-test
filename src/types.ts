@@ -31,6 +31,22 @@ export type BudgetTier = 1 | 2 | 3;
 export type TimePerSession = 1 | 2 | 3;
 export type HobbySpace = "indoor" | "outdoor" | "both";
 
+export const HOBBY_CATEGORIES = [
+  "crafts-making",
+  "arts-visual",
+  "outdoor-nature",
+  "sports-fitness",
+  "music-performance",
+  "food-drink",
+  "writing-media",
+  "games-puzzles",
+  "tech-diy",
+  "wellness-mindful",
+  "culture-community",
+] as const;
+
+export type HobbyCategory = (typeof HOBBY_CATEGORIES)[number];
+
 export interface LocalizedText {
   en: string;
   ko?: string;
@@ -69,6 +85,7 @@ export interface BrogIntegration {
 
 export interface Hobby {
   id: string;
+  category?: HobbyCategory;
   name: LocalizedText;
   summary: LocalizedText;
   traits: TraitScores;
@@ -149,6 +166,7 @@ export interface LocaleDictionary {
     time: Record<"1" | "2" | "3", string>;
     space: Record<HobbySpace, string>;
   };
+  categories: Record<HobbyCategory, string>;
   tiers: {
     bestMatch: { badge: string; subtitle: string };
     hiddenGem: { badge: string; subtitle: string };
@@ -159,10 +177,15 @@ export interface LocaleDictionary {
     traitProfile: string;
     recommendationsTitle: string;
     matchRate: string;
+    overConstraintsHint: string;
     btnGuide: string;
     btnSearch: string;
     btnTroubleshooting: string;
     gearTitle: string;
+    showOthers: string;
+    resetExclusions: string;
+    allSeenToast: string;
+    invalidLinkToast: string;
     shareStory: string;
     shareFeed: string;
     copyLink: string;
@@ -215,6 +238,19 @@ export interface MatchOptions {
   timePenaltyPerTier?: number;
   /** Top fraction of closest hobbies eligible for Hidden Gem selection (default: 0.2). */
   hiddenGemTopFraction?: number;
+  /**
+   * When true (default), Hidden Gem prefers constraint-passing hobbies within
+   * the top trait pool before falling back to unconstrained picks.
+   */
+  constrainHiddenGem?: boolean;
+  /** Optional hobby IDs to exclude before ranking (e.g. already tried hobbies). */
+  excludeHobbyIds?: readonly string[];
+  /** Optional space preference ("indoor" | "outdoor" | "both") applied as a soft penalty. */
+  preferredSpace?: HobbySpace;
+  /** Soft distance penalty when a hobby's space mismatches preferredSpace (default: 0.45). */
+  spacePenalty?: number;
+  /** Optional category allow-list restricting which hobbies are eligible. */
+  categories?: readonly HobbyCategory[];
 }
 
 export interface HobbyMatch {

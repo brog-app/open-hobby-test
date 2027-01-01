@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
+  HOBBY_CATEGORIES,
   SUPPORTED_LOCALES,
   TRAIT_AXES,
   buildBrogLinks,
@@ -17,6 +18,8 @@ import {
   evaluateFromTraits,
   evaluateQuiz,
   fromNormalized100,
+  getCategoryCounts,
+  getHobbiesByCategory,
   getLocale,
   getLocalizedText,
   getSupportedLocales,
@@ -41,7 +44,7 @@ const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 describe("open-hobby-test datasets & packaging", () => {
   it("exports matching datasets and dual declaration files in both ESM and CJS bundles", () => {
-    assert.ok(hobbies.length >= 72, `expected >= 72 hobbies, got ${hobbies.length}`);
+    assert.ok(hobbies.length >= 96, `expected >= 96 hobbies, got ${hobbies.length}`);
     assert.equal(questions.length, 12);
     assert.ok(personas.length >= 8 && personas.length <= 12);
     assert.equal(cjsPkg.hobbies.length, hobbies.length);
@@ -49,6 +52,21 @@ describe("open-hobby-test datasets & packaging", () => {
     assert.equal(cjsPkg.personas.length, personas.length);
     assert.equal(existsSync(resolve(rootDir, "dist/esm/index.d.ts")), true);
     assert.equal(existsSync(resolve(rootDir, "dist/cjs/index.d.ts")), true);
+  });
+
+  it("assigns every hobby to a canonical category with balanced coverage and 8-locale labels", () => {
+    const counts = getCategoryCounts();
+    let total = 0;
+    for (const cat of HOBBY_CATEGORIES) {
+      const list = getHobbiesByCategory(cat);
+      assert.equal(list.length, counts[cat]);
+      assert.ok(list.length >= 5, `category "${cat}" should have >= 5 hobbies (got ${list.length})`);
+      total += list.length;
+      for (const lang of SUPPORTED_LOCALES) {
+        assert.ok(getLocale(lang).categories[cat], `locale "${lang}" missing category "${cat}"`);
+      }
+    }
+    assert.equal(total, hobbies.length);
   });
 
   it("includes the canonical disc-golf hobby from the specification", () => {
@@ -266,6 +284,108 @@ describe("matcher engine", () => {
       [{ ...hobbies[0]!, traits: dirty }, hobbies[1]!, hobbies[2]!]), /novelty/);
   });
 
+  it("rejects out-of-range constraint tiers across matcher, evaluator, and URL encoder", () => {
+    const traits = { activity: 3, output: 3, mastery: 3, social: 3, novelty: 3 };
+    const norm = { activity: 50, output: 50, mastery: 50, social: 50, novelty: 50 };
+    const badBudget = { budgetTier: 9 as unknown as 1, timePerSession: 2 as const };
+    const badTime = { budgetTier: 1 as const, timePerSession: 0 as unknown as 1 };
+    assert.throws(() => matchHobbies(traits, badBudget, hobbies), RangeError);
+    assert.throws(() => matchHobbies(traits, badTime, hobbies), RangeError);
+    assert.throws(() => evaluateFromTraits(traits, badBudget), RangeError);
+    assert.throws(() => evaluateFromTraits(traits, badTime), RangeError);
+    assert.throws(() => encodeResultParams(norm, badBudget), RangeError);
+    assert.throws(() => encodeResultParams(norm, badTime), RangeError);
+    const badHobby = { ...hobbies[0]!, constraints: { ...hobbies[0]!.constraints, budgetTier: 4 as unknown as 1 } };
+    assert.throws(() => matchHobbies(traits, { budgetTier: 2, timePerSession: 2 }, [badHobby, hobbies[1]!, hobbies[2]!]), RangeError);
+  });
+
+  it("prefers constraint-passing Hidden Gems by default and differs from legacy unconstrained mode", () => {
+    const query = "v=88,25,63,63,75&b=1&t=1";
+    const constrained = evaluateFromQuery(query)!;
+    const legacy = evaluateFromQuery(query, { constrainHiddenGem: false })!;
+
+    assert.equal(constrained.recommendations.hiddenGem.passesConstraints, true);
+    assert.equal(legacy.recommendations.hiddenGem.passesConstraints, false);
+    assert.notEqual(
+      constrained.recommendations.hiddenGem.hobby.id,
+      legacy.recommendations.hiddenGem.hobby.id
+    );
+    assert.equal(
+      new Set([
+        legacy.recommendations.bestMatch.hobby.id,
+        legacy.recommendations.hiddenGem.hobby.id,
+        legacy.recommendations.lowBarrier.hobby.id,
+      ]).size,
+      3
+    );
+  });
+
+  it("supports excludeHobbyIds, preferredSpace across bestMatch & lowBarrier, and categories top-20% invariant", () => {
+    const profile: TraitScores = { activity: 4.0, output: 4.0, mastery: 3.0, social: 2.5, novelty: 3.5 };
+    const constraints = { budgetTier: 2 as const, timePerSession: 2 as const };
+    const first = matchHobbies(profile, constraints, hobbies);
+    const second = matchHobbies(profile, constraints, hobbies, {
+      excludeHobbyIds: [first.bestMatch.hobby.id, first.hiddenGem.hobby.id, first.lowBarrier.hobby.id],
+    });
+    assert.notEqual(second.bestMatch.hobby.id, first.bestMatch.hobby.id);
+    assert.notEqual(second.hiddenGem.hobby.id, first.hiddenGem.hobby.id);
+    assert.throws(
+      () => matchHobbies(profile, constraints, hobbies.slice(0, 2)),
+      RangeError
+    );
+    assert.throws(
+      () => matchHobbies(profile, constraints, hobbies, { excludeHobbyIds: hobbies.slice(0, hobbies.length - 2).map((h) => h.id) }),
+      RangeError
+    );
+
+    const neutral: TraitScores = { activity: 3.0, output: 3.0, mastery: 3.0, social: 3.0, novelty: 3.0 };
+    const indoorBiased = matchHobbies(neutral, constraints, hobbies, {
+      preferredSpace: "indoor",
+      spacePenalty: 2,
+    });
+    assert.notEqual(indoorBiased.bestMatch.hobby.constraints.space, "outdoor");
+    assert.notEqual(indoorBiased.lowBarrier.hobby.constraints.space, "outdoor");
+
+    // Ensure no double-rounding drift between bestMatch and allMatches[0] when all hobbies pass constraints.
+    const boundarySpace = evaluateFromQuery("v=100,23,50,59,91&b=3&t=3", {
+      preferredSpace: "indoor",
+      spacePenalty: 0.74844,
+    })!;
+    assert.equal(
+      boundarySpace.recommendations.bestMatch.hobby.id,
+      boundarySpace.recommendations.allMatches[0]!.hobby.id
+    );
+    assert.equal(boundarySpace.recommendations.bestMatch.hobby.id, "bouldering");
+    assert.throws(
+      () => matchHobbies(profile, constraints, hobbies, { preferredSpace: "space" as unknown as "indoor" }),
+      RangeError
+    );
+    assert.throws(
+      () => matchHobbies(profile, constraints, hobbies, { spacePenalty: -1 }),
+      RangeError
+    );
+
+    const gamesOnly = matchHobbies(neutral, { budgetTier: 3, timePerSession: 3 }, hobbies, {
+      categories: ["games-puzzles"],
+    });
+    for (const pick of [gamesOnly.bestMatch, gamesOnly.hiddenGem, gamesOnly.lowBarrier]) {
+      assert.equal(pick.hobby.category, "games-puzzles");
+    }
+    const remainingGames = [...gamesOnly.allMatches]
+      .filter((m) => m.hobby.id !== gamesOnly.bestMatch.hobby.id)
+      .sort((a, b) => a.distance - b.distance);
+    const top20GamesCount = Math.max(1, Math.ceil(gamesOnly.allMatches.length * 0.2));
+    assert.ok(
+      remainingGames.slice(0, top20GamesCount).some((m) => m.hobby.id === gamesOnly.hiddenGem.hobby.id),
+      "small-category hiddenGem must stay within top 20% closest trait matches"
+    );
+
+    assert.throws(
+      () => matchHobbies(profile, constraints, hobbies, { categories: ["unknown-cat" as unknown as "tech-diy"] }),
+      RangeError
+    );
+  });
+
   it("respects a short session even when the next closest cheap hobby takes longer", () => {
     const { recommendations } = evaluateFromQuery("v=48,50,45,56,44&b=2&t=1")!;
     const { bestMatch, hiddenGem, lowBarrier, allMatches } = recommendations;
@@ -371,7 +491,7 @@ describe("matcher engine", () => {
       const remainingByDist = [...recs.allMatches]
         .filter((m) => m.hobby.id !== recs.bestMatch.hobby.id)
         .sort((a, b) => a.distance - b.distance);
-      const top20Size = Math.max(4, Math.ceil(hobbies.length * 0.2));
+      const top20Size = Math.max(1, Math.ceil(hobbies.length * 0.2));
       const top20Ids = new Set(remainingByDist.slice(0, top20Size).map((m) => m.hobby.id));
       assert.ok(
         top20Ids.has(recs.hiddenGem.hobby.id),
@@ -463,7 +583,7 @@ describe("URL share codec & brog.app integration", () => {
     assert.deepEqual(score.traits, first.score.traits);
     assert.deepEqual(matchPersona(score.traits, personas), first.persona);
     assert.deepEqual(matchHobbies(score.traits, score.constraints, hobbies), first.recommendations);
-    assert.equal(first.shareParams, "v=56,62,50,67,56&b=2&t=1&lang=ko");
+    assert.equal(first.shareParams, "v=57,62,50,67,59&b=2&t=1&lang=ko");
     for (const result of [first, evaluateFromTraits(score.traits, score.constraints)]) {
       const restored = evaluateFromQuery(result.shareParams);
       assert.ok(restored);

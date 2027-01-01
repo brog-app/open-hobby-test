@@ -61,6 +61,19 @@
       "both": "室内外皆可"
     }
   },
+  "categories": {
+    "crafts-making": "手作 · 工艺",
+    "arts-visual": "绘画 · 摄影 · 影像",
+    "outdoor-nature": "户外 · 自然",
+    "sports-fitness": "运动 · 健身",
+    "music-performance": "音乐 · 表演",
+    "food-drink": "美食 · 饮品",
+    "writing-media": "写作 · 媒体",
+    "games-puzzles": "游戏 · 益智",
+    "tech-diy": "科技 · 数字创造",
+    "wellness-mindful": "身心 · 正念",
+    "culture-community": "文化 · 社交 · 收藏"
+  },
   "tiers": {
     "bestMatch": {
       "badge": "最佳匹配",
@@ -80,10 +93,15 @@
     "traitProfile": "5维兴趣特质图谱",
     "recommendationsTitle": "为你定制的3层兴趣推荐",
     "matchRate": "匹配度 {score}%",
+    "overConstraintsHint": "超出所选预算或时间，但性格契合度极高",
     "btnGuide": "查看相关帖子",
     "btnSearch": "搜索帖子",
     "btnTroubleshooting": "新手避坑指南",
     "gearTitle": "入门装备推荐",
+    "showOthers": "换一批推荐",
+    "resetExclusions": "恢复初始推荐",
+    "allSeenToast": "已浏览完热门推荐，正在恢复初始结果！",
+    "invalidLinkToast": "结果链接无效，请重新开始测试。",
     "shareStory": "保存 9:16 竖版卡片",
     "shareFeed": "保存 1:1 方形卡片",
     "copyLink": "复制结果链接",

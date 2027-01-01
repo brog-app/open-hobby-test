@@ -1,7 +1,11 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SUPPORTED_LOCALES as CORE_LOCALES, TRAIT_AXES } from "../src/types.ts";
+import {
+  HOBBY_CATEGORIES,
+  SUPPORTED_LOCALES as CORE_LOCALES,
+  TRAIT_AXES,
+} from "../src/types.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
@@ -9,6 +13,7 @@ const dataDir = join(rootDir, "data");
 const localesDir = join(dataDir, "locales");
 
 const VALID_SPACES = new Set(["indoor", "outdoor", "both"]);
+const VALID_CATEGORIES = new Set<string>(HOBBY_CATEGORIES);
 const KEBAB_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 
@@ -112,6 +117,7 @@ if (!Array.isArray(hobbies)) {
   }
 
   const seenIds = new Set<string>();
+  const seenBrogTags = new Set<string>();
 
   hobbies.forEach((item, index) => {
     const ctx = `hobbies.json[${index}]`;
@@ -129,6 +135,13 @@ if (!Array.isArray(hobbies)) {
       fail(label, `duplicate hobby id "${id}"`);
     } else {
       seenIds.add(id);
+    }
+
+    if (typeof item.category !== "string" || !VALID_CATEGORIES.has(item.category)) {
+      fail(
+        `${label}.category`,
+        `must be one of ${HOBBY_CATEGORIES.join(", ")} (got ${JSON.stringify(item.category)})`
+      );
     }
 
     validateLocalizedText(item.name, `${label}.name`);
@@ -158,8 +171,10 @@ if (!Array.isArray(hobbies)) {
     }
 
     if (item.tags !== undefined) {
-      if (!Array.isArray(item.tags) || item.tags.some((t) => !isNonEmptyString(t))) {
-        fail(`${label}.tags`, "must be an array of non-empty strings");
+      if (!Array.isArray(item.tags) || item.tags.some((t) => !isNonEmptyString(t) || !KEBAB_RE.test(t))) {
+        fail(`${label}.tags`, "must be an array of lowercase kebab-case strings");
+      } else if (new Set(item.tags).size !== item.tags.length) {
+        fail(`${label}.tags`, "contains duplicate tags");
       }
     }
 
@@ -169,6 +184,10 @@ if (!Array.isArray(hobbies)) {
       const { tag, guideUrl, searchQuery, troubleshootingUrl } = item.brog;
       if (!isNonEmptyString(tag) || !KEBAB_RE.test(tag) || tag.length > 20) {
         fail(`${label}.brog.tag`, "must be a kebab-case tag of at most 20 characters");
+      } else if (seenBrogTags.has(tag)) {
+        fail(`${label}.brog.tag`, `duplicate brog.tag "${tag}"`);
+      } else {
+        seenBrogTags.add(tag);
       }
       if (searchQuery != null && (!isNonEmptyString(searchQuery) ||
           searchQuery !== searchQuery.trim() || searchQuery.length > 120)) {
@@ -414,6 +433,7 @@ for (const coreLang of CORE_LOCALES) {
 }
 
 const localeKeySets = new Map<string, string[]>();
+const localeLeafMaps = new Map<string, Map<string, string>>();
 
 for (const file of localeFiles) {
   const code = file.slice(0, -5);
@@ -431,6 +451,8 @@ for (const file of localeFiles) {
   }
   const keys = collectLeafKeys(parsed);
   localeKeySets.set(file, keys);
+  const leafValues = new Map<string, string>();
+  localeLeafMaps.set(file, leafValues);
 
   // Verify every leaf value is a non-empty string
   const checkLeaves = (obj: Record<string, unknown>, prefix = ""): void => {
@@ -440,21 +462,41 @@ for (const file of localeFiles) {
         checkLeaves(v, path);
       } else if (!isNonEmptyString(v)) {
         fail(`locales/${file}`, `key "${path}" must be a non-empty string`);
+      } else {
+        leafValues.set(path, v);
       }
     }
   };
   checkLeaves(parsed);
 }
 
+function extractPlaceholders(value: string): string {
+  return [...value.matchAll(/\{(\w+)\}/g)]
+    .map((m) => m[1]!)
+    .sort()
+    .join(",");
+}
+
 const enKeys = localeKeySets.get("en.json");
-if (enKeys) {
+const enLeaves = localeLeafMaps.get("en.json");
+if (enKeys && enLeaves) {
   const enSet = new Set(enKeys);
   for (const [file, keys] of localeKeySets.entries()) {
     if (file === "en.json") continue;
     const curSet = new Set(keys);
+    const curLeaves = localeLeafMaps.get(file);
     for (const key of enKeys) {
       if (!curSet.has(key)) {
         fail(`locales/${file}`, `missing translation key "${key}" present in en.json`);
+      } else if (curLeaves) {
+        const enPh = extractPlaceholders(enLeaves.get(key) ?? "");
+        const curPh = extractPlaceholders(curLeaves.get(key) ?? "");
+        if (enPh !== curPh) {
+          fail(
+            `locales/${file}`,
+            `key "${key}" placeholders {${curPh}} do not match en.json {${enPh}}`
+          );
+        }
       }
     }
     for (const key of keys) {

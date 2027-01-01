@@ -1,7 +1,10 @@
 import {
+  HOBBY_CATEGORIES,
   TRAIT_AXES,
   type Hobby,
+  type HobbyCategory,
   type HobbyMatch,
+  type HobbySpace,
   type MatchOptions,
   type TieredRecommendations,
   type TraitScores,
@@ -10,8 +13,17 @@ import {
 
 const DEFAULT_BUDGET_PENALTY = 0.55;
 const DEFAULT_TIME_PENALTY = 0.35;
+const DEFAULT_SPACE_PENALTY = 0.45;
 const DEFAULT_HIDDEN_GEM_TOP_FRACTION = 0.2;
 const MAX_AXIS_DELTA = 4; // 5.0 - 1.0
+const VALID_SPACES = new Set<HobbySpace>(["indoor", "outdoor", "both"]);
+const VALID_CATEGORIES = new Set<string>(HOBBY_CATEGORIES);
+
+function assertValidTier(value: unknown, label: string): void {
+  if (value !== 1 && value !== 2 && value !== 3) {
+    throw new RangeError(`${label} must be 1, 2, or 3 (received ${String(value)}).`);
+  }
+}
 
 // Shared results must use the same ID order across browser and server locales.
 function compareHobbyIds(a: HobbyMatch, b: HobbyMatch): number {
@@ -104,22 +116,32 @@ export function matchHobbies(
   options: MatchOptions = {}
 ): TieredRecommendations {
   if (hobbies.length < 3) {
-    throw new Error(
+    throw new RangeError(
       `matchHobbies requires at least 3 hobbies to generate 3-tier recommendations (received ${hobbies.length}).`
     );
   }
+  assertValidTier(constraints.budgetTier, "constraints.budgetTier");
+  assertValidTier(constraints.timePerSession, "constraints.timePerSession");
+
   const ids = new Set<string>();
-  for (const { id } of hobbies) {
+  for (const hobby of hobbies) {
+    const { id } = hobby;
     if (typeof id !== "string" || !id.trim() || ids.has(id)) {
       throw new RangeError("Hobbies must have unique, non-empty IDs.");
     }
+    assertValidTier(hobby.constraints.budgetTier, `hobby "${id}".constraints.budgetTier`);
+    assertValidTier(hobby.constraints.timePerSession, `hobby "${id}".constraints.timePerSession`);
     ids.add(id);
   }
 
   const budgetPenalty = options.budgetPenaltyPerTier ?? DEFAULT_BUDGET_PENALTY;
   const timePenalty = options.timePenaltyPerTier ?? DEFAULT_TIME_PENALTY;
+  const spacePenalty = options.spacePenalty ?? DEFAULT_SPACE_PENALTY;
   const hiddenGemFraction =
     options.hiddenGemTopFraction ?? DEFAULT_HIDDEN_GEM_TOP_FRACTION;
+  const constrainHiddenGem = options.constrainHiddenGem ?? true;
+  const preferredSpace = options.preferredSpace;
+
   if (!Number.isFinite(budgetPenalty) || budgetPenalty < 0) {
     throw new RangeError(
       `budgetPenaltyPerTier must be a non-negative finite number (received ${String(budgetPenalty)}).`
@@ -130,14 +152,58 @@ export function matchHobbies(
       `timePenaltyPerTier must be a non-negative finite number (received ${String(timePenalty)}).`
     );
   }
+  if (!Number.isFinite(spacePenalty) || spacePenalty < 0) {
+    throw new RangeError(
+      `spacePenalty must be a non-negative finite number (received ${String(spacePenalty)}).`
+    );
+  }
   if (!Number.isFinite(hiddenGemFraction) || hiddenGemFraction <= 0 || hiddenGemFraction > 1) {
     throw new RangeError(
       `hiddenGemTopFraction must be in (0, 1] (received ${String(hiddenGemFraction)}).`
     );
   }
-  const dMax = maxEuclideanDistance(options.axisWeights);
+  if (preferredSpace !== undefined && !VALID_SPACES.has(preferredSpace)) {
+    throw new RangeError(
+      `preferredSpace must be "indoor", "outdoor", or "both" (received ${String(preferredSpace)}).`
+    );
+  }
 
-  const scored: HobbyMatch[] = hobbies.map((hobby) => {
+  let categorySet: Set<HobbyCategory> | null = null;
+  if (options.categories !== undefined && options.categories.length > 0) {
+    categorySet = new Set<HobbyCategory>();
+    for (const cat of options.categories) {
+      if (typeof cat !== "string" || !VALID_CATEGORIES.has(cat)) {
+        throw new RangeError(`Unknown hobby category "${String(cat)}".`);
+      }
+      categorySet.add(cat);
+    }
+  }
+
+  const excludeSet =
+    options.excludeHobbyIds && options.excludeHobbyIds.length > 0
+      ? new Set(options.excludeHobbyIds)
+      : null;
+
+  const eligibleHobbies = hobbies.filter((hobby) => {
+    if (excludeSet?.has(hobby.id)) {
+      return false;
+    }
+    if (categorySet && (!hobby.category || !categorySet.has(hobby.category))) {
+      return false;
+    }
+    return true;
+  });
+
+  if (eligibleHobbies.length < 3) {
+    throw new RangeError(
+      `matchHobbies requires at least 3 eligible hobbies after filtering (received ${eligibleHobbies.length}).`
+    );
+  }
+
+  const dMax = maxEuclideanDistance(options.axisWeights);
+  const spaceAdjustedDistances = new Map<string, number>();
+
+  const scored: HobbyMatch[] = eligibleHobbies.map((hobby) => {
     const distance = weightedEuclideanDistance(
       userTraits,
       hobby.traits,
@@ -152,9 +218,20 @@ export function matchHobbies(
       0,
       hobby.constraints.timePerSession - constraints.timePerSession
     );
+    const spaceMismatch =
+      preferredSpace !== undefined &&
+      preferredSpace !== "both" &&
+      hobby.constraints.space !== "both" &&
+      hobby.constraints.space !== preferredSpace;
+    const appliedSpacePenalty = spaceMismatch ? spacePenalty : 0;
+    // Compute once from the raw unrounded distance so unconstrained tiers match penalizedDistance identically.
+    spaceAdjustedDistances.set(hobby.id, round4(distance + appliedSpacePenalty));
 
     const penalizedDistance =
-      distance + budgetExcess * budgetPenalty + timeExcess * timePenalty;
+      distance +
+      budgetExcess * budgetPenalty +
+      timeExcess * timePenalty +
+      appliedSpacePenalty;
 
     const passesBudget = budgetExcess === 0;
     const passesTime = timeExcess === 0;
@@ -194,11 +271,19 @@ export function matchHobbies(
     return compareHobbyIds(a, b);
   });
 
-  // 1. Best Match: shortest trait distance among hobbies passing reality filters.
-  //    Falls back to soft-filtered #1 if no hobby strictly passes constraints.
+  const effectiveDistance = (item: HobbyMatch): number =>
+    spaceAdjustedDistances.get(item.hobby.id) ?? item.distance;
+
+  // 1. Best Match: shortest trait distance (plus soft space preference if set)
+  //    among hobbies passing reality filters. Falls back to soft-filtered #1.
   const constrainedPool = scored
     .filter((item) => item.passesConstraints)
     .sort((a, b) => {
+      const aEff = effectiveDistance(a);
+      const bEff = effectiveDistance(b);
+      if (aEff !== bEff) {
+        return aEff - bEff;
+      }
       if (a.distance !== b.distance) {
         return a.distance - b.distance;
       }
@@ -207,8 +292,9 @@ export function matchHobbies(
 
   const bestMatch = constrainedPool[0] ?? allMatches[0]!;
 
-  // 2. Hidden Gem: from top 20% closest trait matches (excluding Best Match),
-  //    pick the highest novelty / niche gem.
+  // 2. Hidden Gem: from top fraction (default 20%) closest trait matches (excluding Best Match),
+  //    prefer constraint-passing picks when constrainHiddenGem is enabled,
+  //    favoring high novelty / niche gems.
   const remainingAfterBest = scored
     .filter((item) => item.hobby.id !== bestMatch.hobby.id)
     .sort((a, b) => {
@@ -220,11 +306,16 @@ export function matchHobbies(
 
   const topPoolSize = Math.min(
     remainingAfterBest.length,
-    Math.max(4, Math.ceil(hobbies.length * hiddenGemFraction))
+    Math.max(1, Math.ceil(eligibleHobbies.length * hiddenGemFraction))
   );
   const hiddenGemPool = remainingAfterBest.slice(0, topPoolSize);
+  const constrainedHiddenPool = constrainHiddenGem
+    ? hiddenGemPool.filter((item) => item.passesConstraints)
+    : [];
+  const activeHiddenPool =
+    constrainedHiddenPool.length > 0 ? constrainedHiddenPool : hiddenGemPool;
 
-  const hiddenGem = [...hiddenGemPool].sort((a, b) => {
+  const hiddenGem = [...activeHiddenPool].sort((a, b) => {
     if (b.hiddenGemScore !== a.hiddenGemScore) {
       return b.hiddenGemScore - a.hiddenGemScore;
     }
@@ -244,6 +335,11 @@ export function matchHobbies(
   const lowBarrierPool = remainingAfterHidden
     .filter((item) => item.isLowBarrier)
     .sort((a, b) => {
+      const aEff = effectiveDistance(a);
+      const bEff = effectiveDistance(b);
+      if (aEff !== bEff) {
+        return aEff - bEff;
+      }
       if (a.distance !== b.distance) {
         return a.distance - b.distance;
       }
@@ -270,6 +366,11 @@ export function matchHobbies(
         return (
           a.hobby.constraints.timePerSession - b.hobby.constraints.timePerSession
         );
+      }
+      const aEff = effectiveDistance(a);
+      const bEff = effectiveDistance(b);
+      if (aEff !== bEff) {
+        return aEff - bEff;
       }
       if (a.distance !== b.distance) {
         return a.distance - b.distance;

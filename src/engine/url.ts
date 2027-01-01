@@ -22,6 +22,12 @@ function parseTier(raw: string | null): 1 | 2 | 3 | null {
   return null;
 }
 
+function assertValidTier(value: unknown, label: string): void {
+  if (value !== 1 && value !== 2 && value !== 3) {
+    throw new RangeError(`${label} must be 1, 2, or 3 (received ${String(value)}).`);
+  }
+}
+
 /**
  * Encodes a user's normalized 0-100 profile and reality constraints into
  * a compact, stateless shareable query string:
@@ -32,6 +38,9 @@ export function encodeResultParams(
   constraints: UserConstraints,
   options?: { lang?: string }
 ): string {
+  assertValidTier(constraints.budgetTier, "constraints.budgetTier");
+  assertValidTier(constraints.timePerSession, "constraints.timePerSession");
+
   const vector = TRAIT_AXES.map((axis) =>
     clampInt(normalized[axis], 0, 100)
   ).join(",");

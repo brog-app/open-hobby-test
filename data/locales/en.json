@@ -61,6 +61,19 @@
       "both": "Indoor & Outdoor"
     }
   },
+  "categories": {
+    "crafts-making": "Crafts & Making",
+    "arts-visual": "Visual Arts & Photo",
+    "outdoor-nature": "Outdoor & Nature",
+    "sports-fitness": "Sports & Fitness",
+    "music-performance": "Music & Performance",
+    "food-drink": "Food & Drink",
+    "writing-media": "Writing & Media",
+    "games-puzzles": "Games & Puzzles",
+    "tech-diy": "Tech & Digital DIY",
+    "wellness-mindful": "Wellness & Mindfulness",
+    "culture-community": "Culture & Community"
+  },
   "tiers": {
     "bestMatch": {
       "badge": "Best Match",
@@ -80,10 +93,15 @@
     "traitProfile": "5-Axis Trait Profile",
     "recommendationsTitle": "Your 3-Tier Hobby Matches",
     "matchRate": "{score}% Match",
+    "overConstraintsHint": "Exceeds your budget/time filter — picked for high trait fit",
     "btnGuide": "View related posts",
     "btnSearch": "Search for posts",
     "btnTroubleshooting": "Beginner Mistakes",
     "gearTitle": "Starter Gear Picks",
+    "showOthers": "Show other matches",
+    "resetExclusions": "Reset picks",
+    "allSeenToast": "You've seen the top matches — resetting picks!",
+    "invalidLinkToast": "Invalid result link — starting a fresh test.",
     "shareStory": "Save 9:16 Story Card",
     "shareFeed": "Save 1:1 Feed Card",
     "copyLink": "Copy Result Link",

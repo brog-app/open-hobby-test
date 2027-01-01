@@ -16,7 +16,7 @@ Finding a hobby that actually sticks is hard. Most quizzes either give vague per
 - **5-Axis Psychometric Vector** — scores users on `activity`, `output`, `mastery`, `social`, and `novelty` (1.0–5.0 internal scale, 0–100 normalized radar scale).
 - **Soft-Filtered 3-Tier Recommendations** — weighted Euclidean distance + soft budget/time penalties yielding three distinct picks: **Best Match**, **Hidden Gem**, and **Low Barrier**.
 - **Stateless Shareable URLs** — encode/decode results right in the query string (`?v=42,85,70,30,65&b=1&t=2`) with zero login or database required.
-- **Crowdsourced Open Dataset** — 72 curated hobbies, 12 balanced questions, 10 shareable personas, and **8 built-in global languages** (`en`, `ko`, `ja`, `zh`, `es`, `fr`, `de`, `pt`) with automated CI schema validation.
+- **Crowdsourced Open Dataset** — 96 curated hobbies across 11 canonical categories, 12 balanced questions, 10 shareable personas, and **8 built-in global languages** (`en`, `ko`, `ja`, `zh`, `es`, `fr`, `de`, `pt`) with automated CI schema validation.
 
 ---
 
@@ -25,7 +25,7 @@ Finding a hobby that actually sticks is hard. Most quizzes either give vague per
 ```text
 open-hobby-test/
 ├── data/
-│   ├── hobbies.json          # 72 hobbies: 5-axis traits, budget, time, space, brog.app metadata
+│   ├── hobbies.json          # 96 hobbies across 11 categories: 5-axis traits, budget, time, space, brog.app metadata
 │   ├── questions.json        # 12 questions (10 trait + 2 reality filters)
 │   ├── personas.json         # 10 persona archetypes & prototype vectors
 │   └── locales/              # UI translations (en, ko, ja, zh, es, fr, de, pt)
@@ -61,7 +61,7 @@ Use Node 24 for development. The compiled library supports Node 20+. Before the 
 npm ci
 npm pack
 # In the consuming app, adjust the path and version as needed
-npm install ../open-hobby-test/open-hobby-test-0.1.1.tgz
+npm install ../open-hobby-test/open-hobby-test-0.2.0.tgz
 ```
 
 For a Git dependency, select a commit containing the 0.1.1 changes or later. Run `npm install "github:brog-app/open-hobby-test#<commit-sha>"` with the actual commit ID and commit the resulting lockfile. Git and npm lifecycle scripts must be available during installation. The `prepare` script builds both module formats and their TypeScript declarations. The original 0.1.0 commit lacks this step.
@@ -97,14 +97,14 @@ const result = evaluateQuiz(
 
 console.log(getLocalizedText(result.persona.persona.title, "en"));
 console.log(result.score.normalized);
-// { activity: 100, output: 19, mastery: 50, social: 59, novelty: 91 }
+// { activity: 100, output: 23, mastery: 50, social: 59, novelty: 91 }
 
 console.log(result.recommendations.bestMatch.hobby.id);
 console.log(result.recommendations.hiddenGem.hobby.id);
 console.log(result.recommendations.lowBarrier.hobby.id);
 
 console.log(`/quiz/result?${result.shareParams}`);
-// /quiz/result?v=100,19,50,59,91&b=1&t=2&lang=en
+// /quiz/result?v=100,23,50,59,91&b=1&t=2&lang=en
 ```
 
 ### Restore a Result Page From Share URL (No Login Required)
@@ -160,10 +160,12 @@ Every hobby and user profile is represented on five `1.0 – 5.0` axes (normaliz
 3. **Soft Reality Filtering:** Hobbies exceeding the user's `budgetTier` or `timePerSession` incur a smooth distance penalty rather than hard exclusion in `allMatches`.
 4. **3 Distinct Tiers:**
    - **Best Match:** Closest trait fit passing the user's budget and time constraints.
-   - **Hidden Gem:** Highest novelty / niche score within the top 20% closest trait matches.
+   - **Hidden Gem:** Highest novelty / niche score within the top 20% closest trait matches, preferring constraint-passing picks by default (`constrainHiddenGem: true`).
    - **Low Barrier:** Among budget tier 1 hobbies taking up to two hours, choose the closest match within the user's time limit. If a custom dataset lacks a suitable third pick, check `passesConstraints` before displaying the fallback.
 
-Session tiers cover less than 30 minutes, 30 minutes through 2 hours, and over 2 hours. Custom hobbies need unique IDs. Supply finite trait values and finite, non-negative axis weights with at least one positive weight. Invalid inputs to the matching functions throw a `RangeError`.
+Optional matching controls in `MatchOptions` include `excludeHobbyIds` (cycle past already-tried picks), `preferredSpace` / `spacePenalty` (soft indoor/outdoor preference), `categories` (restrict to canonical `HOBBY_CATEGORIES`), and `constrainHiddenGem`. Category inspection helpers `getHobbiesByCategory` and `getCategoryCounts` are also exported.
+
+Session tiers cover less than 30 minutes, 30 minutes through 2 hours, and over 2 hours. Custom hobbies need unique IDs. Supply finite trait values, valid constraint tiers (`1 | 2 | 3`), and finite, non-negative axis weights with at least one positive weight. Invalid matching inputs and out-of-range constraint tiers throw a `RangeError` (`encodeResultParams` clamps non-finite normalized scores to `50` and rejects invalid constraint tiers).
 
 ---
 

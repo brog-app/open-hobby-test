@@ -29,6 +29,24 @@ body:
     validations:
       required: true
   - type: dropdown
+    id: category
+    attributes:
+      label: Primary Category
+      options:
+        - "crafts-making - Crafts & Making"
+        - "arts-visual - Visual Arts & Photo"
+        - "outdoor-nature - Outdoor & Nature"
+        - "sports-fitness - Sports & Fitness"
+        - "music-performance - Music & Performance"
+        - "food-drink - Food & Drink"
+        - "writing-media - Writing & Media"
+        - "games-puzzles - Games & Puzzles"
+        - "tech-diy - Tech & Digital DIY"
+        - "wellness-mindful - Wellness & Mindfulness"
+        - "culture-community - Culture & Community"
+    validations:
+      required: true
+  - type: dropdown
     id: activity
     attributes:
       label: "Trait 1: Activity (1 = Calm/Indoor <-> 5 = Active/Outdoor)"

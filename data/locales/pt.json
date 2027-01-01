@@ -61,6 +61,19 @@
       "both": "Interno e ar livre"
     }
   },
+  "categories": {
+    "crafts-making": "Artesanato e Criação",
+    "arts-visual": "Arte Visual e Foto",
+    "outdoor-nature": "Ar Livre e Natureza",
+    "sports-fitness": "Esporte e Fitness",
+    "music-performance": "Música e Performance",
+    "food-drink": "Culinária e Bebidas",
+    "writing-media": "Escrita e Mídia",
+    "games-puzzles": "Jogos e Quebra-cabeças",
+    "tech-diy": "Tech e DIY Digital",
+    "wellness-mindful": "Bem-estar e Calma",
+    "culture-community": "Cultura e Comunidade"
+  },
   "tiers": {
     "bestMatch": {
       "badge": "Melhor Combinação",
@@ -80,10 +93,15 @@
     "traitProfile": "Perfil em 5 Eixos",
     "recommendationsTitle": "Suas 3 Recomendações Sob Medida",
     "matchRate": "{score}% Match",
+    "overConstraintsHint": "Excede seu filtro de orçamento/tempo — mas combina muito com seu perfil",
     "btnGuide": "Ver publicações relacionadas",
     "btnSearch": "Pesquisar publicações",
     "btnTroubleshooting": "Erros comuns",
     "gearTitle": "Itens para começar",
+    "showOthers": "Ver outras opções",
+    "resetExclusions": "Voltar ao início",
+    "allSeenToast": "Você já viu as principais opções — reiniciando lista!",
+    "invalidLinkToast": "Link de resultado inválido — iniciando novo teste.",
     "shareStory": "Salvar Story 9:16",
     "shareFeed": "Salvar Feed 1:1",
     "copyLink": "Copiar link",

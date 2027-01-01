@@ -2,10 +2,12 @@ import {
   TRAIT_AXES,
   buildBrogLinks,
   evaluateFromQuery,
+  evaluateFromTraits,
   evaluateQuiz,
   getLocale,
   getLocalizedText,
   getSupportedLocales,
+  hobbies,
   questions,
   resolveSupportedLocale,
 } from "/dist/esm/index.js";
@@ -33,6 +35,8 @@ const state = {
   questionIndex: 0,
   answers: {},
   evaluation: null,
+  excludedIds: [],
+  round: 0,
   advanceTimer: null,
 };
 
@@ -83,9 +87,45 @@ function syncLangControls() {
   langSelectEl.value = state.lang;
 }
 
-function buildShareUrl(shareParams) {
+function parseRoundParam(raw) {
+  if (raw === null) return 0;
+  if (!/^\d+$/.test(raw.trim())) return null;
+  const n = Number(raw);
+  return Number.isSafeInteger(n) && n >= 0 ? n : null;
+}
+
+function buildResultQuery(shareParams, round = 0) {
+  return round > 0 ? `${shareParams}&p=${round}` : shareParams;
+}
+
+function buildShareUrl(shareParams, round = 0) {
   const origin = window.location.origin;
-  return `${origin}/quiz/result?${shareParams}`;
+  return `${origin}/quiz/result?${buildResultQuery(shareParams, round)}`;
+}
+
+function evaluateAtRound(traits, constraints, lang, targetRound) {
+  const excludedIds = [];
+  let evaluation = evaluateFromTraits(traits, constraints, { lang });
+  let round = 0;
+
+  while (round < targetRound) {
+    const nextIds = [
+      evaluation.recommendations.bestMatch.hobby.id,
+      evaluation.recommendations.hiddenGem.hobby.id,
+      evaluation.recommendations.lowBarrier.hobby.id,
+    ];
+    if (hobbies.length - (excludedIds.length + nextIds.length) < 3) {
+      break;
+    }
+    excludedIds.push(...nextIds);
+    evaluation = evaluateFromTraits(traits, constraints, {
+      lang,
+      excludeHobbyIds: excludedIds,
+    });
+    round += 1;
+  }
+
+  return { evaluation, excludedIds, round };
 }
 
 function renderRadarSvg(normalized, dict, accentColor) {
@@ -196,6 +236,8 @@ function renderIntro() {
     state.questionIndex = 0;
     state.answers = {};
     state.evaluation = null;
+    state.excludedIds = [];
+    state.round = 0;
     window.history.replaceState({}, "", `/quiz?lang=${state.lang}`);
     render();
   });
@@ -300,8 +342,10 @@ function selectOption(optionId) {
 function finishQuiz() {
   const evaluation = evaluateQuiz(state.answers, { lang: state.lang });
   state.evaluation = evaluation;
+  state.excludedIds = [];
+  state.round = 0;
   state.screen = "result";
-  window.history.replaceState({}, "", `/quiz/result?${evaluation.shareParams}`);
+  window.history.replaceState({}, "", `/quiz/result?${buildResultQuery(evaluation.shareParams, 0)}`);
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -323,6 +367,7 @@ function renderHobbyCard(match, tierKey, tierClass, dict) {
   const budgetLabel = dict.constraints.budget[String(hobby.constraints.budgetTier)];
   const timeLabel = dict.constraints.time[String(hobby.constraints.timePerSession)];
   const spaceLabel = dict.constraints.space[hobby.constraints.space];
+  const categoryLabel = hobby.category ? dict.categories[hobby.category] : "";
 
   const gearHtml =
     hobby.brog.starterGear && hobby.brog.starterGear.length > 0
@@ -336,12 +381,19 @@ function renderHobbyCard(match, tierKey, tierClass, dict) {
       `
       : "";
 
+  const showTierSub =
+    tierKey === "hiddenGem"
+      ? true
+      : tierKey === "lowBarrier"
+        ? match.passesConstraints && match.isLowBarrier
+        : match.passesConstraints;
+
   return `
     <article class="rec-card ${tierClass}">
       <div class="rec-top">
         <div>
           <span class="tier-pill">${escapeHtml(tierMeta.badge)}</span>
-          <p class="tier-sub">${escapeHtml(tierMeta.subtitle)}</p>
+          ${showTierSub ? `<p class="tier-sub">${escapeHtml(tierMeta.subtitle)}</p>` : ""}
         </div>
         <span class="match-pill">${escapeHtml(
           fmt(dict.result.matchRate, { score: match.matchScore })
@@ -354,10 +406,13 @@ function renderHobbyCard(match, tierKey, tierClass, dict) {
       </div>
 
       <div class="tag-row">
+        ${categoryLabel ? `<span class="info-tag category-tag">🏷 ${escapeHtml(categoryLabel)}</span>` : ""}
         <span class="info-tag">💰 ${escapeHtml(budgetLabel)}</span>
         <span class="info-tag">⏱ ${escapeHtml(timeLabel)}</span>
         <span class="info-tag">📍 ${escapeHtml(spaceLabel)}</span>
       </div>
+
+      ${!match.passesConstraints ? `<p class="constraint-note">ⓘ ${escapeHtml(dict.result.overConstraintsHint)}</p>` : ""}
 
       ${links.showGuide || links.troubleshootingUrl ? `<div class="brog-actions">
         ${links.showGuide ? `<a
@@ -389,7 +444,7 @@ function renderResult() {
     state.evaluation;
   const persona = personaMatch.persona;
   const accent = persona.accentColor || "#1f6f58";
-  const shareUrl = buildShareUrl(shareParams);
+  const shareUrl = buildShareUrl(shareParams, state.round);
 
   const axisBarsHtml = TRAIT_AXES.map((axis) => {
     const val = score.normalized[axis];
@@ -412,7 +467,7 @@ function renderResult() {
     score: recommendations.bestMatch.matchScore,
   });
 
-  const xIntent = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+  const xIntent = `https://x.com/intent/tweet?text=${encodeURIComponent(
     shareCopy
   )}&url=${encodeURIComponent(shareUrl)}`;
   const threadsIntent = `https://www.threads.net/intent/post?text=${encodeURIComponent(
@@ -464,7 +519,15 @@ function renderResult() {
         </button>
       </section>
 
-      <h2 class="section-heading">${escapeHtml(dict.result.recommendationsTitle)}</h2>
+      <div class="rec-header-row">
+        <h2 class="section-heading">${escapeHtml(dict.result.recommendationsTitle)}</h2>
+        <div class="rec-header-actions">
+          <button type="button" class="btn-cycle" id="btn-show-others">
+            ↻ ${escapeHtml(dict.result.showOthers)}
+          </button>
+          ${state.round > 0 ? `<button type="button" class="btn-cycle secondary" id="btn-reset-picks">${escapeHtml(dict.result.resetExclusions)}</button>` : ""}
+        </div>
+      </div>
 
       <section class="rec-grid">
         ${renderHobbyCard(recommendations.bestMatch, "bestMatch", "tier-best", dict)}
@@ -510,12 +573,69 @@ function renderResult() {
     showToast(dict.result.copied);
   });
 
+  document.getElementById("btn-show-others").addEventListener("click", () => {
+    const { recommendations: curRecs, score: curScore } = state.evaluation;
+    const nextExcluded = [
+      ...state.excludedIds,
+      curRecs.bestMatch.hobby.id,
+      curRecs.hiddenGem.hobby.id,
+      curRecs.lowBarrier.hobby.id,
+    ];
+    if (hobbies.length - nextExcluded.length < 3) {
+      state.excludedIds = [];
+      state.round = 0;
+      state.evaluation = evaluateFromTraits(curScore.traits, curScore.constraints, {
+        lang: state.lang,
+      });
+      window.history.replaceState(
+        {},
+        "",
+        `/quiz/result?${buildResultQuery(state.evaluation.shareParams, 0)}`
+      );
+      render();
+      showToast(dict.result.allSeenToast);
+      return;
+    }
+    state.excludedIds = nextExcluded;
+    state.round += 1;
+    state.evaluation = evaluateFromTraits(curScore.traits, curScore.constraints, {
+      lang: state.lang,
+      excludeHobbyIds: state.excludedIds,
+    });
+    window.history.replaceState(
+      {},
+      "",
+      `/quiz/result?${buildResultQuery(state.evaluation.shareParams, state.round)}`
+    );
+    render();
+  });
+
+  const resetBtn = document.getElementById("btn-reset-picks");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      const { score: curScore } = state.evaluation;
+      state.excludedIds = [];
+      state.round = 0;
+      state.evaluation = evaluateFromTraits(curScore.traits, curScore.constraints, {
+        lang: state.lang,
+      });
+      window.history.replaceState(
+        {},
+        "",
+        `/quiz/result?${buildResultQuery(state.evaluation.shareParams, 0)}`
+      );
+      render();
+    });
+  }
+
   document.getElementById("btn-retake").addEventListener("click", () => {
     clearAdvanceTimer();
     state.screen = "quiz";
     state.questionIndex = 0;
     state.answers = {};
     state.evaluation = null;
+    state.excludedIds = [];
+    state.round = 0;
     window.history.replaceState({}, "", `/quiz?lang=${state.lang}`);
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -818,10 +938,15 @@ langSelectEl.addEventListener("change", () => {
   if (state.screen === "result" && state.evaluation) {
     const rebuilt = evaluateFromQuery(state.evaluation.shareParams, {
       lang: state.lang,
+      excludeHobbyIds: state.excludedIds,
     });
     if (rebuilt) {
       state.evaluation = rebuilt;
-      window.history.replaceState({}, "", `/quiz/result?${rebuilt.shareParams}`);
+      window.history.replaceState(
+        {},
+        "",
+        `/quiz/result?${buildResultQuery(rebuilt.shareParams, state.round)}`
+      );
     }
   } else {
     const url = new URL(window.location.href);
@@ -838,6 +963,8 @@ brandHomeEl.addEventListener("click", (e) => {
   state.questionIndex = 0;
   state.answers = {};
   state.evaluation = null;
+  state.excludedIds = [];
+  state.round = 0;
   window.history.replaceState({}, "", `/quiz?lang=${state.lang}`);
   render();
 });
@@ -863,17 +990,49 @@ window.addEventListener("keydown", (e) => {
 
 // Boot: restore shared URL result directly if ?v=... is present!
 function init() {
+  const params = new URLSearchParams(window.location.search);
+  const isResultRoute = window.location.pathname.startsWith("/quiz/result");
+  const hasVectorParam = params.has("v");
+  let invalidLink = false;
+
   if (window.location.search) {
     const restored = evaluateFromQuery(window.location.search);
     if (restored) {
       if (restored.lang) {
         state.lang = resolveSupportedLocale(restored.lang);
       }
-      state.evaluation = restored;
+      const parsedRound = parseRoundParam(params.get("p"));
+      const targetRound = parsedRound ?? 0;
+      const { evaluation, excludedIds, round } = evaluateAtRound(
+        restored.score.traits,
+        restored.score.constraints,
+        state.lang,
+        targetRound
+      );
+      state.evaluation = evaluation;
+      state.excludedIds = excludedIds;
+      state.round = round;
       state.screen = "result";
+      if (parsedRound === null || round !== targetRound) {
+        window.history.replaceState(
+          {},
+          "",
+          `/quiz/result?${buildResultQuery(evaluation.shareParams, round)}`
+        );
+      }
+    } else if (hasVectorParam || isResultRoute) {
+      invalidLink = true;
+      window.history.replaceState({}, "", `/quiz?lang=${state.lang}`);
     }
+  } else if (isResultRoute) {
+    invalidLink = true;
+    window.history.replaceState({}, "", `/quiz?lang=${state.lang}`);
   }
+
   render();
+  if (invalidLink) {
+    showToast(getLocale(state.lang).result.invalidLinkToast);
+  }
 }
 
 init();

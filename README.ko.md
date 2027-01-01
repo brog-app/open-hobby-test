@@ -12,7 +12,7 @@
 - **5축 취미 성향 모델:** `activity(활동성)`, `output(창작성)`, `mastery(탐구심)`, `social(사교성)`, `novelty(새로움)` 5가지 축으로 사용자 성향을 분석합니다.
 - **현실 조건 Soft Filtering & 3단 맞춤 추천:** 가중 유클리드 거리(Weighted Euclidean Distance) 기반으로 **최적의 매칭(Best Match)**, **숨은 보석(Hidden Gem)**, **가벼운 시작(Low Barrier)** 3종의 서로 다른 취미를 추출합니다.
 - **로그인 없는 결과 공유 URL** — 링크에는 성향 점수와 예산·시간 등급이 들어갑니다. 동일한 엔진 버전과 데이터, 매칭 옵션을 사용하면 같은 페르소나와 추천 결과를 복원합니다.
-- **오픈 데이터셋 & 자동 검증 CI:** 72개 취미, 12개 설문 문항, 10종 페르소나, **8개 글로벌 언어**(`en`, `ko`, `ja`, `zh`, `es`, `fr`, `de`, `pt`)를 기본 제공하며 PR 시 GitHub Actions가 스키마와 점수 범위(1~5)를 자동 검사합니다.
+- **오픈 데이터셋 & 자동 검증 CI:** 11개 정규 카테고리의 96개 취미, 12개 설문 문항, 10종 페르소나, **8개 글로벌 언어**(`en`, `ko`, `ja`, `zh`, `es`, `fr`, `de`, `pt`)를 기본 제공하며 PR 시 GitHub Actions가 스키마, 카테고리, 플레이스홀더, 점수 범위(1~5)를 자동 검사합니다.
 
 ---
 
@@ -24,7 +24,7 @@
 npm ci
 npm pack
 # 아래 명령은 사용할 앱의 폴더에서 실행합니다. 경로와 버전은 환경에 맞게 바꾸세요.
-npm install ../open-hobby-test/open-hobby-test-0.1.1.tgz
+npm install ../open-hobby-test/open-hobby-test-0.2.0.tgz
 ```
 
 Git에서 직접 설치하려면 0.1.1 변경 사항을 포함하는 커밋을 선택하고 `npm install "github:brog-app/open-hobby-test#<커밋 SHA>"`에 실제 커밋 ID를 넣어 실행하세요. 생성된 잠금 파일도 함께 커밋합니다. 설치 환경에 Git이 있고 npm 스크립트가 허용되어야 `prepare`가 ESM, CommonJS와 타입 선언을 빌드합니다. 최초 0.1.0 커밋에는 이 단계가 없습니다.
@@ -53,15 +53,17 @@ console.log(getLocalizedText(result.persona.persona.title, "ko"));
 // "디테일에 진심인 방구석 장인"
 
 console.log(result.shareParams);
-// "v=13,96,77,37,44&b=2&t=2&lang=ko"
+// "v=19,96,77,41,41&b=2&t=2&lang=ko"
 
 // 2) 공유 URL만으로 결과 복원 (로그인 불필요)
 const restored = evaluateFromQuery(`?${result.shareParams}`);
 ```
 
-한 번에 쓸 수 있는 시간은 30분 미만, 30분~2시간, 2시간 초과로 나뉩니다. ‘가벼운 시작’은 예산 1단계, 2시간 이하 후보 중 사용자의 시간 조건을 우선합니다. 직접 만든 데이터에 조건을 충족하는 세 번째 후보가 없다면 `passesConstraints`로 대체 추천 여부를 확인하세요.
+한 번에 쓸 수 있는 시간은 30분 미만, 30분~2시간, 2시간 초과로 나뉩니다. ‘숨은 보석’은 상위 20% 성향 후보 중 예산·시간 조건을 만족하는 항목을 우선 선택하며(`constrainHiddenGem: true`), ‘가벼운 시작’은 예산 1단계, 2시간 이하 후보 중 사용자의 시간 조건을 우선합니다. 직접 만든 데이터에 조건을 충족하는 세 번째 후보가 없다면 `passesConstraints`로 대체 추천 여부를 확인하세요.
 
-직접 입력하는 취미 ID는 중복될 수 없습니다. 매칭 함수의 성향값은 유한한 수여야 하고, 가중치는 모두 유한한 0 이상의 수이며 적어도 한 축이 양수여야 합니다. 잘못된 입력에는 `RangeError`가 발생합니다.
+`MatchOptions`로 `excludeHobbyIds`(이미 해본 취미 제외), `preferredSpace` / `spacePenalty`(실내·야외 선호 반영), `categories`(특정 카테고리 제한) 등을 추가로 지정할 수 있으며, `HOBBY_CATEGORIES`, `getHobbiesByCategory`, `getCategoryCounts` 헬퍼도 함께 제공합니다.
+
+직접 입력하는 취미 ID는 중복될 수 없습니다. 매칭 함수의 성향값은 유한한 수, 예산·시간 티어는 `1 | 2 | 3`, 가중치는 모두 유한한 0 이상의 수이며 적어도 한 축이 양수여야 합니다. 잘못된 매칭 입력이나 범위를 벗어난 예산·시간 티어에는 `RangeError`가 발생합니다(`encodeResultParams`는 비유한 정규화 성향값을 `50`으로 보정하고, 잘못된 티어만 `RangeError`로 거부합니다).
 
 ## brog.app 연동
 

@@ -9,9 +9,12 @@ import { matchPersona } from "./engine/persona.js";
 import { fromNormalized100, scoreAnswers, toNormalized100 } from "./engine/scorer.js";
 import { decodeResultParams, encodeResultParams } from "./engine/url.js";
 import {
+  HOBBY_CATEGORIES,
   SUPPORTED_LOCALES,
   TRAIT_AXES,
   type EvaluateOptions,
+  type Hobby,
+  type HobbyCategory,
   type LocaleDictionary,
   type QuizAnswers,
   type QuizEvaluation,
@@ -31,6 +34,33 @@ export const hobbies = defaultHobbies;
 export const questions = defaultQuestions;
 export const personas = defaultPersonas;
 export const locales = defaultLocales;
+
+/**
+ * Filters a hobby list by canonical category.
+ */
+export function getHobbiesByCategory(
+  category: HobbyCategory,
+  hobbyList: readonly Hobby[] = defaultHobbies
+): readonly Hobby[] {
+  return hobbyList.filter((hobby) => hobby.category === category);
+}
+
+/**
+ * Returns the number of hobbies per canonical category.
+ */
+export function getCategoryCounts(
+  hobbyList: readonly Hobby[] = defaultHobbies
+): Record<HobbyCategory, number> {
+  const counts = Object.fromEntries(
+    HOBBY_CATEGORIES.map((cat) => [cat, 0])
+  ) as Record<HobbyCategory, number>;
+  for (const hobby of hobbyList) {
+    if (hobby.category && Object.hasOwn(counts, hobby.category)) {
+      counts[hobby.category] += 1;
+    }
+  }
+  return counts;
+}
 
 /**
  * Normalizes a BCP-47 language tag (e.g. "zh-CN", "pt-BR", "ja-JP") into a
@@ -119,6 +149,18 @@ export function evaluateFromTraits(
 ): QuizEvaluation {
   for (const axis of TRAIT_AXES) {
     if (!Number.isFinite(traits[axis])) throw new RangeError(`Trait "${axis}" must be finite.`);
+  }
+  if (constraints.budgetTier !== 1 && constraints.budgetTier !== 2 && constraints.budgetTier !== 3) {
+    throw new RangeError(`constraints.budgetTier must be 1, 2, or 3 (received ${String(constraints.budgetTier)}).`);
+  }
+  if (
+    constraints.timePerSession !== 1 &&
+    constraints.timePerSession !== 2 &&
+    constraints.timePerSession !== 3
+  ) {
+    throw new RangeError(
+      `constraints.timePerSession must be 1, 2, or 3 (received ${String(constraints.timePerSession)}).`
+    );
   }
   const normalized = toNormalized100(traits);
   return evaluateScore(

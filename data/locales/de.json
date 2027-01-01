@@ -61,6 +61,19 @@
       "both": "Drinnen & draußen"
     }
   },
+  "categories": {
+    "crafts-making": "Handwerk & Basteln",
+    "arts-visual": "Kunst, Foto & Video",
+    "outdoor-nature": "Outdoor & Natur",
+    "sports-fitness": "Sport & Fitness",
+    "music-performance": "Musik & Bühne",
+    "food-drink": "Kochen & Genuss",
+    "writing-media": "Schreiben & Medien",
+    "games-puzzles": "Spiele & Rätsel",
+    "tech-diy": "Technik & Digital-DIY",
+    "wellness-mindful": "Wellness & Achtsamkeit",
+    "culture-community": "Kultur & Gemeinschaft"
+  },
   "tiers": {
     "bestMatch": {
       "badge": "Bester Treffer",
@@ -80,10 +93,15 @@
     "traitProfile": "5-Achsen-Profil",
     "recommendationsTitle": "Deine 3 persönlichen Hobby-Empfehlungen",
     "matchRate": "{score}% Match",
+    "overConstraintsHint": "Über deinem Budget-/Zeitfilter — aber sehr hohe Profil-Passung",
     "btnGuide": "Verwandte Beiträge",
     "btnSearch": "Beiträge suchen",
     "btnTroubleshooting": "Typische Anfängerfehler",
     "gearTitle": "Empfohlene Starter-Ausrüstung",
+    "showOthers": "Weitere Vorschläge",
+    "resetExclusions": "Zurücksetzen",
+    "allSeenToast": "Alle Top-Treffer angesehen — Auswahl wird zurückgesetzt!",
+    "invalidLinkToast": "Ungültiger Ergebnis-Link — neuer Test wird gestartet.",
     "shareStory": "9:16 Story speichern",
     "shareFeed": "1:1 Feed-Bild speichern",
     "copyLink": "Ergebnis-Link kopieren",

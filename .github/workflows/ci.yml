@@ -61,3 +61,38 @@ jobs:
 
       - name: Build ESM & CJS bundles and run tests
         run: npm test
+
+  node20-runtime-compat:
+    name: Compiled Package Runtime Check (Node 20)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build and pack with Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Pack compiled library
+        run: |
+          npm ci --ignore-scripts
+          npm pack --pack-destination "$RUNNER_TEMP"
+
+      - name: Switch to Node 20 runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verify ESM and CJS entrypoints on Node 20
+        run: |
+          mkdir "$RUNNER_TEMP/consumer-node20"
+          cd "$RUNNER_TEMP/consumer-node20"
+          npm init -y
+          npm install --offline --ignore-scripts --no-audit "$RUNNER_TEMP"/open-hobby-test-*.tgz
+          node --input-type=module -e "import { evaluateQuiz, getHobbiesByCategory, HOBBY_CATEGORIES } from 'open-hobby-test'; const r = evaluateQuiz({}); if (!r.recommendations.bestMatch.hobby.category || getHobbiesByCategory(HOBBY_CATEGORIES[0]).length < 3) process.exit(1)"
+          node -e "const pkg = require('open-hobby-test'); const r = pkg.evaluateQuiz({}, { preferredSpace: 'indoor' }); if (!r.persona.persona.id) process.exit(1); require('open-hobby-test/data/hobbies'); require('open-hobby-test/package.json')"
